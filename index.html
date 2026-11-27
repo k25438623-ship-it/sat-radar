@@ -651,57 +651,90 @@
     </div>
   </div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      addDoc,
+      deleteDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      limit
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
     const ADMIN_PIN = "2026";
     const ADMIN_WHATSAPP = "77000000000";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCvhWYumWTX-6M4k6kDT3PkZPpfJE2mEcw",
+      authDomain: "sat-oskemen.firebaseapp.com",
+      projectId: "sat-oskemen",
+      storageBucket: "sat-oskemen.firebasestorage.app",
+      messagingSenderId: "622960056003",
+      appId: "1:622960056003:web:8182bc730dff46ed02f476"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const servicesCol = collection(db, "radar_services");
+    const roadsCol = collection(db, "radar_roads");
+    const feedCol = collection(db, "radar_feed");
 
     const DISTRICTS = ["Все", "КШТ", "Центр", "Защита", "Согра", "Пристань / Стрелка", "Аблакетка", "Меновное"];
     let selectedDistrict = "Все";
 
     const defaultServices = [
       {
-        id: 1,
+        id: "srv-1",
         title: "Отогрев авто 24/7",
         desc: "Пушка, прикурить, выезд по Оскемену за 15–20 мин",
         phone: "+77051112233",
-        vip: true
+        vip: true,
+        order: 1
       },
       {
-        id: 2,
+        id: "srv-2",
         title: "Эвакуатор ВКО",
         desc: "Город и трассы (Риддер, Алтай, Самарское). Круглосуточно",
         phone: "+77772223344",
-        vip: true
+        vip: true,
+        order: 2
       },
       {
-        id: 3,
+        id: "srv-3",
         title: "Выездной шиномонтаж",
         desc: "Ремонт проколов и замена колёс на месте",
         phone: "+77013334455",
-        vip: false
+        vip: false,
+        order: 3
       }
     ];
 
     const defaultRoads = [
-      { id: "ridder", name: "Оскемен — Риддер", status: "open", note: "Движение открыто для всех видов транспорта" },
-      { id: "altai", name: "Оскемен — Алтай / Бухтарма", status: "warn", note: "Местами гололёд и низовая метель, соблюдайте дистанцию" },
-      { id: "samarskoe", name: "Оскемен — Самарское / Зайсан", status: "open", note: "Проезд открыт, местами перемёты" },
-      { id: "shemonaikha", name: "Оскемен — Шемонаиха (граница РФ)", status: "open", note: "Движение в штатном режиме" },
-      { id: "semey", name: "Оскемен — Семей", status: "open", note: "Трасса открыта" },
-      { id: "ayagoz", name: "Оскемен — Калбатау / Аягоз", status: "closed", note: "Ограничение для грузового и пассажирского транспорта" }
+      { id: "ridder", order: 1, name: "Оскемен — Риддер", status: "open", note: "Движение открыто для всех видов транспорта" },
+      { id: "altai", order: 2, name: "Оскемен — Алтай / Бухтарма", status: "warn", note: "Местами гололёд и низовая метель, соблюдайте дистанцию" },
+      { id: "samarskoe", order: 3, name: "Оскемен — Самарское / Зайсан", status: "open", note: "Проезд открыт, местами перемёты" },
+      { id: "shemonaikha", order: 4, name: "Оскемен — Шемонаиха (граница РФ)", status: "open", note: "Движение в штатном режиме" },
+      { id: "semey", order: 5, name: "Оскемен — Семей", status: "open", note: "Трасса открыта" },
+      { id: "ayagoz", order: 6, name: "Оскемен — Калбатау / Аягоз", status: "closed", note: "Ограничение для грузового и пассажирского транспорта" }
     ];
 
     const defaultFeed = [
-      { id: 101, district: "КШТ", type: "🌫 Сильный смог / НМУ", note: "В районе проспекта Сатпаева ощущается запах гари.", time: "18 мин назад" },
-      { id: 102, district: "Центр", type: "❄️ Гололёд / Пробка", note: "На Ульбинском мосту скользко, плотный поток.", time: "35 мин назад" },
-      { id: 103, district: "Защита", type: "✅ Всё спокойно / Чисто", note: "Дороги посыпаны, проезд свободный.", time: "1 ч назад" }
+      { id: "f-101", district: "КШТ", type: "🌫 Сильный смог / НМУ", note: "В районе проспекта Сатпаева ощущается запах гари.", timeText: "18 мин назад", createdAt: Date.now() - 1080000 },
+      { id: "f-102", district: "Центр", type: "❄️ Гололёд / Пробка", note: "На Ульбинском мосту скользко, плотный поток.", timeText: "35 мин назад", createdAt: Date.now() - 2100000 },
+      { id: "f-103", district: "Защита", type: "✅ Всё спокойно / Чисто", note: "Дороги посыпаны, проезд свободный.", timeText: "1 ч назад", createdAt: Date.now() - 3600000 }
     ];
 
     let services = JSON.parse(localStorage.getItem("sat_radar_services")) || defaultServices;
     let roads = JSON.parse(localStorage.getItem("sat_radar_roads")) || defaultRoads;
     let feed = JSON.parse(localStorage.getItem("sat_radar_feed")) || defaultFeed;
 
-    function saveAll() {
+    function saveCache() {
       localStorage.setItem("sat_radar_services", JSON.stringify(services));
       localStorage.setItem("sat_radar_roads", JSON.stringify(roads));
       localStorage.setItem("sat_radar_feed", JSON.stringify(feed));
@@ -712,6 +745,17 @@
       t.textContent = msg;
       t.style.display = "block";
       setTimeout(() => { t.style.display = "none"; }, 2500);
+    }
+
+    function formatRelativeTime(ts) {
+      if (!ts) return "Только что";
+      const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (diffSec < 60) return "Только что";
+      const mins = Math.floor(diffSec / 60);
+      if (mins < 60) return `${mins} мин назад`;
+      const hours = Math.floor(mins / 60);
+      if (hours < 24) return `${hours} ч назад`;
+      return "Сегодня";
     }
 
     /* Render Services */
@@ -728,14 +772,13 @@
             <p>${escapeHtml(s.desc)}</p>
           </div>
           <div>
-            <a class="btn-call" href="tel:${s.phone}">Позвонить</a>
-            <button class="mini-btn danger admin-only" style="margin-top:6px;width:100%;justify-content:center" onclick="deleteService(${s.id})">Удалить</button>
+            <a class="btn-call" href="tel:${escapeHtml(s.phone)}">Позвонить</a>
+            <button class="mini-btn danger admin-only" style="margin-top:6px;width:100%;justify-content:center" onclick="deleteService('${s.id}')">Удалить</button>
           </div>
         `;
         box.appendChild(el);
       });
 
-      // Slot for new advertisers
       const promo = document.createElement("div");
       promo.className = "service-card promo-slot";
       const waText = encodeURIComponent("Здравствуйте! Хочу разместить свою службу в приложении SÄT · Радар ВКО.");
@@ -808,57 +851,109 @@
       }
 
       filtered.forEach(item => {
+        const timeLabel = item.createdAt ? formatRelativeTime(item.createdAt) : (item.timeText || "Только что");
         const el = document.createElement("div");
         el.className = "feed-item";
         el.innerHTML = `
           <div class="feed-top">
             <span class="feed-tag">${escapeHtml(item.type)}</span>
-            <span class="feed-meta">${escapeHtml(item.district)} · ${escapeHtml(item.time)}</span>
+            <span class="feed-meta">${escapeHtml(item.district)} · ${escapeHtml(timeLabel)}</span>
           </div>
           <p class="feed-text">${escapeHtml(item.note || "Без дополнительного комментария")}</p>
-          <button class="mini-btn danger admin-only" style="margin-top:8px" onclick="deleteFeed(${item.id})">Удалить отметку</button>
+          <button class="mini-btn danger admin-only" style="margin-top:8px" onclick="deleteFeed('${item.id}')">Удалить отметку</button>
         `;
         box.appendChild(el);
       });
     }
 
+    /* Firestore Live Listeners */
+    let seededRoads = false;
+    let seededServices = false;
+
+    function startRealtimeSync() {
+      onSnapshot(query(roadsCol, orderBy("order", "asc")), async (snap) => {
+        if (snap.empty && !seededRoads) {
+          seededRoads = true;
+          for (const r of defaultRoads) {
+            await setDoc(doc(db, "radar_roads", r.id), r);
+          }
+          return;
+        }
+        if (!snap.empty) {
+          roads = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          saveCache();
+          renderRoads();
+        }
+      }, () => {});
+
+      onSnapshot(query(servicesCol, orderBy("order", "asc")), async (snap) => {
+        if (snap.empty && !seededServices) {
+          seededServices = true;
+          for (const s of defaultServices) {
+            await setDoc(doc(db, "radar_services", s.id), s);
+          }
+          return;
+        }
+        if (!snap.empty) {
+          services = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          saveCache();
+          renderServices();
+        }
+      }, () => {});
+
+      onSnapshot(query(feedCol, orderBy("createdAt", "desc"), limit(50)), (snap) => {
+        if (!snap.empty) {
+          feed = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          saveCache();
+          renderFeed();
+        }
+      }, () => {});
+    }
+
     /* User Actions */
-    function openReportModal() {
+    window.openReportModal = function() {
       if (selectedDistrict !== "Все") {
         document.getElementById("repDistrict").value = selectedDistrict;
       }
       document.getElementById("reportModal").classList.add("open");
-    }
+    };
 
-    function openServiceModal() {
+    window.openServiceModal = function() {
       document.getElementById("serviceModal").classList.add("open");
-    }
+    };
 
-    function closeModal(id) {
+    window.closeModal = function(id) {
       document.getElementById(id).classList.remove("open");
-    }
+    };
 
-    function submitReport() {
+    window.submitReport = async function() {
       const district = document.getElementById("repDistrict").value;
       const type = document.getElementById("repType").value;
       const note = document.getElementById("repNote").value.trim();
 
-      feed.unshift({
-        id: Date.now(),
+      const item = {
         district,
         type,
         note,
-        time: "Только что"
-      });
+        timeText: "Только что",
+        createdAt: Date.now()
+      };
 
-      saveAll();
-      renderFeed();
       document.getElementById("repNote").value = "";
       closeModal("reportModal");
-      showToast("Отметка добавлена в радар");
-    }
 
-    function shareSummary() {
+      try {
+        await addDoc(feedCol, item);
+        showToast("Отметка опубликована для всех");
+      } catch (e) {
+        feed.unshift({ id: String(Date.now()), ...item });
+        saveCache();
+        renderFeed();
+        showToast("Сохранено локально");
+      }
+    };
+
+    window.shareSummary = function() {
       const statusText = { open: "🟢 Открыто", warn: "🟡 Ограничение", closed: "🔴 Закрыто" };
       const lines = roads.map(r => `• ${r.name}: ${statusText[r.status]}`).join("\n");
       const text = `📍 SÄT · Радар ВКО (Оскемен)\n\nСтатус трасс сейчас:\n${lines}\n\nСмотреть обстановку по районам города: ${window.location.href}`;
@@ -869,7 +964,7 @@
         navigator.clipboard.writeText(text);
         showToast("Сводка скопирована для отправки в чат");
       }
-    }
+    };
 
     /* Admin Actions */
     let tapCount = 0;
@@ -890,33 +985,49 @@
       }
     });
 
-    function exitAdmin() {
+    window.exitAdmin = function() {
       document.body.classList.remove("is-admin");
       showToast("Выход из режима админа");
-    }
+    };
 
-    function cycleRoad(id) {
+    window.cycleRoad = async function(id) {
       const order = ["open", "warn", "closed"];
       const r = roads.find(x => x.id === id);
       if (!r) return;
-      r.status = order[(order.indexOf(r.status) + 1) % order.length];
-      saveAll();
+      const nextStatus = order[(order.indexOf(r.status) + 1) % order.length];
+      r.status = nextStatus;
+      saveCache();
       renderRoads();
       document.getElementById("roadsUpdated").textContent = "Обновлено только что";
-    }
 
-    function editRoadNote(id) {
+      try {
+        await setDoc(doc(db, "radar_roads", id), { status: nextStatus }, { merge: true });
+        showToast("Статус трассы обновлён у всех");
+      } catch (e) {
+        showToast("Ошибка сохранения в базу");
+      }
+    };
+
+    window.editRoadNote = async function(id) {
       const r = roads.find(x => x.id === id);
       if (!r) return;
       const next = prompt("Комментарий по трассе:", r.note);
       if (next !== null) {
-        r.note = next.trim() || r.note;
-        saveAll();
+        const cleanNote = next.trim() || r.note;
+        r.note = cleanNote;
+        saveCache();
         renderRoads();
-      }
-    }
 
-    function addService() {
+        try {
+          await setDoc(doc(db, "radar_roads", id), { note: cleanNote }, { merge: true });
+          showToast("Комментарий обновлён");
+        } catch (e) {
+          showToast("Ошибка сохранения в базу");
+        }
+      }
+    };
+
+    window.addService = async function() {
       const title = document.getElementById("srvTitle").value.trim();
       const desc = document.getElementById("srvDesc").value.trim();
       const phone = document.getElementById("srvPhone").value.trim();
@@ -927,27 +1038,42 @@
         return;
       }
 
-      services.unshift({ id: Date.now(), title, desc, phone, vip });
-      saveAll();
-      renderServices();
+      const srv = { title, desc, phone, vip, order: Date.now() };
       document.getElementById("srvTitle").value = "";
       document.getElementById("srvDesc").value = "";
       document.getElementById("srvPhone").value = "";
       closeModal("serviceModal");
-      showToast("Служба добавлена на витрину");
-    }
 
-    function deleteService(id) {
+      try {
+        await addDoc(servicesCol, srv);
+        showToast("Служба добавлена на витрину");
+      } catch (e) {
+        services.unshift({ id: String(Date.now()), ...srv });
+        saveCache();
+        renderServices();
+        showToast("Сохранено локально");
+      }
+    };
+
+    window.deleteService = async function(id) {
       services = services.filter(s => s.id !== id);
-      saveAll();
+      saveCache();
       renderServices();
-    }
+      try {
+        await deleteDoc(doc(db, "radar_services", id));
+        showToast("Служба удалена");
+      } catch (e) {}
+    };
 
-    function deleteFeed(id) {
+    window.deleteFeed = async function(id) {
       feed = feed.filter(f => f.id !== id);
-      saveAll();
+      saveCache();
       renderFeed();
-    }
+      try {
+        await deleteDoc(doc(db, "radar_feed", id));
+        showToast("Отметка удалена");
+      } catch (e) {}
+    };
 
     function escapeHtml(str) {
       return String(str)
@@ -962,6 +1088,7 @@
       const hh = String(now.getHours()).padStart(2, "0");
       const mm = String(now.getMinutes()).padStart(2, "0");
       document.getElementById("clockText").textContent = `Оскемен ${hh}:${mm}`;
+      renderFeed();
     }
 
     updateClock();
@@ -970,6 +1097,7 @@
     renderRoads();
     renderChips();
     renderFeed();
+    startRealtimeSync();
   </script>
 </body>
 </html>
