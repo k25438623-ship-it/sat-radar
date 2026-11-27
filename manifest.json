@@ -1,0 +1,19 @@
+{
+  "name": "SÄT · Радар ВКО и Оскемен",
+  "short_name": "SÄT Радар",
+  "description": "Статусы трасс ВКО, обстановка по районам Оскемена и срочная помощь 24/7",
+  "start_url": "/sat-radar/",
+  "scope": "/sat-radar/",
+  "display": "standalone",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
