@@ -116,6 +116,7 @@
       align-items: center;
       justify-content: space-between;
       margin: 18px 0 10px;
+      gap: 8px;
     }
 
     .section-head h2 {
@@ -129,6 +130,18 @@
     .section-head small {
       font-size: 11px;
       color: var(--muted);
+    }
+
+    .btn-inline-add {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .services-scroll {
@@ -269,6 +282,60 @@
       border: 1px solid rgba(239, 68, 68, 0.3);
     }
 
+    /* Driver Road Reports Strip */
+    .road-reports-scroll {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+
+    .road-reports-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .road-report-card {
+      min-width: 245px;
+      max-width: 245px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 13px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .rr-route {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .rr-cond {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+
+    .rr-text {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+
+    .rr-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
     .chips {
       display: flex;
       gap: 7px;
@@ -346,6 +413,7 @@
       padding: 10px 12px;
       margin-bottom: 12px;
       font-size: 12px;
+      flex-wrap: wrap;
     }
 
     body.is-admin .admin-bar {
@@ -395,8 +463,8 @@
       max-width: 540px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 10px;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
 
     .btn-primary {
@@ -404,8 +472,8 @@
       color: #0b0e14;
       border: none;
       border-radius: 12px;
-      padding: 12px;
-      font-size: 13px;
+      padding: 11px 8px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -415,8 +483,8 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
-      font-size: 13px;
+      padding: 11px 8px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -529,25 +597,36 @@
 
   <main class="container">
     <div class="admin-bar" id="adminBar">
-      <span>🔐 Режим администратора SÄT активен</span>
+      <span>🔐 Админ SÄT</span>
       <div>
         <button class="mini-btn" onclick="openServiceModal()">+ Служба</button>
+        <button class="mini-btn" onclick="openRoadModal()">+ Трасса</button>
         <button class="mini-btn danger" onclick="exitAdmin()">Выйти</button>
       </div>
     </div>
 
+    <!-- 1. Urgent Services -->
     <div class="section-head">
       <h2>Срочная помощь 24/7</h2>
       <small>Оскемен и трассы</small>
     </div>
     <div class="services-scroll" id="servicesList"></div>
 
+    <!-- 2. Official Highways Status (Admin Only) -->
     <div class="section-head">
       <h2>Трассы из Оскемена</h2>
-      <small id="roadsUpdated">Обновлено сегодня</small>
+      <small id="roadsUpdated">Официальный статус</small>
     </div>
     <div class="roads-card" id="roadsList"></div>
 
+    <!-- 3. Driver Live Road Reports (Separate Strip, No Google Login) -->
+    <div class="section-head">
+      <h2>Сводка с трасс от водителей</h2>
+      <button class="btn-inline-add" onclick="openRoadReportModal()">+ Написать с трассы</button>
+    </div>
+    <div class="road-reports-scroll" id="roadReportsList"></div>
+
+    <!-- 4. City Live Radar -->
     <div class="section-head">
       <h2>Обстановка по районам</h2>
       <small id="feedCount">Живая лента</small>
@@ -556,17 +635,47 @@
     <div class="feed-list" id="feedList"></div>
 
     <div class="disclaimer">
-      Информация носит справочный характер и формируется на основе открытых данных и сообщений жителей города. Официальные штормовые предупреждения и закрытия трасс уточняйте по единому номеру <strong>112</strong>.
+      Информация носит справочный характер и формируется на основе открытых данных и сообщений водителей и жителей города. Официальные штормовые предупреждения и закрытия трасс уточняйте по единому номеру <strong>112</strong>.
     </div>
   </main>
 
   <div class="bottom-bar">
     <div class="bottom-inner">
-      <button class="btn-primary" onclick="openReportModal()">+ Сообщить обстановку</button>
+      <button class="btn-primary" onclick="openReportModal()">+ По району города</button>
       <button class="btn-secondary" onclick="shareSummary()">Поделиться сводкой</button>
     </div>
   </div>
 
+  <!-- Modal: Driver Road Trip Report (No Google Auth) -->
+  <div class="modal-backdrop" id="roadReportModal">
+    <div class="modal">
+      <h3>Как прошла поездка по трассе?</h3>
+      <div class="field">
+        <label>Направление трассы</label>
+        <select id="rrRoute"></select>
+      </div>
+      <div class="field">
+        <label>Обстановка на дороге</label>
+        <select id="rrCondition">
+          <option value="❄️ Гололёд / Накат">❄️ Гололёд / Накат</option>
+          <option value="🌨 Метель / Плохая видимость">🌨 Метель / Плохая видимость</option>
+          <option value="🚧 Перевал / Сложный участок">🚧 Перевал / Сложный участок</option>
+          <option value="🚓 Пост / ДТП / Ремонт">🚓 Пост / ДТП / Ремонт</option>
+          <option value="✅ Дорога чистая / Проезд свободный">✅ Дорога чистая / Проезд свободный</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Комментарий водителям (без регистрации)</label>
+        <input type="text" id="rrNote" maxlength="120" placeholder="Например: После Секисовки сильный гололёд, ехать 50 км/ч" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('roadReportModal')">Отмена</button>
+        <button class="btn-primary" onclick="submitRoadReport()">Опубликовать</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add District Report -->
   <div class="modal-backdrop" id="reportModal">
     <div class="modal">
       <h3>Сообщить обстановку в районе</h3>
@@ -603,6 +712,7 @@
     </div>
   </div>
 
+  <!-- Modal: Admin Add Service -->
   <div class="modal-backdrop" id="serviceModal">
     <div class="modal">
       <h3>Добавить карточку службы (Витрина)</h3>
@@ -628,6 +738,33 @@
       <div class="modal-actions">
         <button class="btn-secondary" onclick="closeModal('serviceModal')">Отмена</button>
         <button class="btn-primary" onclick="addService()">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Admin Add Road -->
+  <div class="modal-backdrop" id="roadModal">
+    <div class="modal">
+      <h3>Добавить направление трассы</h3>
+      <div class="field">
+        <label>Маршрут</label>
+        <input type="text" id="roadName" placeholder="Например: Оскемен — Таврическое" />
+      </div>
+      <div class="field">
+        <label>Статус</label>
+        <select id="roadStatus">
+          <option value="open">Открыто</option>
+          <option value="warn">Ограничение</option>
+          <option value="closed">Закрыто</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Комментарий</label>
+        <input type="text" id="roadNote" placeholder="Движение открыто для всех видов транспорта" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('roadModal')">Отмена</button>
+        <button class="btn-primary" onclick="addRoad()">Добавить</button>
       </div>
     </div>
   </div>
@@ -665,6 +802,7 @@
 
     const servicesCol = collection(db, "radar_services");
     const roadsCol = collection(db, "radar_roads");
+    const roadReportsCol = collection(db, "radar_road_reports");
     const feedCol = collection(db, "radar_feed");
 
     const DISTRICTS = ["Все", "КШТ", "Центр", "Защита", "Согра", "Пристань / Стрелка", "Аблакетка", "Меновное"];
@@ -699,11 +837,32 @@
 
     const defaultRoads = [
       { id: "ridder", order: 1, name: "Оскемен — Риддер", status: "open", note: "Движение открыто для всех видов транспорта" },
-      { id: "altai", order: 2, name: "Оскемен — Алтай / Бухтарма", status: "warn", note: "Местами гололёд и низовая метель, соблюдайте дистанцию" },
-      { id: "samarskoe", order: 3, name: "Оскемен — Самарское / Зайсан", status: "open", note: "Проезд открыт, местами перемёты" },
-      { id: "shemonaikha", order: 4, name: "Оскемен — Шемонаиха (граница РФ)", status: "open", note: "Движение в штатном режиме" },
-      { id: "semey", order: 5, name: "Оскемен — Семей", status: "open", note: "Трасса открыта" },
-      { id: "ayagoz", order: 6, name: "Оскемен — Калбатау / Аягоз", status: "closed", note: "Ограничение для грузового и пассажирского транспорта" }
+      { id: "altai", order: 2, name: "Оскемен — Алтай / Бухтарма", status: "warn", note: "Через Осиновский перевал. Местами гололёд и низовая метель" },
+      { id: "serebryansk", order: 3, name: "Оскемен — Серебрянск", status: "open", note: "Через Осиновский перевал. Проезд открыт" },
+      { id: "kurchum", order: 4, name: "Оскемен — Самарское — Курчум", status: "open", note: "Движение открыто для всех видов транспорта" },
+      { id: "zaisan", order: 5, name: "Оскемен — Калбатау — Зайсан — Майкапчагай", status: "open", note: "Трасса открыта, местами низовая метель" },
+      { id: "shemonaikha", order: 6, name: "Оскемен — Шемонаиха", status: "open", note: "В сторону границы. Движение в штатном режиме" },
+      { id: "astana", order: 7, name: "Оскемен — Семей — Павлодар — Астана", status: "open", note: "Магистраль открыта для всех видов транспорта" },
+      { id: "almaty", order: 8, name: "Оскемен — Калбатау — Аягоз — Алматы", status: "open", note: "Проезд открыт" }
+    ];
+
+    const LEGACY_ROAD_IDS = ["samarskoe", "semey", "ayagoz", "katon", "glubokoe"];
+
+    const defaultRoadReports = [
+      {
+        id: "rr-1",
+        route: "Оскемен — Алтай / Бухтарма",
+        condition: "❄️ Гололёд / Накат",
+        note: "На Осиновском перевале скользко, посыпают, но лучше не спешить.",
+        createdAt: Date.now() - 1500000
+      },
+      {
+        id: "rr-2",
+        route: "Оскемен — Риддер",
+        condition: "✅ Дорога чистая / Проезд свободный",
+        note: "Доехал за час, трасса чистая, без перемётов.",
+        createdAt: Date.now() - 3200000
+      }
     ];
 
     const defaultFeed = [
@@ -713,12 +872,14 @@
     ];
 
     let services = JSON.parse(localStorage.getItem("sat_radar_services")) || defaultServices;
-    let roads = JSON.parse(localStorage.getItem("sat_radar_roads")) || defaultRoads;
+    let roads = JSON.parse(localStorage.getItem("sat_radar_roads_v2")) || defaultRoads;
+    let roadReports = JSON.parse(localStorage.getItem("sat_radar_road_reports")) || defaultRoadReports;
     let feed = JSON.parse(localStorage.getItem("sat_radar_feed")) || defaultFeed;
 
     function saveCache() {
       localStorage.setItem("sat_radar_services", JSON.stringify(services));
-      localStorage.setItem("sat_radar_roads", JSON.stringify(roads));
+      localStorage.setItem("sat_radar_roads_v2", JSON.stringify(roads));
+      localStorage.setItem("sat_radar_road_reports", JSON.stringify(roadReports));
       localStorage.setItem("sat_radar_feed", JSON.stringify(feed));
     }
 
@@ -788,14 +949,42 @@
           <div class="road-info">
             <h4>${escapeHtml(r.name)}</h4>
             <p>${escapeHtml(r.note)}</p>
-            <div class="admin-only" style="margin-top:6px">
-              <button class="mini-btn" onclick="cycleRoad('${r.id}')">Сменить статус</button>
+            <div class="admin-only" style="margin-top:6px;flex-wrap:wrap;gap:4px">
+              <button class="mini-btn" onclick="cycleRoad('${r.id}')">Статус</button>
               <button class="mini-btn" onclick="editRoadNote('${r.id}')">Текст</button>
+              <button class="mini-btn danger" onclick="deleteRoad('${r.id}')">Удалить</button>
             </div>
           </div>
           <span class="status-badge ${st.cls}">${st.label}</span>
         `;
         box.appendChild(row);
+      });
+    }
+
+    function renderRoadReports() {
+      const box = document.getElementById("roadReportsList");
+      box.innerHTML = "";
+
+      if (roadReports.length === 0) {
+        box.innerHTML = `<div class="road-report-card"><p class="rr-text" style="color:#94a3b8">Пока нет свежих сообщений с трасс. Нажмите «+ Написать с трассы», если вы в пути.</p></div>`;
+        return;
+      }
+
+      roadReports.forEach(item => {
+        const el = document.createElement("div");
+        el.className = "road-report-card";
+        el.innerHTML = `
+          <div>
+            <div class="rr-route">${escapeHtml(item.route)}</div>
+            <div class="rr-cond">${escapeHtml(item.condition)}</div>
+            <p class="rr-text">${escapeHtml(item.note || "Без дополнительного комментария")}</p>
+          </div>
+          <div class="rr-foot">
+            <span>Водитель · ${escapeHtml(formatRelativeTime(item.createdAt))}</span>
+            <button class="mini-btn danger admin-only" onclick="deleteRoadReport('${item.id}')">Удалить</button>
+          </div>
+        `;
+        box.appendChild(el);
       });
     }
 
@@ -825,7 +1014,7 @@
       document.getElementById("feedCount").textContent = `${filtered.length} отметок`;
 
       if (filtered.length === 0) {
-        box.innerHTML = `<div class="feed-item"><p class="feed-text" style="color:#94a3b8">В этом районе пока нет свежих отметок. Нажмите «+ Сообщить обстановку», если вы рядом.</p></div>`;
+        box.innerHTML = `<div class="feed-item"><p class="feed-text" style="color:#94a3b8">В этом районе пока нет свежих отметок. Нажмите «+ По району города», если вы рядом.</p></div>`;
         return;
       }
 
@@ -838,29 +1027,47 @@
             <span class="feed-tag">${escapeHtml(item.type)}</span>
             <span class="feed-meta">${escapeHtml(item.district)} · ${escapeHtml(timeLabel)}</span>
           </div>
-          <p class="feed-text">${escapeHtml(item.note || "Без дополнительного комментариев")}</p>
+          <p class="feed-text">${escapeHtml(item.note || "Без дополнительного комментария")}</p>
           <button class="mini-btn danger admin-only" style="margin-top:8px" onclick="deleteFeed('${item.id}')">Удалить отметку</button>
         `;
         box.appendChild(el);
       });
     }
 
-    let seededRoads = false;
+    let syncedRoadsOnce = false;
     let seededServices = false;
 
     function startRealtimeSync() {
       onSnapshot(query(roadsCol, orderBy("order", "asc")), async (snap) => {
-        if (snap.empty && !seededRoads) {
-          seededRoads = true;
+        const existingIds = new Set(snap.docs.map(d => d.id));
+        if (!syncedRoadsOnce) {
+          syncedRoadsOnce = true;
+          for (const oldId of LEGACY_ROAD_IDS) {
+            if (existingIds.has(oldId)) {
+              await deleteDoc(doc(db, "radar_roads", oldId));
+            }
+          }
           for (const r of defaultRoads) {
-            await setDoc(doc(db, "radar_roads", r.id), r);
+            if (!existingIds.has(r.id)) {
+              await setDoc(doc(db, "radar_roads", r.id), r);
+            }
           }
           return;
         }
         if (!snap.empty) {
-          roads = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          roads = snap.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            .filter(r => !LEGACY_ROAD_IDS.includes(r.id));
           saveCache();
           renderRoads();
+        }
+      }, () => {});
+
+      onSnapshot(query(roadReportsCol, orderBy("createdAt", "desc"), limit(30)), (snap) => {
+        if (!snap.empty) {
+          roadReports = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          saveCache();
+          renderRoadReports();
         }
       }, () => {});
 
@@ -888,6 +1095,49 @@
       }, () => {});
     }
 
+    window.openRoadReportModal = function() {
+      const sel = document.getElementById("rrRoute");
+      sel.innerHTML = "";
+      roads.forEach(r => {
+        const opt = document.createElement("option");
+        opt.value = r.name;
+        opt.textContent = r.name;
+        sel.appendChild(opt);
+      });
+      document.getElementById("roadReportModal").classList.add("open");
+    };
+
+    window.submitRoadReport = async function() {
+      const route = document.getElementById("rrRoute").value;
+      const condition = document.getElementById("rrCondition").value;
+      const note = document.getElementById("rrNote").value.trim();
+
+      if (!note) {
+        showToast("Напишите пару слов о дороге");
+        return;
+      }
+
+      const item = {
+        route,
+        condition,
+        note,
+        createdAt: Date.now()
+      };
+
+      document.getElementById("rrNote").value = "";
+      closeModal("roadReportModal");
+
+      try {
+        await addDoc(roadReportsCol, item);
+        showToast("Сообщение с трассы опубликовано");
+      } catch (e) {
+        roadReports.unshift({ id: String(Date.now()), ...item });
+        saveCache();
+        renderRoadReports();
+        showToast("Сохранено локально");
+      }
+    };
+
     window.openReportModal = function() {
       if (selectedDistrict !== "Все") {
         document.getElementById("repDistrict").value = selectedDistrict;
@@ -897,6 +1147,10 @@
 
     window.openServiceModal = function() {
       document.getElementById("serviceModal").classList.add("open");
+    };
+
+    window.openRoadModal = function() {
+      document.getElementById("roadModal").classList.add("open");
     };
 
     window.closeModal = function(id) {
@@ -933,7 +1187,7 @@
     window.shareSummary = function() {
       const statusText = { open: "🟢 Открыто", warn: "🟡 Ограничение", closed: "🔴 Закрыто" };
       const lines = roads.map(r => `• ${r.name}: ${statusText[r.status]}`).join("\n");
-      const text = `📍 SÄT · Радар ВКО (Оскемен)\n\nСтатус трасс сейчас:\n${lines}\n\nСмотреть обстановку по районам города: ${window.location.href}`;
+      const text = `📍 SÄT · Радар ВКО (Оскемен)\n\nСтатус трасс сейчас:\n${lines}\n\nСмотреть обстановку и отзывы водителей: ${window.location.href}`;
 
       if (navigator.share) {
         navigator.share({ title: "SÄT · Радар ВКО", text }).catch(() => {});
@@ -1003,6 +1257,53 @@
       }
     };
 
+    window.addRoad = async function() {
+      const name = document.getElementById("roadName").value.trim();
+      const status = document.getElementById("roadStatus").value;
+      const note = document.getElementById("roadNote").value.trim() || "Движение в штатном режиме";
+
+      if (!name) {
+        showToast("Укажите маршрут трассы");
+        return;
+      }
+
+      const id = "road-" + Date.now();
+      const roadObj = { id, order: roads.length + 1, name, status, note };
+      document.getElementById("roadName").value = "";
+      document.getElementById("roadNote").value = "";
+      closeModal("roadModal");
+
+      try {
+        await setDoc(doc(db, "radar_roads", id), roadObj);
+        showToast("Трасса добавлена");
+      } catch (e) {
+        roads.push(roadObj);
+        saveCache();
+        renderRoads();
+        showToast("Сохранено локально");
+      }
+    };
+
+    window.deleteRoad = async function(id) {
+      roads = roads.filter(r => r.id !== id);
+      saveCache();
+      renderRoads();
+      try {
+        await deleteDoc(doc(db, "radar_roads", id));
+        showToast("Трасса удалена");
+      } catch (e) {}
+    };
+
+    window.deleteRoadReport = async function(id) {
+      roadReports = roadReports.filter(r => r.id !== id);
+      saveCache();
+      renderRoadReports();
+      try {
+        await deleteDoc(doc(db, "radar_road_reports", id));
+        showToast("Сообщение с трассы удалено");
+      } catch (e) {}
+    };
+
     window.addService = async function() {
       const title = document.getElementById("srvTitle").value.trim();
       const desc = document.getElementById("srvDesc").value.trim();
@@ -1064,6 +1365,7 @@
       const hh = String(now.getHours()).padStart(2, "0");
       const mm = String(now.getMinutes()).padStart(2, "0");
       document.getElementById("clockText").textContent = `Оскемен ${hh}:${mm}`;
+      renderRoadReports();
       renderFeed();
     }
 
@@ -1075,6 +1377,7 @@
     setInterval(updateClock, 30000);
     renderServices();
     renderRoads();
+    renderRoadReports();
     renderChips();
     renderFeed();
     startRealtimeSync();
