@@ -530,6 +530,8 @@
       border-top: 1px solid var(--border);
       border-radius: 20px 20px 0 0;
       padding: 18px 16px 24px;
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     .modal h3 {
@@ -559,6 +561,15 @@
       padding: 10px 12px;
       font-size: 14px;
       outline: none;
+    }
+
+    .extra-box {
+      display: none;
+      margin-top: 8px;
+    }
+
+    .extra-box.show {
+      display: block;
     }
 
     .modal-actions {
@@ -665,13 +676,17 @@
       </div>
       <div class="field">
         <label>Обстановка на дороге</label>
-        <select id="rrCondition">
+        <select id="rrCondition" onchange="toggleCustomRoadCondition()">
           <option value="❄️ Гололёд / Накат">❄️ Гололёд / Накат</option>
           <option value="🌨 Метель / Плохая видимость">🌨 Метель / Плохая видимость</option>
           <option value="🚧 Перевал / Сложный участок">🚧 Перевал / Сложный участок</option>
           <option value="🚓 Пост / ДТП / Ремонт">🚓 Пост / ДТП / Ремонт</option>
           <option value="✅ Дорога чистая / Проезд свободный">✅ Дорога чистая / Проезд свободный</option>
+          <option value="__custom__">✏️ Другое (своя причина)</option>
         </select>
+        <div class="extra-box" id="rrCustomCondBox">
+          <input type="text" id="rrCustomCond" maxlength="50" placeholder="Укажите причину, например: Сильный боковой ветер" />
+        </div>
       </div>
       <div class="field">
         <label>Комментарий водителям (без регистрации)</label>
@@ -689,8 +704,8 @@
     <div class="modal">
       <h3>Сообщить обстановку в районе</h3>
       <div class="field">
-        <label>Район Оскемена</label>
-        <select id="repDistrict">
+        <label>Район или локация</label>
+        <select id="repDistrict" onchange="toggleCustomDistrict()">
           <option value="КШТ">КШТ</option>
           <option value="Центр">Центр</option>
           <option value="Защита">Защита</option>
@@ -698,17 +713,25 @@
           <option value="Пристань / Стрелка">Пристань / Стрелка</option>
           <option value="Аблакетка">Аблакетка</option>
           <option value="Меновное">Меновное</option>
+          <option value="__custom__">➕ Другой район / место (вписать свой)</option>
         </select>
+        <div class="extra-box" id="repCustomDistrictBox">
+          <input type="text" id="repCustomDistrict" maxlength="45" placeholder="Например: Ахмирово, Ново-Явленка или Правый берег" />
+        </div>
       </div>
       <div class="field">
         <label>Что происходит?</label>
-        <select id="repType">
+        <select id="repType" onchange="toggleCustomType()">
           <option value="🌫 Сильный смог / НМУ">🌫 Сильный смог / НМУ</option>
           <option value="❄️ Гололёд / Пробка">❄️ Гололёд / Пробка</option>
           <option value="💡 Нет света / воды">💡 Нет света / воды</option>
           <option value="🚓 Пост / ДТП на дороге">🚓 Пост / ДТП на дороге</option>
           <option value="✅ Всё спокойно / Чисто">✅ Всё спокойно / Чисто</option>
+          <option value="__custom__">✏️ Другое (своя причина)</option>
         </select>
+        <div class="extra-box" id="repCustomTypeBox">
+          <input type="text" id="repCustomType" maxlength="55" placeholder="Укажите причину, например: Авария на трубе или нет автобусов" />
+        </div>
       </div>
       <div class="field">
         <label>Коротко по делу (необязательно)</label>
@@ -814,7 +837,7 @@
     const roadReportsCol = collection(db, "radar_road_reports");
     const feedCol = collection(db, "radar_feed");
 
-    const DISTRICTS = ["Все", "КШТ", "Центр", "Защита", "Согра", "Пристань / Стрелка", "Аблакетка", "Меновное"];
+    const BASE_DISTRICTS = ["Все", "КШТ", "Центр", "Защита", "Согра", "Пристань / Стрелка", "Аблакетка", "Меновное"];
     let selectedDistrict = "Все";
 
     const defaultServices = [
@@ -884,6 +907,16 @@
     let roads = JSON.parse(localStorage.getItem("sat_radar_roads_v2")) || defaultRoads;
     let roadReports = JSON.parse(localStorage.getItem("sat_radar_road_reports")) || defaultRoadReports;
     let feed = JSON.parse(localStorage.getItem("sat_radar_feed")) || defaultFeed;
+
+    function getAllDistricts() {
+      const extra = [];
+      feed.forEach(item => {
+        if (item.district && !BASE_DISTRICTS.includes(item.district) && !extra.includes(item.district)) {
+          extra.push(item.district);
+        }
+      });
+      return [...BASE_DISTRICTS, ...extra];
+    }
 
     function saveCache() {
       localStorage.setItem("sat_radar_services", JSON.stringify(services));
@@ -1000,7 +1033,11 @@
     function renderChips() {
       const box = document.getElementById("districtChips");
       box.innerHTML = "";
-      DISTRICTS.forEach(d => {
+      const allDistricts = getAllDistricts();
+      if (!allDistricts.includes(selectedDistrict)) {
+        selectedDistrict = "Все";
+      }
+      allDistricts.forEach(d => {
         const btn = document.createElement("button");
         btn.className = "chip" + (selectedDistrict === d ? " active" : "");
         btn.textContent = d;
@@ -1099,10 +1136,26 @@
         if (!snap.empty) {
           feed = snap.docs.map(d => ({ id: d.id, ...d.data() }));
           saveCache();
+          renderChips();
           renderFeed();
         }
       }, () => {});
     }
+
+    window.toggleCustomRoadCondition = function() {
+      const val = document.getElementById("rrCondition").value;
+      document.getElementById("rrCustomCondBox").classList.toggle("show", val === "__custom__");
+    };
+
+    window.toggleCustomDistrict = function() {
+      const val = document.getElementById("repDistrict").value;
+      document.getElementById("repCustomDistrictBox").classList.toggle("show", val === "__custom__");
+    };
+
+    window.toggleCustomType = function() {
+      const val = document.getElementById("repType").value;
+      document.getElementById("repCustomTypeBox").classList.toggle("show", val === "__custom__");
+    };
 
     window.openRoadReportModal = function() {
       const sel = document.getElementById("rrRoute");
@@ -1113,13 +1166,26 @@
         opt.textContent = r.name;
         sel.appendChild(opt);
       });
+      document.getElementById("rrCondition").value = "❄️ Гололёд / Накат";
+      document.getElementById("rrCustomCond").value = "";
+      toggleCustomRoadCondition();
       document.getElementById("roadReportModal").classList.add("open");
     };
 
     window.submitRoadReport = async function() {
       const route = document.getElementById("rrRoute").value;
-      const condition = document.getElementById("rrCondition").value;
+      const condSel = document.getElementById("rrCondition").value;
+      const customCond = document.getElementById("rrCustomCond").value.trim();
       const note = document.getElementById("rrNote").value.trim();
+
+      let condition = condSel;
+      if (condSel === "__custom__") {
+        if (!customCond) {
+          showToast("Укажите свою причину");
+          return;
+        }
+        condition = `✏️ ${customCond}`;
+      }
 
       if (!note) {
         showToast("Напишите пару слов о дороге");
@@ -1134,6 +1200,7 @@
       };
 
       document.getElementById("rrNote").value = "";
+      document.getElementById("rrCustomCond").value = "";
       closeModal("roadReportModal");
 
       try {
@@ -1148,9 +1215,18 @@
     };
 
     window.openReportModal = function() {
-      if (selectedDistrict !== "Все") {
-        document.getElementById("repDistrict").value = selectedDistrict;
+      const repDistrictEl = document.getElementById("repDistrict");
+      const allDistricts = getAllDistricts().filter(d => d !== "Все");
+      if (selectedDistrict !== "Все" && allDistricts.includes(selectedDistrict)) {
+        repDistrictEl.value = selectedDistrict;
+      } else {
+        repDistrictEl.value = "КШТ";
       }
+      document.getElementById("repCustomDistrict").value = "";
+      document.getElementById("repType").value = "🌫 Сильный смог / НМУ";
+      document.getElementById("repCustomType").value = "";
+      toggleCustomDistrict();
+      toggleCustomType();
       document.getElementById("reportModal").classList.add("open");
     };
 
@@ -1167,9 +1243,29 @@
     };
 
     window.submitReport = async function() {
-      const district = document.getElementById("repDistrict").value;
-      const type = document.getElementById("repType").value;
+      const distSel = document.getElementById("repDistrict").value;
+      const customDist = document.getElementById("repCustomDistrict").value.trim();
+      const typeSel = document.getElementById("repType").value;
+      const customType = document.getElementById("repCustomType").value.trim();
       const note = document.getElementById("repNote").value.trim();
+
+      let district = distSel;
+      if (distSel === "__custom__") {
+        if (!customDist) {
+          showToast("Введите название района или места");
+          return;
+        }
+        district = customDist;
+      }
+
+      let type = typeSel;
+      if (typeSel === "__custom__") {
+        if (!customType) {
+          showToast("Укажите свою причину");
+          return;
+        }
+        type = `✏️ ${customType}`;
+      }
 
       const item = {
         district,
@@ -1180,6 +1276,8 @@
       };
 
       document.getElementById("repNote").value = "";
+      document.getElementById("repCustomDistrict").value = "";
+      document.getElementById("repCustomType").value = "";
       closeModal("reportModal");
 
       try {
@@ -1188,6 +1286,7 @@
       } catch (e) {
         feed.unshift({ id: String(Date.now()), ...item });
         saveCache();
+        renderChips();
         renderFeed();
         showToast("Сохранено локально");
       }
@@ -1354,6 +1453,7 @@
     window.deleteFeed = async function(id) {
       feed = feed.filter(f => f.id !== id);
       saveCache();
+      renderChips();
       renderFeed();
       try {
         await deleteDoc(doc(db, "radar_feed", id));
