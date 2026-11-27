@@ -42,7 +42,6 @@
       padding: 14px;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -112,7 +111,6 @@
       box-shadow: 0 0 8px var(--green);
     }
 
-    /* Section Titles */
     .section-head {
       display: flex;
       align-items: center;
@@ -133,7 +131,6 @@
       color: var(--muted);
     }
 
-    /* Services Horizontal Cards */
     .services-scroll {
       display: flex;
       gap: 10px;
@@ -215,7 +212,6 @@
       text-align: center;
     }
 
-    /* Roads List */
     .roads-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -273,7 +269,6 @@
       border: 1px solid rgba(239, 68, 68, 0.3);
     }
 
-    /* District Filter */
     .chips {
       display: flex;
       gap: 7px;
@@ -305,7 +300,6 @@
       border-color: var(--accent);
     }
 
-    /* Feed */
     .feed-list {
       display: flex;
       flex-direction: column;
@@ -344,7 +338,6 @@
       color: var(--text);
     }
 
-    /* Admin Controls */
     .admin-bar {
       display: none;
       background: rgba(239, 68, 68, 0.12);
@@ -386,7 +379,6 @@
       color: #f87171;
     }
 
-    /* Bottom Action Bar */
     .bottom-bar {
       position: fixed;
       bottom: 0;
@@ -429,7 +421,6 @@
       cursor: pointer;
     }
 
-    /* Disclaimer */
     .disclaimer {
       margin-top: 22px;
       padding: 12px;
@@ -441,7 +432,6 @@
       text-align: center;
     }
 
-    /* Modal */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -501,7 +491,6 @@
       margin-top: 14px;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       top: 66px;
@@ -539,7 +528,6 @@
   <div class="toast" id="toast"></div>
 
   <main class="container">
-    <!-- Admin Bar -->
     <div class="admin-bar" id="adminBar">
       <span>🔐 Режим администратора SÄT активен</span>
       <div>
@@ -548,21 +536,18 @@
       </div>
     </div>
 
-    <!-- 1. Urgent Services (Monetization Block) -->
     <div class="section-head">
       <h2>Срочная помощь 24/7</h2>
       <small>Оскемен и трассы</small>
     </div>
     <div class="services-scroll" id="servicesList"></div>
 
-    <!-- 2. Highways Status -->
     <div class="section-head">
       <h2>Трассы из Оскемена</h2>
       <small id="roadsUpdated">Обновлено сегодня</small>
     </div>
     <div class="roads-card" id="roadsList"></div>
 
-    <!-- 3. City Live Radar -->
     <div class="section-head">
       <h2>Обстановка по районам</h2>
       <small id="feedCount">Живая лента</small>
@@ -570,13 +555,11 @@
     <div class="chips" id="districtChips"></div>
     <div class="feed-list" id="feedList"></div>
 
-    <!-- 4. Disclaimer -->
     <div class="disclaimer">
       Информация носит справочный характер и формируется на основе открытых данных и сообщений жителей города. Официальные штормовые предупреждения и закрытия трасс уточняйте по единому номеру <strong>112</strong>.
     </div>
   </main>
 
-  <!-- Bottom Sticky Actions -->
   <div class="bottom-bar">
     <div class="bottom-inner">
       <button class="btn-primary" onclick="openReportModal()">+ Сообщить обстановку</button>
@@ -584,7 +567,6 @@
     </div>
   </div>
 
-  <!-- Modal: Add District Report -->
   <div class="modal-backdrop" id="reportModal">
     <div class="modal">
       <h3>Сообщить обстановку в районе</h3>
@@ -621,7 +603,6 @@
     </div>
   </div>
 
-  <!-- Modal: Admin Add Service -->
   <div class="modal-backdrop" id="serviceModal">
     <div class="modal">
       <h3>Добавить карточку службы (Витрина)</h3>
@@ -759,7 +740,6 @@
       return "Сегодня";
     }
 
-    /* Render Services */
     function renderServices() {
       const box = document.getElementById("servicesList");
       box.innerHTML = "";
@@ -791,7 +771,6 @@
       box.appendChild(promo);
     }
 
-    /* Render Roads */
     function renderRoads() {
       const box = document.getElementById("roadsList");
       box.innerHTML = "";
@@ -820,7 +799,6 @@
       });
     }
 
-    /* Render Chips & Feed */
     function renderChips() {
       const box = document.getElementById("districtChips");
       box.innerHTML = "";
@@ -860,14 +838,13 @@
             <span class="feed-tag">${escapeHtml(item.type)}</span>
             <span class="feed-meta">${escapeHtml(item.district)} · ${escapeHtml(timeLabel)}</span>
           </div>
-          <p class="feed-text">${escapeHtml(item.note || "Без дополнительного комментария")}</p>
+          <p class="feed-text">${escapeHtml(item.note || "Без дополнительного комментариев")}</p>
           <button class="mini-btn danger admin-only" style="margin-top:8px" onclick="deleteFeed('${item.id}')">Удалить отметку</button>
         `;
         box.appendChild(el);
       });
     }
 
-    /* Firestore Live Listeners */
     let seededRoads = false;
     let seededServices = false;
 
@@ -890,4 +867,217 @@
       onSnapshot(query(servicesCol, orderBy("order", "asc")), async (snap) => {
         if (snap.empty && !seededServices) {
           seededServices = true;
-          for
+          for (const s of defaultServices) {
+            await setDoc(doc(db, "radar_services", s.id), s);
+          }
+          return;
+        }
+        if (!snap.empty) {
+          services = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          saveCache();
+          renderServices();
+        }
+      }, () => {});
+
+      onSnapshot(query(feedCol, orderBy("createdAt", "desc"), limit(50)), (snap) => {
+        if (!snap.empty) {
+          feed = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          saveCache();
+          renderFeed();
+        }
+      }, () => {});
+    }
+
+    window.openReportModal = function() {
+      if (selectedDistrict !== "Все") {
+        document.getElementById("repDistrict").value = selectedDistrict;
+      }
+      document.getElementById("reportModal").classList.add("open");
+    };
+
+    window.openServiceModal = function() {
+      document.getElementById("serviceModal").classList.add("open");
+    };
+
+    window.closeModal = function(id) {
+      document.getElementById(id).classList.remove("open");
+    };
+
+    window.submitReport = async function() {
+      const district = document.getElementById("repDistrict").value;
+      const type = document.getElementById("repType").value;
+      const note = document.getElementById("repNote").value.trim();
+
+      const item = {
+        district,
+        type,
+        note,
+        timeText: "Только что",
+        createdAt: Date.now()
+      };
+
+      document.getElementById("repNote").value = "";
+      closeModal("reportModal");
+
+      try {
+        await addDoc(feedCol, item);
+        showToast("Отметка опубликована для всех");
+      } catch (e) {
+        feed.unshift({ id: String(Date.now()), ...item });
+        saveCache();
+        renderFeed();
+        showToast("Сохранено локально");
+      }
+    };
+
+    window.shareSummary = function() {
+      const statusText = { open: "🟢 Открыто", warn: "🟡 Ограничение", closed: "🔴 Закрыто" };
+      const lines = roads.map(r => `• ${r.name}: ${statusText[r.status]}`).join("\n");
+      const text = `📍 SÄT · Радар ВКО (Оскемен)\n\nСтатус трасс сейчас:\n${lines}\n\nСмотреть обстановку по районам города: ${window.location.href}`;
+
+      if (navigator.share) {
+        navigator.share({ title: "SÄT · Радар ВКО", text }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(text);
+        showToast("Сводка скопирована для отправки в чат");
+      }
+    };
+
+    let tapCount = 0;
+    let tapTimer = null;
+    document.getElementById("brandTap").addEventListener("click", () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { tapCount = 0; }, 1200);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        const pin = prompt("Введите PIN администратора SÄT:");
+        if (pin === ADMIN_PIN) {
+          document.body.classList.add("is-admin");
+          showToast("Режим администратора включён");
+        } else if (pin !== null) {
+          showToast("Неверный PIN");
+        }
+      }
+    });
+
+    window.exitAdmin = function() {
+      document.body.classList.remove("is-admin");
+      showToast("Выход из режима админа");
+    };
+
+    window.cycleRoad = async function(id) {
+      const order = ["open", "warn", "closed"];
+      const r = roads.find(x => x.id === id);
+      if (!r) return;
+      const nextStatus = order[(order.indexOf(r.status) + 1) % order.length];
+      r.status = nextStatus;
+      saveCache();
+      renderRoads();
+      document.getElementById("roadsUpdated").textContent = "Обновлено только что";
+
+      try {
+        await setDoc(doc(db, "radar_roads", id), { status: nextStatus }, { merge: true });
+        showToast("Статус трассы обновлён у всех");
+      } catch (e) {
+        showToast("Ошибка сохранения в базу");
+      }
+    };
+
+    window.editRoadNote = async function(id) {
+      const r = roads.find(x => x.id === id);
+      if (!r) return;
+      const next = prompt("Комментарий по трассе:", r.note);
+      if (next !== null) {
+        const cleanNote = next.trim() || r.note;
+        r.note = cleanNote;
+        saveCache();
+        renderRoads();
+
+        try {
+          await setDoc(doc(db, "radar_roads", id), { note: cleanNote }, { merge: true });
+          showToast("Комментарий обновлён");
+        } catch (e) {
+          showToast("Ошибка сохранения в базу");
+        }
+      }
+    };
+
+    window.addService = async function() {
+      const title = document.getElementById("srvTitle").value.trim();
+      const desc = document.getElementById("srvDesc").value.trim();
+      const phone = document.getElementById("srvPhone").value.trim();
+      const vip = document.getElementById("srvVip").value === "true";
+
+      if (!title || !phone) {
+        showToast("Укажите название и телефон");
+        return;
+      }
+
+      const srv = { title, desc, phone, vip, order: Date.now() };
+      document.getElementById("srvTitle").value = "";
+      document.getElementById("srvDesc").value = "";
+      document.getElementById("srvPhone").value = "";
+      closeModal("serviceModal");
+
+      try {
+        await addDoc(servicesCol, srv);
+        showToast("Служба добавлена на витрину");
+      } catch (e) {
+        services.unshift({ id: String(Date.now()), ...srv });
+        saveCache();
+        renderServices();
+        showToast("Сохранено локально");
+      }
+    };
+
+    window.deleteService = async function(id) {
+      services = services.filter(s => s.id !== id);
+      saveCache();
+      renderServices();
+      try {
+        await deleteDoc(doc(db, "radar_services", id));
+        showToast("Служба удалена");
+      } catch (e) {}
+    };
+
+    window.deleteFeed = async function(id) {
+      feed = feed.filter(f => f.id !== id);
+      saveCache();
+      renderFeed();
+      try {
+        await deleteDoc(doc(db, "radar_feed", id));
+        showToast("Отметка удалена");
+      } catch (e) {}
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      document.getElementById("clockText").textContent = `Оскемен ${hh}:${mm}`;
+      renderFeed();
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    updateClock();
+    setInterval(updateClock, 30000);
+    renderServices();
+    renderRoads();
+    renderChips();
+    renderFeed();
+    startRealtimeSync();
+  </script>
+</body>
+</html>
