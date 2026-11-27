@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0e14" />
+  <title>SÄT · Радар ВКО и Оскемен</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #131822;
+      --card-2: #19202d;
+      --border: #232c3d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #f59e0b;
+      --green: #10b981;
+      --yellow: #eab308;
+      --red: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 92px;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 14, 20, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+    }
+
+    .header-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .logo-badge {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.06em;
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+
+    .brand-title h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-title span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .live-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    /* Section Titles */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0 10px;
+    }
+
+    .section-head h2 {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #cbd5e1;
+    }
+
+    .section-head small {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Services Horizontal Cards */
+    .services-scroll {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+
+    .services-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .service-card {
+      min-width: 195px;
+      max-width: 195px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .service-card.vip {
+      border-color: rgba(245, 158, 11, 0.5);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, var(--card) 100%);
+    }
+
+    .service-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .service-card h3 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .service-card p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .btn-call {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .service-card.vip .btn-call {
+      background: var(--gold);
+      color: #0b0e14;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    .service-card.promo-slot {
+      border-style: dashed;
+      border-color: #334155;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Roads List */
+    .roads-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .road-item {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .road-item:last-child {
+      border-bottom: none;
+    }
+
+    .road-info h4 {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .road-info p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .status-badge {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .st-open {
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .st-warn {
+      background: rgba(234, 179, 8, 0.14);
+      color: #facc15;
+      border: 1px solid rgba(234, 179, 8, 0.3);
+    }
+
+    .st-closed {
+      background: rgba(239, 68, 68, 0.14);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    /* District Filter */
+    .chips {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+
+    .chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: #0b0e14;
+      border-color: var(--accent);
+    }
+
+    /* Feed */
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .feed-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      position: relative;
+    }
+
+    .feed-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .feed-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .feed-meta {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .feed-text {
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    /* Admin Controls */
+    .admin-bar {
+      display: none;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+
+    body.is-admin .admin-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .admin-only {
+      display: none;
+    }
+
+    body.is-admin .admin-only {
+      display: inline-flex;
+    }
+
+    .mini-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+
+    .mini-btn.danger {
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #f87171;
+    }
+
+    /* Bottom Action Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(11, 14, 20, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      z-index: 30;
+    }
+
+    .bottom-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0e14;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Disclaimer */
+    .disclaimer {
+      margin-top: 22px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 50;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 540px;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      border-radius: 20px 20px 0 0;
+      padding: 18px 16px 24px;
+    }
+
+    .modal h3 {
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field select,
+    .field input,
+    .field textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      z-index: 60;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand" id="brandTap" title="SÄT · Радар ВКО">
+        <div class="logo-badge">SÄT</div>
+        <div class="brand-title">
+          <h1>Радар ВКО</h1>
+          <span>Оскемен · Трассы и город</span>
+        </div>
+      </div>
+      <div class="live-pill">
+        <span class="dot"></span>
+        <span id="clockText">Онлайн</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="toast" id="toast"></div>
+
+  <main class="container">
+    <!-- Admin Bar -->
+    <div class="admin-bar" id="adminBar">
+      <span>🔐 Режим администратора SÄT активен</span>
+      <div>
+        <button class="mini-btn" onclick="openServiceModal()">+ Служба</button>
+        <button class="mini-btn danger" onclick="exitAdmin()">Выйти</button>
+      </div>
+    </div>
+
+    <!-- 1. Urgent Services (Monetization Block) -->
+    <div class="section-head">
+      <h2>Срочная помощь 24/7</h2>
+      <small>Оскемен и трассы</small>
+    </div>
+    <div class="services-scroll" id="servicesList"></div>
+
+    <!-- 2. Highways Status -->
+    <div class="section-head">
+      <h2>Трассы из Оскемена</h2>
+      <small id="roadsUpdated">Обновлено сегодня</small>
+    </div>
+    <div class="roads-card" id="roadsList"></div>
+
+    <!-- 3. City Live Radar -->
+    <div class="section-head">
+      <h2>Обстановка по районам</h2>
+      <small id="feedCount">Живая лента</small>
+    </div>
+    <div class="chips" id="districtChips"></div>
+    <div class="feed-list" id="feedList"></div>
+
+    <!-- 4. Disclaimer -->
+    <div class="disclaimer">
+      Информация носит справочный характер и формируется на основе открытых данных и сообщений жителей города. Официальные штормовые предупреждения и закрытия трасс уточняйте по единому номеру <strong>112</strong>.
+    </div>
+  </main>
+
+  <!-- Bottom Sticky Actions -->
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <button class="btn-primary" onclick="openReportModal()">+ Сообщить обстановку</button>
+      <button class="btn-secondary" onclick="shareSummary()">Поделиться сводкой</button>
+    </div>
+  </div>
+
+  <!-- Modal: Add District Report -->
+  <div class="modal-backdrop" id="reportModal">
+    <div class="modal">
+      <h3>Сообщить обстановку в районе</h3>
+      <div class="field">
+        <label>Район Оскемена</label>
+        <select id="repDistrict">
+          <option value="КШТ">КШТ</option>
+          <option value="Центр">Центр</option>
+          <option value="Защита">Защита</option>
+          <option value="Согра">Согра</option>
+          <option value="Пристань / Стрелка">Пристань / Стрелка</option>
+          <option value="Аблакетка">Аблакетка</option>
+          <option value="Меновное">Меновное</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Что происходит?</label>
+        <select id="repType">
+          <option value="🌫 Сильный смог / НМУ">🌫 Сильный смог / НМУ</option>
+          <option value="❄️ Гололёд / Пробка">❄️ Гололёд / Пробка</option>
+          <option value="💡 Нет света / воды">💡 Нет света / воды</option>
+          <option value="🚓 Пост / ДТП на дороге">🚓 Пост / ДТП на дороге</option>
+          <option value="✅ Всё спокойно / Чисто">✅ Всё спокойно / Чисто</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Коротко по делу (необязательно)</label>
+        <input type="text" id="repNote" maxlength="110" placeholder="Например: Ульбинский мост стоит в сторону центра" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('reportModal')">Отмена</button>
+        <button class="btn-primary" onclick="submitReport()">Опубликовать</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Admin Add Service -->
+  <div class="modal-backdrop" id="serviceModal">
+    <div class="modal">
+      <h3>Добавить карточку службы (Витрина)</h3>
+      <div class="field">
+        <label>Название услуги</label>
+        <input type="text" id="srvTitle" placeholder="Например: Отогрев авто 24/7" />
+      </div>
+      <div class="field">
+        <label>Короткое описание</label>
+        <input type="text" id="srvDesc" placeholder="Выезд за 15 мин по всем районам" />
+      </div>
+      <div class="field">
+        <label>Телефон (формат +77...)</label>
+        <input type="tel" id="srvPhone" placeholder="+77050000000" />
+      </div>
+      <div class="field">
+        <label>Выделение VIP (золотая карточка)</label>
+        <select id="srvVip">
+          <option value="true">Да (ТОП / Золотая)</option>
+          <option value="false">Обычная</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('serviceModal')">Отмена</button>
+        <button class="btn-primary" onclick="addService()">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PIN = "2026"; // Пароль админа (5 нажатий на логотип SÄT)
+    const ADMIN_WHATSAPP = "77000000000"; // Укажи свой номер WhatsApp без плюса для заявок на рекламу
+
+    const DISTRICTS = ["Все", "КШТ", "Центр", "Защита", "Согра", "Пристань / Стрелка", "Аблакетка", "Меновное"];
+    let selectedDistrict = "Все";
+
+    const defaultServices = [
+      {
+        id: 1,
+        title: "Отогрев авто 24/7",
+        desc: "Пушка, прикурить, выезд по Оскемену за 15–20 мин",
+        phone: "+77051112233",
+        vip: true
+      },
+      {
+        id: 2,
+        title: "Эвакуатор ВКО",
+        desc: "Город и трассы (Риддер, Алтай, Самарское). Круглосуточно",
+        phone: "+77772223344",
+        vip: true
+      },
+      {
+        id: 3,
+        title: "Выездной шиномонтаж",
+        desc: "Ремонт проколов и замена колёс на месте",
+        phone: "+77013334455",
+        vip: false
+      }
+    ];
+
+    const defaultRoads = [
+      { id: "ridder", name: "Оскемен — Риддер", status: "open", note: "Движение открыто для всех видов транспорта" },
+      { id: "altai", name: "Оскемен — Алтай / Бухтарма", status: "warn", note: "Местами гололёд и низовая метель, соблюдайте дистанцию" },
+      { id: "samarskoe", name: "Оскемен — Самарское / Зайсан", status: "open", note: "Проезд открыт, местами перемёты" },
+      { id: "shemonaikha", name: "Оскемен — Шемонаиха (граница РФ)", status: "open", note: "Движение в штатном режиме" },
+      { id: "semey", name: "Оскемен — Семей", status: "open", note: "Трасса открыта" },
+      { id: "ayagoz", name: "Оскемен — Калбатау / Аягоз", status: "closed", note: "Ограничение для грузового и пассажирского транспорта" }
+    ];
+
+    const defaultFeed = [
+      { id: 101, district: "КШТ", type: "🌫 Сильный смог / НМУ", note: "В районе проспекта Сатпаева ощущается запах гари.", time: "18 мин назад" },
+      { id: 102, district: "Центр", type: "❄️ Гололёд / Пробка", note: "На Ульбинском мосту скользко, плотный поток.", time: "35 мин назад" },
+      { id: 103, district: "Защита", type: "✅ Всё спокойно / Чисто", note: "Дороги посыпаны, проезд свободный.", time: "1 ч назад" }
+    ];
+
+    let services = JSON.parse(localStorage.getItem("sat_radar_services")) || defaultServices;
+    let roads = JSON.parse(localStorage.getItem("sat_radar_roads")) || defaultRoads;
+    let feed = JSON.parse(localStorage.getItem("sat_radar_feed")) || defaultFeed;
+
+    function saveAll() {
+      localStorage.setItem("sat_radar_services", JSON.stringify(services));
+      localStorage.setItem("sat_radar_roads", JSON.stringify(roads));
+      localStorage.setItem("sat_radar_feed", JSON.stringify(feed));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 2500);
+    }
+
+    /* Render Services */
+    function renderServices() {
+      const box = document.getElementById("servicesList");
+      box.innerHTML = "";
+      services.forEach(s => {
+        const el = document.createElement("div");
+        el.className = "service-card" + (s.vip ? " vip" : "");
+        el.innerHTML = `
+          <div>
+            ${s.vip ? '<span class="service-tag">★ Рекомендуем</span>' : '<span class="service-tag" style="color:#94a3b8">Служба</span>'}
+            <h3>${escapeHtml(s.title)}</h3>
+            <p>${escapeHtml(s.desc)}</p>
+          </div>
+          <div>
+            <a class="btn-call" href="tel:${s.phone}">Позвонить</a>
+            <button class="mini-btn danger admin-only" style="margin-top:6px;width:100%;justify-content:center" onclick="deleteService(${s.id})">Удалить</button>
+          </div>
+        `;
+        box.appendChild(el);
+      });
+
+      // Slot for new advertisers
+      const promo = document.createElement("div");
+      promo.className = "service-card promo-slot";
+      const waText = encodeURIComponent("Здравствуйте! Хочу разместить свою службу в приложении SÄT · Радар ВКО.");
+      promo.innerHTML = `
+        <p style="margin-bottom:8px;color:#cbd5e1;font-weight:600">Ваша служба здесь</p>
+        <p style="font-size:11px;margin-bottom:10px">Отогрев, эвакуатор, СТО или доставка в Оскемене</p>
+        <a class="btn-call" href="https://wa.me/${ADMIN_WHATSAPP}?text=${waText}" target="_blank">+ Разместить</a>
+      `;
+      box.appendChild(promo);
+    }
+
+    /* Render Roads */
+    function renderRoads() {
+      const box = document.getElementById("roadsList");
+      box.innerHTML = "";
+      const map = {
+        open: { cls: "st-open", label: "Открыто" },
+        warn: { cls: "st-warn", label: "Ограничение" },
+        closed: { cls: "st-closed", label: "Закрыто" }
+      };
+
+      roads.forEach(r => {
+        const st = map[r.status] || map.open;
+        const row = document.createElement("div");
+        row.className = "road-item";
+        row.innerHTML = `
+          <div class="road-info">
+            <h4>${escapeHtml(r.name)}</h4>
+            <p>${escapeHtml(r.note)}</p>
+            <div class="admin-only" style="margin-top:6px">
+              <button class="mini-btn" onclick="cycleRoad('${r.id}')">Сменить статус</button>
+              <button class="mini-btn" onclick="editRoadNote('${r.id}')">Текст</button>
+            </div>
+          </div>
+          <span class="status-badge ${st.cls}">${st.label}</span>
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    /* Render Chips & Feed */
+    function renderChips() {
+      const box = document.getElementById("districtChips");
+      box.innerHTML = "";
+      DISTRICTS.forEach(d => {
+        const btn = document.createElement("button");
+        btn.className = "chip" + (selectedDistrict === d ? " active" : "");
+        btn.textContent = d;
+        btn.onclick = () => {
+          selectedDistrict = d;
+          renderChips();
+          renderFeed();
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function renderFeed() {
+      const box = document.getElementById("feedList");
+      box.innerHTML = "";
+      const filtered = selectedDistrict === "Все"
+        ? feed
+        : feed.filter(item => item.district === selectedDistrict);
+
+      document.getElementById("feedCount").textContent = `${filtered.length} отметок`;
+
+      if (filtered.length === 0) {
+        box.innerHTML = `<div class="feed-item"><p class="feed-text" style="color:#94a3b8">В этом районе пока нет свежих отметок. Нажмите «+ Сообщить обстановку», если вы рядом.</p></div>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const el = document.createElement("div");
+        el.className = "feed-item";
+        el.innerHTML = `
+          <div class="feed-top">
+            <span class="feed-tag">${escapeHtml(item.type)}</span>
+            <span class="feed-meta">${escapeHtml(item.district)} · ${escapeHtml(item.time)}</span>
+          </div>
+          <p class="feed-text">${escapeHtml(item.note || "Без дополнительного комментария")}</p>
+          <button class="mini-btn danger admin-only" style="margin-top:8px" onclick="deleteFeed(${item.id})">Удалить отметку</button>
+        `;
+        box.appendChild(el);
+      });
+    }
+
+    /* User Actions */
+    function openReportModal() {
+      if (selectedDistrict !== "Все") {
+        document.getElementById("repDistrict").value = selectedDistrict;
+      }
+      document.getElementById("reportModal").classList.add("open");
+    }
+
+    function openServiceModal() {
+      document.getElementById("serviceModal").classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function submitReport() {
+      const district = document.getElementById("repDistrict").value;
+      const type = document.getElementById("repType").value;
+      const note = document.getElementById("repNote").value.trim();
+
+      feed.unshift({
+        id: Date.now(),
+        district,
+        type,
+        note,
+        time: "Только что"
+      });
+
+      saveAll();
+      renderFeed();
+      document.getElementById("repNote").value = "";
+      closeModal("reportModal");
+      showToast("Отметка добавлена в радар");
+    }
+
+    function shareSummary() {
+      const statusText = { open: "🟢 Открыто", warn: "🟡 Ограничение", closed: "🔴 Закрыто" };
+      const lines = roads.map(r => `• ${r.name}: ${statusText[r.status]}`).join("\n");
+      const text = `📍 SÄT · Радар ВКО (Оскемен)\n\nСтатус трасс сейчас:\n${lines}\n\nСмотреть обстановку по районам города: ${window.location.href}`;
+
+      if (navigator.share) {
+        navigator.share({ title: "SÄT · Радар ВКО", text }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(text);
+        showToast("Сводка скопирована для отправки в чат");
+      }
+    }
+
+    /* Admin Actions */
+    let tapCount = 0;
+    let tapTimer = null;
+    document.getElementById("brandTap").addEventListener("click", () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { tapCount = 0; }, 1200);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        const pin = prompt("Введите PIN администратора SÄT:");
+        if (pin === ADMIN_PIN) {
+          document.body.classList.add("is-admin");
+          showToast("Режим администратора включён");
+        } else if (pin !== null) {
+          showToast("Неверный PIN");
+        }
+      }
+    });
+
+    function exitAdmin() {
+      document.body.classList.remove("is-admin");
+      showToast("Выход из режима админа");
+    }
+
+    function cycleRoad(id) {
+      const order = ["open", "warn", "closed"];
+      const r = roads.find(x => x.id === id);
+      if (!r) return;
+      r.status = order[(order.indexOf(r.status) + 1) % order.length];
+      saveAll();
+      renderRoads();
+      document.getElementById("roadsUpdated").textContent = "Обновлено только что";
+    }
+
+    function editRoadNote(id) {
+      const r = roads.find(x => x.id === id);
+      if (!r) return;
+      const next = prompt("Комментарий по трассе:", r.note);
+      if (next !== null) {
+        r.note = next.trim() || r.note;
+        saveAll();
+        renderRoads();
+      }
+    }
+
+    function addService() {
+      const title = document.getElementById("srvTitle").value.trim();
+      const desc = document.getElementById("srvDesc").value.trim();
+      const phone = document.getElementById("srvPhone").value.trim();
+      const vip = document.getElementById("srvVip").value === "true";
+
+      if (!title || !phone) {
+        showToast("Укажите название и телефон");
+        return;
+      }
+
+      services.unshift({ id: Date.now(), title, desc, phone, vip });
+      saveAll();
+      renderServices();
+      document.getElementById("srvTitle").value = "";
+      document.getElementById("srvDesc").value = "";
+      document.getElementById("srvPhone").value = "";
+      closeModal("serviceModal");
+      showToast("Служба добавлена на витрину");
+    }
+
+    function deleteService(id) {
+      services = services.filter(s => s.id !== id);
+      saveAll();
+      renderServices();
+    }
+
+    function deleteFeed(id) {
+      feed = feed.filter(f => f.id !== id);
+      saveAll();
+      renderFeed();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      document.getElementById("clockText").textContent = `Оскемен ${hh}:${mm}`;
+    }
+
+    updateClock();
+    setInterval(updateClock, 30000);
+    renderServices();
+    renderRoads();
+    renderChips();
+    renderFeed();
+  </script>
+</body>
+</html>
