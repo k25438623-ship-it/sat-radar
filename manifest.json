@@ -1,7 +1,8 @@
 {
-  "name": "SÄT · Радар ВКО и Оскемен",
+  "id": "/sat-radar/",
+  "name": "SÄT · Радар ВКО",
   "short_name": "SÄT Радар",
-  "description": "Статусы трасс ВКО, обстановка по районам Оскемена и срочная помощь 24/7",
+  "description": "Трассы из Оскемена и оперативная обстановка по районам города в реальном времени.",
   "start_url": "/sat-radar/",
   "scope": "/sat-radar/",
   "display": "standalone",
@@ -10,8 +11,8 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='system-ui, -apple-system, sans-serif' font-weight='900' font-size='185' letter-spacing='8'%3ES%C3%84T%3C/text%3E%3C/svg%3E",
-      "sizes": "512x512",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230b0e14'/%3E%3Ccircle cx='256' cy='256' r='168' fill='none' stroke='%2338bdf8' stroke-width='16' stroke-opacity='0.35'/%3E%3Ccircle cx='256' cy='256' r='96' fill='none' stroke='%2338bdf8' stroke-width='16' stroke-opacity='0.65'/%3E%3Ccircle cx='256' cy='256' r='26' fill='%23f59e0b'/%3E%3Cpath d='M256 256 L388 124' stroke='%2338bdf8' stroke-width='18' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
