@@ -160,6 +160,77 @@
       white-space: nowrap;
     }
 
+    /* Weather Card */
+    .weather-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .weather-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .weather-temp-main {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .weather-cond {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 3px;
+    }
+
+    .weather-feels {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .weather-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .w-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 11px;
+    }
+
+    .w-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .w-val {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .w-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
     .services-scroll {
       display: flex;
       gap: 10px;
@@ -737,14 +808,52 @@
     </div>
     <div class="roads-card" id="roadsList"></div>
 
-    <!-- 3. Driver Live Road Reports -->
+    <!-- 3. Detailed Live Weather (Oskemen) -->
+    <div class="section-head">
+      <h2>Погода в Оскемене</h2>
+      <small id="weatherUpdated">Загрузка...</small>
+    </div>
+    <div class="weather-card" id="weatherCard">
+      <div class="weather-top">
+        <div>
+          <div class="weather-temp-main" id="wTemp">—°C</div>
+          <div class="weather-cond" id="wCond">Получаем данные метеостанции...</div>
+          <div class="weather-feels" id="wFeels">Ощущается как —°C</div>
+        </div>
+        <button class="mini-btn" onclick="fetchWeather(true)">Обновить</button>
+      </div>
+      <div class="weather-grid">
+        <div class="w-box">
+          <div class="w-label">Ветер и порывы</div>
+          <div class="w-val" id="wWind">— м/с</div>
+          <div class="w-sub" id="wGust">Порывы — м/с</div>
+        </div>
+        <div class="w-box">
+          <div class="w-label">Давление</div>
+          <div class="w-val" id="wPressure">— мм рт. ст.</div>
+          <div class="w-sub" id="wPressureState">Норма ~735 мм</div>
+        </div>
+        <div class="w-box">
+          <div class="w-label">Влажность</div>
+          <div class="w-val" id="wHumidity">—%</div>
+          <div class="w-sub" id="wPrecip">Осадки: — мм</div>
+        </div>
+        <div class="w-box">
+          <div class="w-label">Условия для дороги</div>
+          <div class="w-val" id="wRoadHint">—</div>
+          <div class="w-sub" id="wCoords">49.95°N, 82.63°E</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Driver Live Road Reports -->
     <div class="section-head">
       <h2>Сводка с трасс от водителей</h2>
       <button class="btn-inline-add" onclick="openRoadReportModal()">+ Написать с трассы</button>
     </div>
     <div class="road-reports-scroll" id="roadReportsList"></div>
 
-    <!-- 4. City Live Radar -->
+    <!-- 5. City Live Radar -->
     <div class="section-head">
       <h2>Обстановка по районам</h2>
       <small id="feedCount">Живая лента</small>
@@ -1046,6 +1155,123 @@
     let roads = JSON.parse(localStorage.getItem("sat_radar_roads_v2")) || defaultRoads;
     let roadReports = JSON.parse(localStorage.getItem("sat_radar_road_reports")) || defaultRoadReports;
     let feed = JSON.parse(localStorage.getItem("sat_radar_feed")) || defaultFeed;
+
+    /* Weather helpers */
+    function degToCompass(deg) {
+      if (deg === null || deg === undefined || isNaN(deg)) return "";
+      const dirs = ["С", "ССВ", "СВ", "ВСВ", "В", "ВЮВ", "ЮВ", "ЮЮВ", "Ю", "ЮЮЗ", "ЮЗ", "ЗЮЗ", "З", "ЗСЗ", "СЗ", "ССЗ"];
+      return dirs[Math.round(((deg % 360) + 360) % 360 / 22.5) % 16];
+    }
+
+    function weatherCodeToRu(code) {
+      const map = {
+        0: "Ясно",
+        1: "Преимущественно ясно",
+        2: "Переменная облачность",
+        3: "Пасмурно",
+        45: "Туман",
+        48: "Изморозь / Туман",
+        51: "Слабая морось",
+        53: "Умеренная морось",
+        55: "Сильная морось",
+        56: "Ледяная морось",
+        57: "Сильная ледяная морось",
+        61: "Небольшой дождь",
+        63: "Умеренный дождь",
+        65: "Сильный дождь",
+        66: "Ледяной дождь",
+        67: "Сильный ледяной дождь",
+        71: "Небольшой снег",
+        73: "Умеренный снег",
+        75: "Сильный снег",
+        77: "Снежная крупа",
+        80: "Кратковременный дождь",
+        81: "Ливневый дождь",
+        82: "Сильный ливень",
+        85: "Снегопад",
+        86: "Сильный снегопад",
+        95: "Гроза",
+        96: "Гроза с градом",
+        99: "Сильная гроза с градом"
+      };
+      return map[code] || "Переменная погода";
+    }
+
+    function renderWeatherData(data) {
+      const c = data.current;
+      if (!c) return;
+
+      const tempC = Math.round(c.temperature_2m);
+      const feelsC = Math.round(c.apparent_temperature);
+      const windMs = (c.wind_speed_10m / 3.6).toFixed(1);
+      const gustMs = (c.wind_gusts_10m / 3.6).toFixed(1);
+      const dirText = degToCompass(c.wind_direction_10m);
+      const mmHg = Math.round((c.surface_pressure || c.pressure_msl) * 0.750062);
+      const humidity = Math.round(c.relative_humidity_2m);
+      const precip = c.precipitation ?? 0;
+
+      document.getElementById("wTemp").textContent = `${tempC > 0 ? "+" : ""}${tempC}°C`;
+      document.getElementById("wCond").textContent = weatherCodeToRu(c.weather_code);
+      document.getElementById("wFeels").textContent = `Ощущается как ${feelsC > 0 ? "+" : ""}${feelsC}°C`;
+
+      document.getElementById("wWind").textContent = `${windMs} м/с${dirText ? " · " + dirText : ""}`;
+      document.getElementById("wGust").textContent = `Порывы до ${gustMs} м/с (${Math.round(c.wind_direction_10m || 0)}°)`;
+
+      document.getElementById("wPressure").textContent = `${mmHg} мм рт. ст.`;
+      if (mmHg < 728) {
+        document.getElementById("wPressureState").textContent = "Пониженное давление";
+      } else if (mmHg > 745) {
+        document.getElementById("wPressureState").textContent = "Повышенное / штиль";
+      } else {
+        document.getElementById("wPressureState").textContent = "В пределах нормы";
+      }
+
+      document.getElementById("wHumidity").textContent = `${humidity}%`;
+      document.getElementById("wPrecip").textContent = `Осадки: ${precip} мм`;
+
+      let roadHint = "Штатно";
+      if (tempC <= 1 && tempC >= -6 && (precip > 0 || humidity >= 85)) {
+        roadHint = "Возможен гололёд";
+      } else if (parseFloat(gustMs) >= 12) {
+        roadHint = "Сильные порывы";
+      } else if ([45, 48, 71, 73, 75, 85, 86].includes(c.weather_code)) {
+        roadHint = "Сложная видимость";
+      }
+      document.getElementById("wRoadHint").textContent = roadHint;
+
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      document.getElementById("weatherUpdated").textContent = `Обновлено ${hh}:${mm}`;
+
+      try {
+        localStorage.setItem("sat_radar_weather_cache", JSON.stringify({ data, savedAt: Date.now() }));
+      } catch (e) {}
+    }
+
+    window.fetchWeather = async function(manual = false) {
+      if (manual) {
+        document.getElementById("weatherUpdated").textContent = "Обновляем...";
+      }
+      const url = "https://api.open-meteo.com/v1/forecast?latitude=49.9488&longitude=82.6285&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=kmh&timezone=Asia%2FAlmaty";
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("Weather HTTP");
+        const json = await res.json();
+        renderWeatherData(json);
+        if (manual) showToast("Погода в Оскемене обновлена");
+      } catch (e) {
+        const cached = JSON.parse(localStorage.getItem("sat_radar_weather_cache") || "null");
+        if (cached && cached.data) {
+          renderWeatherData(cached.data);
+          document.getElementById("weatherUpdated").textContent = "Из кэша (нет сети)";
+        } else {
+          document.getElementById("weatherUpdated").textContent = "Нет связи";
+          document.getElementById("wCond").textContent = "Не удалось загрузить погоду";
+        }
+        if (manual) showToast("Проверьте интернет-соединение");
+      }
+    };
 
     function getAllDistricts() {
       const extra = [];
@@ -1712,6 +1938,8 @@
 
     updateClock();
     setInterval(updateClock, 30000);
+    fetchWeather(false);
+    setInterval(() => fetchWeather(false), 600000);
     renderServices();
     renderRoads();
     renderRoadReports();
