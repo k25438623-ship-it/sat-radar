@@ -107,6 +107,12 @@
       color: var(--muted);
     }
 
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .live-pill {
       display: flex;
       align-items: center;
@@ -117,6 +123,28 @@
       border-radius: 999px;
       font-size: 11px;
       color: var(--muted);
+    }
+
+    .user-pill {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      max-width: 115px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .user-pill.show {
+      display: inline-flex;
     }
 
     .dot {
@@ -158,77 +186,6 @@
       border-radius: 8px;
       cursor: pointer;
       white-space: nowrap;
-    }
-
-    /* Weather Card */
-    .weather-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-    }
-
-    .weather-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .weather-temp-main {
-      font-size: 28px;
-      font-weight: 800;
-      line-height: 1.1;
-      color: var(--text);
-    }
-
-    .weather-cond {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--accent);
-      margin-top: 3px;
-    }
-
-    .weather-feels {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .weather-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .w-box {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 9px 11px;
-    }
-
-    .w-label {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }
-
-    .w-val {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-      margin-top: 2px;
-    }
-
-    .w-sub {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 1px;
     }
 
     .services-scroll {
@@ -476,7 +433,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       gap: 8px;
     }
 
@@ -489,6 +446,12 @@
     .feed-meta {
       font-size: 11px;
       color: var(--muted);
+    }
+
+    .feed-author {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 5px;
     }
 
     .feed-text {
@@ -567,11 +530,17 @@
       padding: 4px 8px;
       border-radius: 6px;
       cursor: pointer;
+      text-decoration: none;
     }
 
     .mini-btn.danger {
       border-color: rgba(239, 68, 68, 0.4);
       color: #f87171;
+    }
+
+    .mini-btn.gold {
+      border-color: rgba(245, 158, 11, 0.5);
+      color: #fbbf24;
     }
 
     .bottom-bar {
@@ -616,6 +585,81 @@
       cursor: pointer;
     }
 
+    .btn-google {
+      width: 100%;
+      background: #ffffff;
+      color: #0f172a;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-lbl {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .author-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .author-row {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 11px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .author-info strong {
+      display: block;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .author-info span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
     .disclaimer {
       margin-top: 22px;
       padding: 12px;
@@ -625,6 +669,15 @@
       font-size: 11px;
       color: var(--muted);
       text-align: center;
+    }
+
+    .support-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
     }
 
     .modal-backdrop {
@@ -655,7 +708,13 @@
 
     .modal h3 {
       font-size: 16px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+    }
+
+    .modal-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
     }
 
     .field {
@@ -771,9 +830,12 @@
           <span>Оскемен · Трассы и город</span>
         </div>
       </div>
-      <div class="live-pill">
-        <span class="dot"></span>
-        <span id="clockText">Онлайн</span>
+      <div class="header-right">
+        <button class="user-pill" id="userPill" onclick="handleUserPillClick()" title="Аккаунт автора"></button>
+        <div class="live-pill">
+          <span class="dot"></span>
+          <span id="clockText">Онлайн</span>
+        </div>
       </div>
     </div>
   </header>
@@ -787,7 +849,9 @@
   <main class="container">
     <div class="admin-bar" id="adminBar">
       <span>🔐 Админ SÄT</span>
-      <div>
+      <div style="display:flex;gap:4px;flex-wrap:wrap">
+        <button class="mini-btn gold" id="adminSupportBtn" onclick="openAdminSupportModal()">Заявки (0)</button>
+        <button class="mini-btn" onclick="openStatsModal()">Статистика</button>
         <button class="mini-btn" onclick="openServiceModal()">+ Служба</button>
         <button class="mini-btn" onclick="openRoadModal()">+ Трасса</button>
         <button class="mini-btn danger" onclick="exitAdmin()">Выйти</button>
@@ -808,52 +872,14 @@
     </div>
     <div class="roads-card" id="roadsList"></div>
 
-    <!-- 3. Detailed Live Weather (Oskemen) -->
-    <div class="section-head">
-      <h2>Погода в Оскемене</h2>
-      <small id="weatherUpdated">Загрузка...</small>
-    </div>
-    <div class="weather-card" id="weatherCard">
-      <div class="weather-top">
-        <div>
-          <div class="weather-temp-main" id="wTemp">—°C</div>
-          <div class="weather-cond" id="wCond">Получаем данные метеостанции...</div>
-          <div class="weather-feels" id="wFeels">Ощущается как —°C</div>
-        </div>
-        <button class="mini-btn" onclick="fetchWeather(true)">Обновить</button>
-      </div>
-      <div class="weather-grid">
-        <div class="w-box">
-          <div class="w-label">Ветер и порывы</div>
-          <div class="w-val" id="wWind">— м/с</div>
-          <div class="w-sub" id="wGust">Порывы — м/с</div>
-        </div>
-        <div class="w-box">
-          <div class="w-label">Давление</div>
-          <div class="w-val" id="wPressure">— мм рт. ст.</div>
-          <div class="w-sub" id="wPressureState">Норма ~735 мм</div>
-        </div>
-        <div class="w-box">
-          <div class="w-label">Влажность</div>
-          <div class="w-val" id="wHumidity">—%</div>
-          <div class="w-sub" id="wPrecip">Осадки: — мм</div>
-        </div>
-        <div class="w-box">
-          <div class="w-label">Условия для дороги</div>
-          <div class="w-val" id="wRoadHint">—</div>
-          <div class="w-sub" id="wCoords">49.95°N, 82.63°E</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4. Driver Live Road Reports -->
+    <!-- 3. Driver Live Road Reports -->
     <div class="section-head">
       <h2>Сводка с трасс от водителей</h2>
       <button class="btn-inline-add" onclick="openRoadReportModal()">+ Написать с трассы</button>
     </div>
     <div class="road-reports-scroll" id="roadReportsList"></div>
 
-    <!-- 5. City Live Radar -->
+    <!-- 4. City Live Radar -->
     <div class="section-head">
       <h2>Обстановка по районам</h2>
       <small id="feedCount">Живая лента</small>
@@ -862,7 +888,8 @@
     <div class="feed-list" id="feedList"></div>
 
     <div class="disclaimer">
-      Информация носит справочный характер и формируется на основе открытых данных и сообщений водителей и жителей города. Официальные штормовые предупреждения и закрытия трасс уточняйте по единому номеру <strong>112</strong>.
+      Информация носит справочный характер и формируется на основе открытых данных и сообщений водителей и жителей города. Официальные штормовые предупреждения и закрытия трасс уточняйте по единому номеру <strong>112</strong>.<br />
+      <span class="support-link" onclick="openSupportRequestModal()">Написать в техподдержку / Разместить службу</span>
     </div>
   </main>
 
@@ -870,6 +897,90 @@
     <div class="bottom-inner">
       <button class="btn-primary" onclick="openReportModal()">+ По району города</button>
       <button class="btn-secondary" onclick="shareSummary()">Поделиться сводкой</button>
+    </div>
+  </div>
+
+  <!-- Modal: Google Auth Gate for Posting -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <h3>Войдите через Google, чтобы написать</h3>
+      <p class="modal-desc">Смотреть обстановку можно свободно. Чтобы публиковать отметки и фото с трасс или районов, войдите через Google — это защищает ленту от спама и сохраняет ваши записи за вами.</p>
+      <button class="btn-google" onclick="loginWithGoogle()">
+        <span>G</span>
+        <span>Продолжить с Google</span>
+      </button>
+      <div style="margin-top:10px">
+        <button class="btn-secondary" style="width:100%" onclick="closeModal('authModal')">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Public Support / Placement Request -->
+  <div class="modal-backdrop" id="supportRequestModal">
+    <div class="modal">
+      <h3>Техподдержка и размещение службы</h3>
+      <p class="modal-desc">Оставьте заявку прямо здесь — сообщение придёт администратору SÄT без публикации вашего номера в открытом доступе.</p>
+      <div class="field">
+        <label>Тема обращения</label>
+        <select id="supTopic">
+          <option value="Размещение службы на витрине">Размещение службы на витрине (отогрев, эвакуатор, СТО)</option>
+          <option value="Вопрос или предложение по приложению">Вопрос или предложение по приложению</option>
+          <option value="Жалоба на неточную отметку">Жалоба на неточную отметку</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Ваше имя или название службы</label>
+        <input type="text" id="supName" maxlength="50" placeholder="Например: Отогрев авто «Алтай»" />
+      </div>
+      <div class="field">
+        <label>Ваш телефон / WhatsApp для ответа</label>
+        <input type="tel" id="supContact" maxlength="30" placeholder="+7 705 ..." />
+      </div>
+      <div class="field">
+        <label>Сообщение</label>
+        <input type="text" id="supMessage" maxlength="180" placeholder="Коротко опишите ваш запрос" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('supportRequestModal')">Отмена</button>
+        <button class="btn-primary" onclick="submitSupportRequest()">Отправить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Admin Incoming Support Requests -->
+  <div class="modal-backdrop" id="adminSupportModal">
+    <div class="modal">
+      <h3>Входящие заявки и техподдержка</h3>
+      <div class="author-list" id="adminSupportList"></div>
+      <div style="margin-top:12px">
+        <button class="btn-secondary" style="width:100%" onclick="closeModal('adminSupportModal')">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Admin Stats & Authors -->
+  <div class="modal-backdrop" id="statsModal">
+    <div class="modal">
+      <h3>Посещаемость и авторы SÄT</h3>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num" id="statUniqueToday">0</div>
+          <div class="stat-lbl">Уник. сегодня</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statUniqueTotal">0</div>
+          <div class="stat-lbl">Уник. всего</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statTotalOpens">0</div>
+          <div class="stat-lbl">Открытий</div>
+        </div>
+      </div>
+      <div class="field">
+        <label id="authorsCountLabel">Кто писал в радар (0 авторов)</label>
+        <div class="author-list" id="authorsList"></div>
+      </div>
+      <button class="btn-secondary" style="width:100%" onclick="closeModal('statsModal')">Закрыть</button>
     </div>
   </div>
 
@@ -896,7 +1007,7 @@
         </div>
       </div>
       <div class="field">
-        <label>Комментарий водителям (без регистрации)</label>
+        <label>Комментарий водителям</label>
         <input type="text" id="rrNote" maxlength="120" placeholder="Например: После Секисовки сильный гололёд, ехать 50 км/ч" />
       </div>
       <div class="field">
@@ -1038,6 +1149,13 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import {
       getFirestore,
       collection,
       doc,
@@ -1047,11 +1165,11 @@
       onSnapshot,
       query,
       orderBy,
-      limit
+      limit,
+      increment
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
     const ADMIN_PIN = "2026";
-    const ADMIN_WHATSAPP = "77000000000";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBMunbPJA6-ahngY2vLSKL9DZOLhacNIcE",
@@ -1064,17 +1182,29 @@
     };
 
     const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
     const db = getFirestore(app);
 
     const servicesCol = collection(db, "radar_services");
     const roadsCol = collection(db, "radar_roads");
     const roadReportsCol = collection(db, "radar_road_reports");
     const feedCol = collection(db, "radar_feed");
+    const visitorsCol = collection(db, "radar_visitors");
+    const authorsCol = collection(db, "radar_authors");
+    const bannedCol = collection(db, "radar_banned");
+    const supportCol = collection(db, "radar_support");
 
     const BASE_DISTRICTS = ["Все", "КШТ", "Центр", "Защита", "Согра", "Пристань / Стрелка", "Аблакетка", "Меновное"];
     let selectedDistrict = "Все";
 
     let pendingPhotos = { rr: "", rep: "" };
+    let currentUser = null;
+    let pendingActionAfterLogin = null;
+    let bannedUids = new Set();
+    let visitorsList = [];
+    let authorsList = [];
+    let supportRequests = [];
 
     let myPostIds = new Set(JSON.parse(localStorage.getItem("sat_radar_my_posts") || "[]"));
     function rememberMyPost(docId) {
@@ -1082,8 +1212,91 @@
       myPostIds.add(docId);
       localStorage.setItem("sat_radar_my_posts", JSON.stringify([...myPostIds].slice(-100)));
     }
-    function isMyPost(docId) {
-      return myPostIds.has(docId);
+    function isMyPost(item) {
+      if (currentUser && item.uid && item.uid === currentUser.uid) return true;
+      return myPostIds.has(item.id);
+    }
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    async function trackVisit() {
+      let visitorId = localStorage.getItem("sat_radar_vid");
+      if (!visitorId) {
+        visitorId = "v_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+        localStorage.setItem("sat_radar_vid", visitorId);
+      }
+      const today = getTodayKey();
+      try {
+        await setDoc(doc(db, "radar_visitors", visitorId), {
+          lastSeen: Date.now(),
+          lastDate: today,
+          opens: increment(1),
+          uid: currentUser ? currentUser.uid : "",
+          name: currentUser ? (currentUser.displayName || "") : ""
+        }, { merge: true });
+      } catch (e) {}
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      const pill = document.getElementById("userPill");
+      if (user) {
+        const shortName = (user.displayName || user.email || "Автор").split(" ")[0];
+        pill.textContent = `● ${shortName}`;
+        pill.classList.add("show");
+        try {
+          await setDoc(doc(db, "radar_authors", user.uid), {
+            uid: user.uid,
+            name: user.displayName || "Без имени",
+            email: user.email || "",
+            lastActive: Date.now()
+          }, { merge: true });
+        } catch (e) {}
+
+        if (pendingActionAfterLogin) {
+          const fn = pendingActionAfterLogin;
+          pendingActionAfterLogin = null;
+          fn();
+        }
+      } else {
+        pill.classList.remove("show");
+      }
+      renderRoadReports();
+      renderFeed();
+    });
+
+    window.loginWithGoogle = async function() {
+      try {
+        await signInWithPopup(auth, provider);
+        closeModal("authModal");
+        showToast("Вход выполнен");
+      } catch (e) {
+        showToast("Не удалось войти через Google. Откройте в Chrome");
+      }
+    };
+
+    window.handleUserPillClick = async function() {
+      if (!currentUser) return;
+      if (confirm(`Вы вошли как ${currentUser.displayName || currentUser.email}.\nВыйти из аккаунта?`)) {
+        await signOut(auth);
+        showToast("Вы вышли из аккаунта");
+      }
+    };
+
+    function requireGoogleAuth(nextAction) {
+      if (currentUser) {
+        if (bannedUids.has(currentUser.uid)) {
+          showToast("Публикация для этого аккаунта ограничена");
+          return;
+        }
+        nextAction();
+      } else {
+        pendingActionAfterLogin = nextAction;
+        document.getElementById("authModal").classList.add("open");
+      }
     }
 
     const defaultServices = [
@@ -1132,6 +1345,7 @@
         route: "Оскемен — Алтай / Бухтарма",
         condition: "❄️ Гололёд / Накат",
         note: "На Осиновском перевале скользко, посыпают, но лучше не спешить.",
+        authorName: "Водитель",
         photo: "",
         createdAt: Date.now() - 1500000
       },
@@ -1140,138 +1354,22 @@
         route: "Оскемен — Риддер",
         condition: "✅ Дорога чистая / Проезд свободный",
         note: "Доехал за час, трасса чистая, без перемётов.",
+        authorName: "Водитель",
         photo: "",
         createdAt: Date.now() - 3200000
       }
     ];
 
     const defaultFeed = [
-      { id: "f-101", district: "КШТ", type: "🌫 Сильный смог / НМУ", note: "В районе проспекта Сатпаева ощущается запах гари.", photo: "", timeText: "18 мин назад", createdAt: Date.now() - 1080000 },
-      { id: "f-102", district: "Центр", type: "❄️ Гололёд / Пробка", note: "На Ульбинском мосту скользко, плотный поток.", photo: "", timeText: "35 мин назад", createdAt: Date.now() - 2100000 },
-      { id: "f-103", district: "Защита", type: "✅ Всё спокойно / Чисто", note: "Дороги посыпаны, проезд свободный.", photo: "", timeText: "1 ч назад", createdAt: Date.now() - 3600000 }
+      { id: "f-101", district: "КШТ", type: "🌫 Сильный смог / НМУ", note: "В районе проспекта Сатпаева ощущается запах гари.", authorName: "Житель", photo: "", timeText: "18 мин назад", createdAt: Date.now() - 1080000 },
+      { id: "f-102", district: "Центр", type: "❄️ Гололёд / Пробка", note: "На Ульбинском мосту скользко, плотный поток.", authorName: "Житель", photo: "", timeText: "35 мин назад", createdAt: Date.now() - 2100000 },
+      { id: "f-103", district: "Защита", type: "✅ Всё спокойно / Чисто", note: "Дороги посыпаны, проезд свободный.", authorName: "Житель", photo: "", timeText: "1 ч назад", createdAt: Date.now() - 3600000 }
     ];
 
     let services = JSON.parse(localStorage.getItem("sat_radar_services")) || defaultServices;
     let roads = JSON.parse(localStorage.getItem("sat_radar_roads_v2")) || defaultRoads;
     let roadReports = JSON.parse(localStorage.getItem("sat_radar_road_reports")) || defaultRoadReports;
     let feed = JSON.parse(localStorage.getItem("sat_radar_feed")) || defaultFeed;
-
-    /* Weather helpers */
-    function degToCompass(deg) {
-      if (deg === null || deg === undefined || isNaN(deg)) return "";
-      const dirs = ["С", "ССВ", "СВ", "ВСВ", "В", "ВЮВ", "ЮВ", "ЮЮВ", "Ю", "ЮЮЗ", "ЮЗ", "ЗЮЗ", "З", "ЗСЗ", "СЗ", "ССЗ"];
-      return dirs[Math.round(((deg % 360) + 360) % 360 / 22.5) % 16];
-    }
-
-    function weatherCodeToRu(code) {
-      const map = {
-        0: "Ясно",
-        1: "Преимущественно ясно",
-        2: "Переменная облачность",
-        3: "Пасмурно",
-        45: "Туман",
-        48: "Изморозь / Туман",
-        51: "Слабая морось",
-        53: "Умеренная морось",
-        55: "Сильная морось",
-        56: "Ледяная морось",
-        57: "Сильная ледяная морось",
-        61: "Небольшой дождь",
-        63: "Умеренный дождь",
-        65: "Сильный дождь",
-        66: "Ледяной дождь",
-        67: "Сильный ледяной дождь",
-        71: "Небольшой снег",
-        73: "Умеренный снег",
-        75: "Сильный снег",
-        77: "Снежная крупа",
-        80: "Кратковременный дождь",
-        81: "Ливневый дождь",
-        82: "Сильный ливень",
-        85: "Снегопад",
-        86: "Сильный снегопад",
-        95: "Гроза",
-        96: "Гроза с градом",
-        99: "Сильная гроза с градом"
-      };
-      return map[code] || "Переменная погода";
-    }
-
-    function renderWeatherData(data) {
-      const c = data.current;
-      if (!c) return;
-
-      const tempC = Math.round(c.temperature_2m);
-      const feelsC = Math.round(c.apparent_temperature);
-      const windMs = (c.wind_speed_10m / 3.6).toFixed(1);
-      const gustMs = (c.wind_gusts_10m / 3.6).toFixed(1);
-      const dirText = degToCompass(c.wind_direction_10m);
-      const mmHg = Math.round((c.surface_pressure || c.pressure_msl) * 0.750062);
-      const humidity = Math.round(c.relative_humidity_2m);
-      const precip = c.precipitation ?? 0;
-
-      document.getElementById("wTemp").textContent = `${tempC > 0 ? "+" : ""}${tempC}°C`;
-      document.getElementById("wCond").textContent = weatherCodeToRu(c.weather_code);
-      document.getElementById("wFeels").textContent = `Ощущается как ${feelsC > 0 ? "+" : ""}${feelsC}°C`;
-
-      document.getElementById("wWind").textContent = `${windMs} м/с${dirText ? " · " + dirText : ""}`;
-      document.getElementById("wGust").textContent = `Порывы до ${gustMs} м/с (${Math.round(c.wind_direction_10m || 0)}°)`;
-
-      document.getElementById("wPressure").textContent = `${mmHg} мм рт. ст.`;
-      if (mmHg < 728) {
-        document.getElementById("wPressureState").textContent = "Пониженное давление";
-      } else if (mmHg > 745) {
-        document.getElementById("wPressureState").textContent = "Повышенное / штиль";
-      } else {
-        document.getElementById("wPressureState").textContent = "В пределах нормы";
-      }
-
-      document.getElementById("wHumidity").textContent = `${humidity}%`;
-      document.getElementById("wPrecip").textContent = `Осадки: ${precip} мм`;
-
-      let roadHint = "Штатно";
-      if (tempC <= 1 && tempC >= -6 && (precip > 0 || humidity >= 85)) {
-        roadHint = "Возможен гололёд";
-      } else if (parseFloat(gustMs) >= 12) {
-        roadHint = "Сильные порывы";
-      } else if ([45, 48, 71, 73, 75, 85, 86].includes(c.weather_code)) {
-        roadHint = "Сложная видимость";
-      }
-      document.getElementById("wRoadHint").textContent = roadHint;
-
-      const now = new Date();
-      const hh = String(now.getHours()).padStart(2, "0");
-      const mm = String(now.getMinutes()).padStart(2, "0");
-      document.getElementById("weatherUpdated").textContent = `Обновлено ${hh}:${mm}`;
-
-      try {
-        localStorage.setItem("sat_radar_weather_cache", JSON.stringify({ data, savedAt: Date.now() }));
-      } catch (e) {}
-    }
-
-    window.fetchWeather = async function(manual = false) {
-      if (manual) {
-        document.getElementById("weatherUpdated").textContent = "Обновляем...";
-      }
-      const url = "https://api.open-meteo.com/v1/forecast?latitude=49.9488&longitude=82.6285&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=kmh&timezone=Asia%2FAlmaty";
-      try {
-        const res = await fetch(url);
-        if (!res.ok) throw new Error("Weather HTTP");
-        const json = await res.json();
-        renderWeatherData(json);
-        if (manual) showToast("Погода в Оскемене обновлена");
-      } catch (e) {
-        const cached = JSON.parse(localStorage.getItem("sat_radar_weather_cache") || "null");
-        if (cached && cached.data) {
-          renderWeatherData(cached.data);
-          document.getElementById("weatherUpdated").textContent = "Из кэша (нет сети)";
-        } else {
-          document.getElementById("weatherUpdated").textContent = "Нет связи";
-          document.getElementById("wCond").textContent = "Не удалось загрузить погоду";
-        }
-        if (manual) showToast("Проверьте интернет-соединение");
-      }
-    };
 
     function getAllDistricts() {
       const extra = [];
@@ -1391,11 +1489,10 @@
 
       const promo = document.createElement("div");
       promo.className = "service-card promo-slot";
-      const waText = encodeURIComponent("Здравствуйте! Хочу разместить свою службу в приложении SÄT · Радар ВКО.");
       promo.innerHTML = `
         <p style="margin-bottom:8px;color:#cbd5e1;font-weight:600">Ваша служба здесь</p>
         <p style="font-size:11px;margin-bottom:10px">Отогрев, эвакуатор, СТО или доставка в Оскемене</p>
-        <a class="btn-call" href="https://wa.me/${ADMIN_WHATSAPP}?text=${waText}" target="_blank">+ Разместить</a>
+        <button class="btn-call" onclick="openSupportRequestModal('Размещение службы на витрине')">+ Оставить заявку</button>
       `;
       box.appendChild(promo);
     }
@@ -1439,7 +1536,8 @@
       }
 
       roadReports.forEach(item => {
-        const ownerClass = isMyPost(item.id) ? " is-owner" : "";
+        const ownerClass = isMyPost(item) ? " is-owner" : "";
+        const author = item.authorName || "Водитель";
         const photoHtml = item.photo
           ? `<img class="card-photo" src="${item.photo}" alt="Фото с трассы" onclick="openLightbox(this.src)" />`
           : "";
@@ -1453,7 +1551,7 @@
             ${photoHtml}
           </div>
           <div class="rr-foot">
-            <span>Водитель · ${escapeHtml(formatRelativeTime(item.createdAt))}</span>
+            <span>${escapeHtml(author)} · ${escapeHtml(formatRelativeTime(item.createdAt))}</span>
             <button class="mini-btn danger owner-only" onclick="deleteRoadReport('${item.id}')">Удалить</button>
           </div>
         `;
@@ -1496,8 +1594,9 @@
       }
 
       filtered.forEach(item => {
-        const ownerClass = isMyPost(item.id) ? " is-owner" : "";
+        const ownerClass = isMyPost(item) ? " is-owner" : "";
         const timeLabel = item.createdAt ? formatRelativeTime(item.createdAt) : (item.timeText || "Только что");
+        const author = item.authorName ? `<div class="feed-author">Автор: ${escapeHtml(item.authorName)}</div>` : "";
         const photoHtml = item.photo
           ? `<img class="post-photo" src="${item.photo}" alt="Фото обстановки" onclick="openLightbox(this.src)" />`
           : "";
@@ -1508,6 +1607,7 @@
             <span class="feed-tag">${escapeHtml(item.type)}</span>
             <span class="feed-meta">${escapeHtml(item.district)} · ${escapeHtml(timeLabel)}</span>
           </div>
+          ${author}
           <p class="feed-text">${escapeHtml(item.note || "Без дополнительного комментария")}</p>
           ${photoHtml}
           <div class="item-actions">
@@ -1517,6 +1617,144 @@
         box.appendChild(el);
       });
     }
+
+    function renderStatsModal() {
+      const today = getTodayKey();
+      const uniqueTotal = visitorsList.length;
+      const uniqueToday = visitorsList.filter(v => v.lastDate === today).length;
+      const totalOpens = visitorsList.reduce((sum, v) => sum + (Number(v.opens) || 1), 0);
+
+      document.getElementById("statUniqueToday").textContent = uniqueToday;
+      document.getElementById("statUniqueTotal").textContent = uniqueTotal;
+      document.getElementById("statTotalOpens").textContent = totalOpens;
+
+      const box = document.getElementById("authorsList");
+      box.innerHTML = "";
+      document.getElementById("authorsCountLabel").textContent = `Кто писал в радар (${authorsList.length} авторов)`;
+
+      if (authorsList.length === 0) {
+        box.innerHTML = `<div class="author-row"><div class="author-info"><span>Пока никто не входил через Google для публикации.</span></div></div>`;
+        return;
+      }
+
+      authorsList.forEach(a => {
+        const postsCount =
+          feed.filter(f => f.uid === a.uid).length +
+          roadReports.filter(r => r.uid === a.uid).length;
+        const isBanned = bannedUids.has(a.uid);
+        const row = document.createElement("div");
+        row.className = "author-row";
+        row.innerHTML = `
+          <div class="author-info">
+            <strong>${escapeHtml(a.name || "Без имени")} ${isBanned ? "🚫" : ""}</strong>
+            <span>${escapeHtml(a.email || a.uid)} · Постов: ${postsCount}</span>
+          </div>
+          <button class="mini-btn ${isBanned ? "" : "danger"}" onclick="toggleBanAuthor('${a.uid}')">
+            ${isBanned ? "Разблокировать" : "Блок"}
+          </button>
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    function renderAdminSupportModal() {
+      const btn = document.getElementById("adminSupportBtn");
+      if (btn) btn.textContent = `Заявки (${supportRequests.length})`;
+
+      const box = document.getElementById("adminSupportList");
+      if (!box) return;
+      box.innerHTML = "";
+
+      if (supportRequests.length === 0) {
+        box.innerHTML = `<div class="author-row"><div class="author-info"><span>Новых заявок и сообщений в техподдержку пока нет.</span></div></div>`;
+        return;
+      }
+
+      supportRequests.forEach(req => {
+        const row = document.createElement("div");
+        row.className = "author-row";
+        row.innerHTML = `
+          <div class="author-info">
+            <strong>${escapeHtml(req.topic || "Обращение")} · ${escapeHtml(formatRelativeTime(req.createdAt))}</strong>
+            <span>От: ${escapeHtml(req.name || "Без имени")} (${escapeHtml(req.contact || "без контакта")})</span>
+            <span style="color:#f1f5f9;margin-top:4px">${escapeHtml(req.message || "")}</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px">
+            ${req.contact ? `<a class="mini-btn" href="tel:${escapeHtml(req.contact)}">Позвонить</a>` : ""}
+            <button class="mini-btn danger" onclick="deleteSupportRequest('${req.id}')">Удалить</button>
+          </div>
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    window.openSupportRequestModal = function(presetTopic) {
+      if (presetTopic) {
+        document.getElementById("supTopic").value = presetTopic;
+      }
+      if (currentUser && !document.getElementById("supName").value) {
+        document.getElementById("supName").value = currentUser.displayName || "";
+      }
+      document.getElementById("supportRequestModal").classList.add("open");
+    };
+
+    window.submitSupportRequest = async function() {
+      const topic = document.getElementById("supTopic").value;
+      const name = document.getElementById("supName").value.trim();
+      const contact = document.getElementById("supContact").value.trim();
+      const message = document.getElementById("supMessage").value.trim();
+
+      if (!contact && !message) {
+        showToast("Укажите телефон/WhatsApp или текст сообщения");
+        return;
+      }
+
+      const item = {
+        topic,
+        name: name || "Посетитель",
+        contact,
+        message,
+        uid: currentUser ? currentUser.uid : "",
+        createdAt: Date.now()
+      };
+
+      document.getElementById("supMessage").value = "";
+      closeModal("supportRequestModal");
+
+      try {
+        await addDoc(supportCol, item);
+        showToast("Заявка отправлена администратору");
+      } catch (e) {
+        showToast("Ошибка отправки (проверьте правила Firestore)");
+      }
+    };
+
+    window.deleteSupportRequest = async function(id) {
+      try {
+        await deleteDoc(doc(db, "radar_support", id));
+        showToast("Заявка удалена");
+      } catch (e) {}
+    };
+
+    window.openAdminSupportModal = function() {
+      renderAdminSupportModal();
+      document.getElementById("adminSupportModal").classList.add("open");
+    };
+
+    window.toggleBanAuthor = async function(uid) {
+      if (!uid) return;
+      try {
+        if (bannedUids.has(uid)) {
+          await deleteDoc(doc(db, "radar_banned", uid));
+          showToast("Пользователь разблокирован");
+        } else {
+          await setDoc(doc(db, "radar_banned", uid), { bannedAt: Date.now() });
+          showToast("Пользователь заблокирован");
+        }
+      } catch (e) {
+        showToast("Ошибка изменения статуса");
+      }
+    };
 
     let syncedRoadsOnce = false;
     let seededServices = false;
@@ -1552,6 +1790,7 @@
           roadReports = snap.docs.map(d => ({ id: d.id, ...d.data() }));
           saveCache();
           renderRoadReports();
+          renderStatsModal();
         }
       }, () => {});
 
@@ -1576,7 +1815,28 @@
           saveCache();
           renderChips();
           renderFeed();
+          renderStatsModal();
         }
+      }, () => {});
+
+      onSnapshot(visitorsCol, (snap) => {
+        visitorsList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderStatsModal();
+      }, () => {});
+
+      onSnapshot(query(authorsCol, orderBy("lastActive", "desc")), (snap) => {
+        authorsList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderStatsModal();
+      }, () => {});
+
+      onSnapshot(bannedCol, (snap) => {
+        bannedUids = new Set(snap.docs.map(d => d.id));
+        renderStatsModal();
+      }, () => {});
+
+      onSnapshot(query(supportCol, orderBy("createdAt", "desc"), limit(30)), (snap) => {
+        supportRequests = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderAdminSupportModal();
       }, () => {});
     }
 
@@ -1596,22 +1856,28 @@
     };
 
     window.openRoadReportModal = function() {
-      const sel = document.getElementById("rrRoute");
-      sel.innerHTML = "";
-      roads.forEach(r => {
-        const opt = document.createElement("option");
-        opt.value = r.name;
-        opt.textContent = r.name;
-        sel.appendChild(opt);
+      requireGoogleAuth(() => {
+        const sel = document.getElementById("rrRoute");
+        sel.innerHTML = "";
+        roads.forEach(r => {
+          const opt = document.createElement("option");
+          opt.value = r.name;
+          opt.textContent = r.name;
+          sel.appendChild(opt);
+        });
+        document.getElementById("rrCondition").value = "❄️ Гололёд / Накат";
+        document.getElementById("rrCustomCond").value = "";
+        clearPhoto("rr");
+        toggleCustomRoadCondition();
+        document.getElementById("roadReportModal").classList.add("open");
       });
-      document.getElementById("rrCondition").value = "❄️ Гололёд / Накат";
-      document.getElementById("rrCustomCond").value = "";
-      clearPhoto("rr");
-      toggleCustomRoadCondition();
-      document.getElementById("roadReportModal").classList.add("open");
     };
 
     window.submitRoadReport = async function() {
+      if (!currentUser) {
+        openRoadReportModal();
+        return;
+      }
       const route = document.getElementById("rrRoute").value;
       const condSel = document.getElementById("rrCondition").value;
       const customCond = document.getElementById("rrCustomCond").value.trim();
@@ -1637,6 +1903,9 @@
         condition,
         note,
         photo,
+        uid: currentUser.uid,
+        authorName: currentUser.displayName || currentUser.email || "Водитель",
+        authorEmail: currentUser.email || "",
         createdAt: Date.now()
       };
 
@@ -1651,30 +1920,32 @@
         renderRoadReports();
         showToast("Сообщение с трассы опубликовано");
       } catch (e) {
-        const localId = String(Date.now());
-        rememberMyPost(localId);
-        roadReports.unshift({ id: localId, ...item });
-        saveCache();
-        renderRoadReports();
-        showToast("Сохранено локально");
+        showToast("Ошибка публикации (проверьте правила Firestore)");
       }
     };
 
     window.openReportModal = function() {
-      const repDistrictEl = document.getElementById("repDistrict");
-      const allDistricts = getAllDistricts().filter(d => d !== "Все");
-      if (selectedDistrict !== "Все" && allDistricts.includes(selectedDistrict)) {
-        repDistrictEl.value = selectedDistrict;
-      } else {
-        repDistrictEl.value = "КШТ";
-      }
-      document.getElementById("repCustomDistrict").value = "";
-      document.getElementById("repType").value = "🌫 Сильный смог / НМУ";
-      document.getElementById("repCustomType").value = "";
-      clearPhoto("rep");
-      toggleCustomDistrict();
-      toggleCustomType();
-      document.getElementById("reportModal").classList.add("open");
+      requireGoogleAuth(() => {
+        const repDistrictEl = document.getElementById("repDistrict");
+        const allDistricts = getAllDistricts().filter(d => d !== "Все");
+        if (selectedDistrict !== "Все" && allDistricts.includes(selectedDistrict)) {
+          repDistrictEl.value = selectedDistrict;
+        } else {
+          repDistrictEl.value = "КШТ";
+        }
+        document.getElementById("repCustomDistrict").value = "";
+        document.getElementById("repType").value = "🌫 Сильный смог / НМУ";
+        document.getElementById("repCustomType").value = "";
+        clearPhoto("rep");
+        toggleCustomDistrict();
+        toggleCustomType();
+        document.getElementById("reportModal").classList.add("open");
+      });
+    };
+
+    window.openStatsModal = function() {
+      renderStatsModal();
+      document.getElementById("statsModal").classList.add("open");
     };
 
     window.openServiceModal = function() {
@@ -1690,6 +1961,10 @@
     };
 
     window.submitReport = async function() {
+      if (!currentUser) {
+        openReportModal();
+        return;
+      }
       const distSel = document.getElementById("repDistrict").value;
       const customDist = document.getElementById("repCustomDistrict").value.trim();
       const typeSel = document.getElementById("repType").value;
@@ -1720,6 +1995,9 @@
         type,
         note,
         photo,
+        uid: currentUser.uid,
+        authorName: currentUser.displayName || currentUser.email || "Житель",
+        authorEmail: currentUser.email || "",
         timeText: "Только что",
         createdAt: Date.now()
       };
@@ -1736,13 +2014,7 @@
         renderFeed();
         showToast("Отметка опубликована для всех");
       } catch (e) {
-        const localId = String(Date.now());
-        rememberMyPost(localId);
-        feed.unshift({ id: localId, ...item });
-        saveCache();
-        renderChips();
-        renderFeed();
-        showToast("Сохранено локально");
+        showToast("Ошибка публикации (проверьте правила Firestore)");
       }
     };
 
@@ -1938,8 +2210,7 @@
 
     updateClock();
     setInterval(updateClock, 30000);
-    fetchWeather(false);
-    setInterval(() => fetchWeather(false), 600000);
+    trackVisit();
     renderServices();
     renderRoads();
     renderRoadReports();
