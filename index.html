@@ -39,6 +39,12 @@
       -webkit-touch-callout: default;
     }
 
+    html,
+    body {
+      overscroll-behavior-y: contain;
+      overscroll-behavior: none;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
@@ -160,6 +166,7 @@
       overflow-x: auto;
       padding-bottom: 6px;
       scrollbar-width: none;
+      overscroll-behavior-x: contain;
     }
 
     .services-scroll::-webkit-scrollbar {
@@ -298,6 +305,7 @@
       overflow-x: auto;
       padding-bottom: 6px;
       scrollbar-width: none;
+      overscroll-behavior-x: contain;
     }
 
     .road-reports-scroll::-webkit-scrollbar {
@@ -343,6 +351,8 @@
       justify-content: space-between;
       font-size: 10px;
       color: var(--muted);
+      gap: 6px;
+      margin-top: 6px;
     }
 
     .chips {
@@ -352,6 +362,7 @@
       padding-bottom: 8px;
       margin-bottom: 8px;
       scrollbar-width: none;
+      overscroll-behavior-x: contain;
     }
 
     .chips::-webkit-scrollbar {
@@ -414,6 +425,34 @@
       color: var(--text);
     }
 
+    .post-photo {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .card-photo {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-top: 6px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
     .admin-bar {
       display: none;
       background: rgba(239, 68, 68, 0.12);
@@ -440,6 +479,15 @@
       display: inline-flex;
     }
 
+    .owner-only {
+      display: none;
+    }
+
+    .is-owner .owner-only,
+    body.is-admin .owner-only {
+      display: inline-flex;
+    }
+
     .mini-btn {
       background: var(--card-2);
       border: 1px solid var(--border);
@@ -448,7 +496,6 @@
       padding: 4px 8px;
       border-radius: 6px;
       cursor: pointer;
-      margin-left: 4px;
     }
 
     .mini-btn.danger {
@@ -513,7 +560,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.78);
       z-index: 50;
       align-items: flex-end;
       justify-content: center;
@@ -532,6 +579,7 @@
       padding: 18px 16px 24px;
       max-height: 90vh;
       overflow-y: auto;
+      overscroll-behavior: contain;
     }
 
     .modal h3 {
@@ -563,6 +611,31 @@
       outline: none;
     }
 
+    .photo-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .photo-preview-wrap {
+      display: none;
+      margin-top: 8px;
+      position: relative;
+    }
+
+    .photo-preview-wrap.show {
+      display: block;
+    }
+
+    .photo-preview-img {
+      width: 100%;
+      max-height: 160px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
     .extra-box {
       display: none;
       margin-top: 8px;
@@ -577,6 +650,27 @@
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       margin-top: 14px;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 70;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 85vh;
+      border-radius: 12px;
     }
 
     .toast {
@@ -614,6 +708,10 @@
   </header>
 
   <div class="toast" id="toast"></div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Фото обстановки" />
+  </div>
 
   <main class="container">
     <div class="admin-bar" id="adminBar">
@@ -692,6 +790,19 @@
         <label>Комментарий водителям (без регистрации)</label>
         <input type="text" id="rrNote" maxlength="120" placeholder="Например: После Секисовки сильный гололёд, ехать 50 км/ч" />
       </div>
+      <div class="field">
+        <label>Фото с дороги (необязательно)</label>
+        <div class="photo-row">
+          <label class="mini-btn" style="padding:7px 11px;font-size:12px">
+            📷 Прикрепить фото
+            <input type="file" id="rrPhotoInput" accept="image/*" style="display:none" onchange="handlePhotoSelect(event, 'rr')" />
+          </label>
+          <button type="button" class="mini-btn danger" id="rrPhotoClearBtn" style="display:none" onclick="clearPhoto('rr')">Убрать фото</button>
+        </div>
+        <div class="photo-preview-wrap" id="rrPhotoPreviewWrap">
+          <img id="rrPhotoPreview" class="photo-preview-img" src="" alt="Предпросмотр" />
+        </div>
+      </div>
       <div class="modal-actions">
         <button class="btn-secondary" onclick="closeModal('roadReportModal')">Отмена</button>
         <button class="btn-primary" onclick="submitRoadReport()">Опубликовать</button>
@@ -725,6 +836,7 @@
           <option value="🌫 Сильный смог / НМУ">🌫 Сильный смог / НМУ</option>
           <option value="❄️ Гололёд / Пробка">❄️ Гололёд / Пробка</option>
           <option value="💡 Нет света / воды">💡 Нет света / воды</option>
+          <option value="🛠 Ремонтные работы">🛠 Ремонтные работы</option>
           <option value="🚓 Пост / ДТП на дороге">🚓 Пост / ДТП на дороге</option>
           <option value="✅ Всё спокойно / Чисто">✅ Всё спокойно / Чисто</option>
           <option value="__custom__">✏️ Другое (своя причина)</option>
@@ -735,7 +847,20 @@
       </div>
       <div class="field">
         <label>Коротко по делу (необязательно)</label>
-        <input type="text" id="repNote" maxlength="110" placeholder="Например: Ульбинский мост стоит в сторону центра" />
+        <input type="text" id="repNote" maxlength="110" placeholder="Например: Перекопали проезд, идут ремонтные работы" />
+      </div>
+      <div class="field">
+        <label>Фото с места (ремонтные работы, гололёд и т.д.)</label>
+        <div class="photo-row">
+          <label class="mini-btn" style="padding:7px 11px;font-size:12px">
+            📷 Прикрепить фото
+            <input type="file" id="repPhotoInput" accept="image/*" style="display:none" onchange="handlePhotoSelect(event, 'rep')" />
+          </label>
+          <button type="button" class="mini-btn danger" id="repPhotoClearBtn" style="display:none" onclick="clearPhoto('rep')">Убрать фото</button>
+        </div>
+        <div class="photo-preview-wrap" id="repPhotoPreviewWrap">
+          <img id="repPhotoPreview" class="photo-preview-img" src="" alt="Предпросмотр" />
+        </div>
       </div>
       <div class="modal-actions">
         <button class="btn-secondary" onclick="closeModal('reportModal')">Отмена</button>
@@ -840,6 +965,18 @@
     const BASE_DISTRICTS = ["Все", "КШТ", "Центр", "Защита", "Согра", "Пристань / Стрелка", "Аблакетка", "Меновное"];
     let selectedDistrict = "Все";
 
+    let pendingPhotos = { rr: "", rep: "" };
+
+    let myPostIds = new Set(JSON.parse(localStorage.getItem("sat_radar_my_posts") || "[]"));
+    function rememberMyPost(docId) {
+      if (!docId) return;
+      myPostIds.add(docId);
+      localStorage.setItem("sat_radar_my_posts", JSON.stringify([...myPostIds].slice(-100)));
+    }
+    function isMyPost(docId) {
+      return myPostIds.has(docId);
+    }
+
     const defaultServices = [
       {
         id: "srv-1",
@@ -886,6 +1023,7 @@
         route: "Оскемен — Алтай / Бухтарма",
         condition: "❄️ Гололёд / Накат",
         note: "На Осиновском перевале скользко, посыпают, но лучше не спешить.",
+        photo: "",
         createdAt: Date.now() - 1500000
       },
       {
@@ -893,14 +1031,15 @@
         route: "Оскемен — Риддер",
         condition: "✅ Дорога чистая / Проезд свободный",
         note: "Доехал за час, трасса чистая, без перемётов.",
+        photo: "",
         createdAt: Date.now() - 3200000
       }
     ];
 
     const defaultFeed = [
-      { id: "f-101", district: "КШТ", type: "🌫 Сильный смог / НМУ", note: "В районе проспекта Сатпаева ощущается запах гари.", timeText: "18 мин назад", createdAt: Date.now() - 1080000 },
-      { id: "f-102", district: "Центр", type: "❄️ Гололёд / Пробка", note: "На Ульбинском мосту скользко, плотный поток.", timeText: "35 мин назад", createdAt: Date.now() - 2100000 },
-      { id: "f-103", district: "Защита", type: "✅ Всё спокойно / Чисто", note: "Дороги посыпаны, проезд свободный.", timeText: "1 ч назад", createdAt: Date.now() - 3600000 }
+      { id: "f-101", district: "КШТ", type: "🌫 Сильный смог / НМУ", note: "В районе проспекта Сатпаева ощущается запах гари.", photo: "", timeText: "18 мин назад", createdAt: Date.now() - 1080000 },
+      { id: "f-102", district: "Центр", type: "❄️ Гололёд / Пробка", note: "На Ульбинском мосту скользко, плотный поток.", photo: "", timeText: "35 мин назад", createdAt: Date.now() - 2100000 },
+      { id: "f-103", district: "Защита", type: "✅ Всё спокойно / Чисто", note: "Дороги посыпаны, проезд свободный.", photo: "", timeText: "1 ч назад", createdAt: Date.now() - 3600000 }
     ];
 
     let services = JSON.parse(localStorage.getItem("sat_radar_services")) || defaultServices;
@@ -919,10 +1058,12 @@
     }
 
     function saveCache() {
-      localStorage.setItem("sat_radar_services", JSON.stringify(services));
-      localStorage.setItem("sat_radar_roads_v2", JSON.stringify(roads));
-      localStorage.setItem("sat_radar_road_reports", JSON.stringify(roadReports));
-      localStorage.setItem("sat_radar_feed", JSON.stringify(feed));
+      try {
+        localStorage.setItem("sat_radar_services", JSON.stringify(services));
+        localStorage.setItem("sat_radar_roads_v2", JSON.stringify(roads));
+        localStorage.setItem("sat_radar_road_reports", JSON.stringify(roadReports.slice(0, 15)));
+        localStorage.setItem("sat_radar_feed", JSON.stringify(feed.slice(0, 20)));
+      } catch (e) {}
     }
 
     function showToast(msg) {
@@ -942,6 +1083,65 @@
       if (hours < 24) return `${hours} ч назад`;
       return "Сегодня";
     }
+
+    function compressImage(file, maxWidth = 800, quality = 0.65) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    window.handlePhotoSelect = async function(event, prefix) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImage(file);
+        if (dataUrl.length > 750000) {
+          showToast("Фото слишком большое, выберите другое");
+          return;
+        }
+        pendingPhotos[prefix] = dataUrl;
+        document.getElementById(`${prefix}PhotoPreview`).src = dataUrl;
+        document.getElementById(`${prefix}PhotoPreviewWrap`).classList.add("show");
+        document.getElementById(`${prefix}PhotoClearBtn`).style.display = "inline-flex";
+      } catch (e) {
+        showToast("Не удалось обработать фото");
+      }
+    };
+
+    window.clearPhoto = function(prefix) {
+      pendingPhotos[prefix] = "";
+      const input = document.getElementById(`${prefix}PhotoInput`);
+      if (input) input.value = "";
+      document.getElementById(`${prefix}PhotoPreview`).src = "";
+      document.getElementById(`${prefix}PhotoPreviewWrap`).classList.remove("show");
+      document.getElementById(`${prefix}PhotoClearBtn`).style.display = "none";
+    };
+
+    window.openLightbox = function(src) {
+      if (!src) return;
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    };
+
+    window.closeLightbox = function() {
+      document.getElementById("lightbox").classList.remove("open");
+    };
 
     function renderServices() {
       const box = document.getElementById("servicesList");
@@ -1013,17 +1213,22 @@
       }
 
       roadReports.forEach(item => {
+        const ownerClass = isMyPost(item.id) ? " is-owner" : "";
+        const photoHtml = item.photo
+          ? `<img class="card-photo" src="${item.photo}" alt="Фото с трассы" onclick="openLightbox(this.src)" />`
+          : "";
         const el = document.createElement("div");
-        el.className = "road-report-card";
+        el.className = "road-report-card" + ownerClass;
         el.innerHTML = `
           <div>
             <div class="rr-route">${escapeHtml(item.route)}</div>
             <div class="rr-cond">${escapeHtml(item.condition)}</div>
             <p class="rr-text">${escapeHtml(item.note || "Без дополнительного комментария")}</p>
+            ${photoHtml}
           </div>
           <div class="rr-foot">
             <span>Водитель · ${escapeHtml(formatRelativeTime(item.createdAt))}</span>
-            <button class="mini-btn danger admin-only" onclick="deleteRoadReport('${item.id}')">Удалить</button>
+            <button class="mini-btn danger owner-only" onclick="deleteRoadReport('${item.id}')">Удалить</button>
           </div>
         `;
         box.appendChild(el);
@@ -1065,16 +1270,23 @@
       }
 
       filtered.forEach(item => {
+        const ownerClass = isMyPost(item.id) ? " is-owner" : "";
         const timeLabel = item.createdAt ? formatRelativeTime(item.createdAt) : (item.timeText || "Только что");
+        const photoHtml = item.photo
+          ? `<img class="post-photo" src="${item.photo}" alt="Фото обстановки" onclick="openLightbox(this.src)" />`
+          : "";
         const el = document.createElement("div");
-        el.className = "feed-item";
+        el.className = "feed-item" + ownerClass;
         el.innerHTML = `
           <div class="feed-top">
             <span class="feed-tag">${escapeHtml(item.type)}</span>
             <span class="feed-meta">${escapeHtml(item.district)} · ${escapeHtml(timeLabel)}</span>
           </div>
           <p class="feed-text">${escapeHtml(item.note || "Без дополнительного комментария")}</p>
-          <button class="mini-btn danger admin-only" style="margin-top:8px" onclick="deleteFeed('${item.id}')">Удалить отметку</button>
+          ${photoHtml}
+          <div class="item-actions">
+            <button class="mini-btn danger owner-only" onclick="deleteFeed('${item.id}')">Удалить свою отметку</button>
+          </div>
         `;
         box.appendChild(el);
       });
@@ -1168,6 +1380,7 @@
       });
       document.getElementById("rrCondition").value = "❄️ Гололёд / Накат";
       document.getElementById("rrCustomCond").value = "";
+      clearPhoto("rr");
       toggleCustomRoadCondition();
       document.getElementById("roadReportModal").classList.add("open");
     };
@@ -1177,6 +1390,7 @@
       const condSel = document.getElementById("rrCondition").value;
       const customCond = document.getElementById("rrCustomCond").value.trim();
       const note = document.getElementById("rrNote").value.trim();
+      const photo = pendingPhotos.rr || "";
 
       let condition = condSel;
       if (condSel === "__custom__") {
@@ -1187,8 +1401,8 @@
         condition = `✏️ ${customCond}`;
       }
 
-      if (!note) {
-        showToast("Напишите пару слов о дороге");
+      if (!note && !photo) {
+        showToast("Напишите пару слов о дороге или прикрепите фото");
         return;
       }
 
@@ -1196,18 +1410,24 @@
         route,
         condition,
         note,
+        photo,
         createdAt: Date.now()
       };
 
       document.getElementById("rrNote").value = "";
       document.getElementById("rrCustomCond").value = "";
+      clearPhoto("rr");
       closeModal("roadReportModal");
 
       try {
-        await addDoc(roadReportsCol, item);
+        const ref = await addDoc(roadReportsCol, item);
+        rememberMyPost(ref.id);
+        renderRoadReports();
         showToast("Сообщение с трассы опубликовано");
       } catch (e) {
-        roadReports.unshift({ id: String(Date.now()), ...item });
+        const localId = String(Date.now());
+        rememberMyPost(localId);
+        roadReports.unshift({ id: localId, ...item });
         saveCache();
         renderRoadReports();
         showToast("Сохранено локально");
@@ -1225,6 +1445,7 @@
       document.getElementById("repCustomDistrict").value = "";
       document.getElementById("repType").value = "🌫 Сильный смог / НМУ";
       document.getElementById("repCustomType").value = "";
+      clearPhoto("rep");
       toggleCustomDistrict();
       toggleCustomType();
       document.getElementById("reportModal").classList.add("open");
@@ -1248,6 +1469,7 @@
       const typeSel = document.getElementById("repType").value;
       const customType = document.getElementById("repCustomType").value.trim();
       const note = document.getElementById("repNote").value.trim();
+      const photo = pendingPhotos.rep || "";
 
       let district = distSel;
       if (distSel === "__custom__") {
@@ -1271,6 +1493,7 @@
         district,
         type,
         note,
+        photo,
         timeText: "Только что",
         createdAt: Date.now()
       };
@@ -1278,13 +1501,18 @@
       document.getElementById("repNote").value = "";
       document.getElementById("repCustomDistrict").value = "";
       document.getElementById("repCustomType").value = "";
+      clearPhoto("rep");
       closeModal("reportModal");
 
       try {
-        await addDoc(feedCol, item);
+        const ref = await addDoc(feedCol, item);
+        rememberMyPost(ref.id);
+        renderFeed();
         showToast("Отметка опубликована для всех");
       } catch (e) {
-        feed.unshift({ id: String(Date.now()), ...item });
+        const localId = String(Date.now());
+        rememberMyPost(localId);
+        feed.unshift({ id: localId, ...item });
         saveCache();
         renderChips();
         renderFeed();
