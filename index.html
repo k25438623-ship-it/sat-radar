@@ -163,6 +163,12 @@
       gap: 8px;
     }
 
+    .section-head-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
     .section-head h2 {
       font-size: 14px;
       font-weight: 700;
@@ -186,6 +192,9 @@
       border-radius: 8px;
       cursor: pointer;
       white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
     }
 
     .btn-inline-gold {
@@ -932,35 +941,47 @@
 
     <!-- 1. Urgent Services -->
     <div class="section-head">
-      <h2>Срочная помощь 24/7</h2>
+      <div class="section-head-left">
+        <h2>Срочная помощь 24/7</h2>
+      </div>
       <button class="btn-inline-gold" onclick="openSupportRequestModal('Размещение службы на витрине')">+ Добавить службу</button>
     </div>
     <div class="services-scroll" id="servicesList"></div>
 
-    <!-- 2. Official Highways Status (Admin Only) -->
+    <!-- 2. Official Highways Status -->
     <div class="section-head">
-      <h2>Трассы из Оскемена</h2>
-      <small id="roadsUpdated">Официальный статус</small>
+      <div class="section-head-left">
+        <h2>Трассы из Оскемена</h2>
+        <small id="roadsUpdated">Сверка перед выездом · 1403 / 112</small>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <a class="btn-inline-add" href="https://ru.qaj.kz/maps/" target="_blank" rel="noopener noreferrer">Карта QAJ</a>
+        <a class="btn-inline-add" href="tel:1403">1403</a>
+      </div>
     </div>
     <div class="roads-card" id="roadsList"></div>
 
     <!-- 3. Driver Live Road Reports -->
     <div class="section-head">
-      <h2>Сводка с трасс от водителей</h2>
+      <div class="section-head-left">
+        <h2>Сводка с трасс от водителей</h2>
+      </div>
       <button class="btn-inline-add" onclick="openRoadReportModal()">+ Написать с трассы</button>
     </div>
     <div class="road-reports-scroll" id="roadReportsList"></div>
 
     <!-- 4. City Live Radar -->
     <div class="section-head">
-      <h2>Обстановка по районам</h2>
-      <small id="feedCount">Живая лента</small>
+      <div class="section-head-left">
+        <h2>Обстановка по районам</h2>
+        <small id="feedCount">Живая лента</small>
+      </div>
     </div>
     <div class="chips" id="districtChips"></div>
     <div class="feed-list" id="feedList"></div>
 
     <div class="disclaimer">
-      Информация носит справочный характер и формируется на основе открытых данных и сообщений водителей и жителей города. Официальные штормовые предупреждения и закрытия трасс уточняйте по единому номеру <strong>112</strong>.<br />
+      Информация носит справочный характер и формируется на основе открытых данных и сообщений водителей и жителей города. Официальные штормовые предупреждения и закрытия трасс уточняйте по единому номеру <strong>112</strong> или в колл-центре «ҚазАвтоЖол» <strong>1403</strong>.<br />
       <span class="support-link" onclick="openSupportRequestModal()">Написать в техподдержку / Разместить службу</span>
       <div class="copyright-line">© SÄT · Б.Ш.А. Все права защищены 2026</div>
     </div>
@@ -1300,6 +1321,7 @@
     let visitorsList = [];
     let authorsList = [];
     let supportRequests = [];
+    let roadsLastUpdatedTs = Number(localStorage.getItem("sat_radar_roads_ts") || 0);
 
     let myPostIds = new Set(JSON.parse(localStorage.getItem("sat_radar_my_posts") || "[]"));
     function rememberMyPost(docId) {
@@ -1315,6 +1337,36 @@
     function getTodayKey() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function formatClockTime(ts) {
+      if (!ts) return "";
+      const d = new Date(Number(ts));
+      if (Number.isNaN(d.getTime())) return "";
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      return `${hh}:${mm}`;
+    }
+
+    function renderRoadsUpdatedLabel() {
+      const el = document.getElementById("roadsUpdated");
+      if (!el) return;
+      const t = formatClockTime(roadsLastUpdatedTs);
+      if (t) {
+        el.textContent = `Обновлено в ${t} · 1403 / 112`;
+      } else {
+        el.textContent = "Сверка перед выездом · 1403 / 112";
+      }
+    }
+
+    async function markRoadsUpdated() {
+      const nowTs = Date.now();
+      roadsLastUpdatedTs = nowTs;
+      localStorage.setItem("sat_radar_roads_ts", String(nowTs));
+      renderRoadsUpdatedLabel();
+      try {
+        await setDoc(doc(db, "radar_meta", "roads_status"), { updatedAt: nowTs }, { merge: true });
+      } catch (e) {}
     }
 
     async function trackVisit() {
@@ -1609,6 +1661,7 @@
     function renderRoads() {
       const box = document.getElementById("roadsList");
       box.innerHTML = "";
+      renderRoadsUpdatedLabel();
       const map = {
         open: { cls: "st-open", label: "Открыто" },
         warn: { cls: "st-warn", label: "Ограничение" },
@@ -1875,6 +1928,14 @@
     const LEGACY_SERVICE_IDS = ["srv-1", "srv-2", "srv-3"];
 
     function startRealtimeSync() {
+      onSnapshot(doc(db, "radar_meta", "roads_status"), (snap) => {
+        if (snap.exists() && snap.data().updatedAt) {
+          roadsLastUpdatedTs = Number(snap.data().updatedAt);
+          localStorage.setItem("sat_radar_roads_ts", String(roadsLastUpdatedTs));
+          renderRoadsUpdatedLabel();
+        }
+      }, () => {});
+
       onSnapshot(query(roadsCol, orderBy("order", "asc")), async (snap) => {
         const existingIds = new Set(snap.docs.map(d => d.id));
         if (!syncedRoadsOnce) {
@@ -2187,7 +2248,7 @@
       r.status = nextStatus;
       saveCache();
       renderRoads();
-      document.getElementById("roadsUpdated").textContent = "Обновлено только что";
+      await markRoadsUpdated();
 
       try {
         await setDoc(doc(db, "radar_roads", id), { status: nextStatus }, { merge: true });
@@ -2206,6 +2267,7 @@
         r.note = cleanNote;
         saveCache();
         renderRoads();
+        await markRoadsUpdated();
 
         try {
           await setDoc(doc(db, "radar_roads", id), { note: cleanNote }, { merge: true });
@@ -2234,6 +2296,7 @@
 
       try {
         await setDoc(doc(db, "radar_roads", id), roadObj);
+        await markRoadsUpdated();
         showToast("Трасса добавлена");
       } catch (e) {
         roads.push(roadObj);
