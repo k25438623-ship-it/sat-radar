@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b0e14" />
   <link rel="manifest" href="manifest.json" />
-  <title>САТ · Радар ВКО и Оскемен</title>
+  <title>SÄT · Радар ВКО и Оскемен</title>
   <style>
     :root {
       --bg: #0b0e14;
@@ -863,8 +863,8 @@
 
   <header>
     <div class="header-inner">
-      <div class="brand" id="brandTap" title="САТ · Радар ВКО">
-        <div class="logo-badge">САТ</div>
+      <div class="brand" id="brandTap" title="SÄT · Радар ВКО">
+        <div class="logo-badge">SÄT</div>
         <div class="brand-title">
           <h1>Радар ВКО</h1>
           <span>Оскемен · Трассы и город</span>
@@ -888,7 +888,7 @@
 
   <main class="container">
     <div class="admin-bar" id="adminBar">
-      <span>🔐 Админ САТ</span>
+      <span>🔐 Админ SÄT</span>
       <div style="display:flex;gap:4px;flex-wrap:wrap">
         <button class="mini-btn gold" id="adminSupportBtn" onclick="openAdminSupportModal()">Заявки (0)</button>
         <button class="mini-btn" onclick="openStatsModal()">Статистика</button>
@@ -930,7 +930,7 @@
     <div class="disclaimer">
       Информация носит справочный характер и формируется на основе открытых данных и сообщений водителей и жителей города. Официальные штормовые предупреждения и закрытия трасс уточняйте по единому номеру <strong>112</strong>.<br />
       <span class="support-link" onclick="openSupportRequestModal()">Написать в техподдержку / Разместить службу</span>
-      <div class="copyright-line">© 2026 САТ · Б.Ш.А · Все права защищены</div>
+      <div class="copyright-line">© SÄT · Б.Ш.А. Все права защищены 2026</div>
     </div>
   </main>
 
@@ -959,8 +959,8 @@
   <!-- Modal: Public Support / Placement Request -->
   <div class="modal-backdrop" id="supportRequestModal">
     <div class="modal">
-      <h3>Размещение службы и техподдержка САТ</h3>
-      <p class="modal-desc">Хотите, чтобы вашу службу видели водители и жители Оскемена в блоке «Срочная помощь 24/7»? Оставьте заявку — она придёт администратору САТ.</p>
+      <h3>Размещение службы и техподдержка SÄT</h3>
+      <p class="modal-desc">Хотите, чтобы вашу службу видели водители и жители Оскемена в блоке «Срочная помощь 24/7»? Оставьте заявку — она придёт администратору SÄT.</p>
       <div class="field">
         <label>Тема обращения</label>
         <select id="supTopic">
@@ -1002,7 +1002,7 @@
   <!-- Modal: Admin Stats & Authors -->
   <div class="modal-backdrop" id="statsModal">
     <div class="modal">
-      <h3>Посещаемость и авторы САТ</h3>
+      <h3>Посещаемость и авторы SÄT</h3>
       <div class="stats-grid">
         <div class="stat-card">
           <div class="stat-num gold" id="statNewToday">0</div>
@@ -1021,7 +1021,7 @@
           <div class="stat-lbl">Открытий</div>
         </div>
       </div>
-      <div class="stats-note" id="statsAuthorsSummary">Авторов с входом через Google: 0</div>
+      <div class="stats-note" id="statsAuthorsSummary">Вошли через Google для публикаций: 0 чел.</div>
       <div class="field">
         <label id="authorsCountLabel">Кто писал в радар (0 авторов)</label>
         <div class="author-list" id="authorsList"></div>
@@ -1534,7 +1534,7 @@
         const el = document.createElement("div");
         el.className = "service-card" + (s.vip ? " vip" : "");
         const tagHtml = s.vip
-          ? '<span class="service-tag">★ Партнёр САТ</span>'
+          ? '<span class="service-tag">★ Партнёр SÄT</span>'
           : '<span class="service-tag" style="color:#34d399">Служба 24/7</span>';
         el.innerHTML = `
           <div>
@@ -1782,7 +1782,7 @@
 
       try {
         await addDoc(supportCol, item);
-        showToast("Заявка отправлена администратору САТ");
+        showToast("Заявка отправлена администратору SÄT");
       } catch (e) {
         showToast("Ошибка отправки (проверьте правила Firestore)");
       }
@@ -2091,10 +2091,10 @@
     window.shareSummary = function() {
       const statusText = { open: "🟢 Открыто", warn: "🟡 Ограничение", closed: "🔴 Закрыто" };
       const lines = roads.map(r => `• ${r.name}: ${statusText[r.status]}`).join("\n");
-      const text = `📍 САТ · Радар ВКО (Оскемен)\n\nСтатус трасс сейчас:\n${lines}\n\nСмотреть обстановку и отзывы водителей: ${window.location.href}`;
+      const text = `📍 SÄT · Радар ВКО (Оскемен)\n\nСтатус трасс сейчас:\n${lines}\n\nСмотреть обстановку и отзывы водителей: ${window.location.href}`;
 
       if (navigator.share) {
-        navigator.share({ title: "САТ · Радар ВКО", text }).catch(() => {});
+        navigator.share({ title: "SÄT · Радар ВКО", text }).catch(() => {});
       } else if (navigator.clipboard) {
         navigator.clipboard.writeText(text);
         showToast("Сводка скопирована для отправки в чат");
@@ -2109,7 +2109,7 @@
       tapTimer = setTimeout(() => { tapCount = 0; }, 1200);
       if (tapCount >= 5) {
         tapCount = 0;
-        const pin = prompt("Введите PIN администратора САТ:");
+        const pin = prompt("Введите PIN администратора SÄT:");
         if (pin === ADMIN_PIN) {
           document.body.classList.add("is-admin");
           showToast("Режим администратора включён");
