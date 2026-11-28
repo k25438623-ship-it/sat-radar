@@ -4,7 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b0e14" />
+  <meta name="description" content="Оперативные сводки по погоде, состоянию воздуха (НМУ), дорогам Оскемена и трассам ВКО. Без регистрации и оплат." />
+
+  <!-- Превью ссылки для мессенджеров и соцсетей (Open Graph / Twitter) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SÄT · Радар ВКО" />
+  <meta property="og:title" content="SÄT · Радар ВКО — Оскемен: трассы и город" />
+  <meta property="og:description" content="Информационная сводка по Оскемену (погода, ветер, воздух/НМУ), статус трасс ВКО и телефоны экстренных служб 24/7. Без регистрации." />
+  <meta property="og:image" content="./preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SÄT · Радар ВКО — Оскемен: трассы и город" />
+  <meta name="twitter:description" content="Сводка по погоде, воздуху, дорогам Оскемена и трассам ВКО." />
+  <meta name="twitter:image" content="./preview.png" />
+
   <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="./preview.png" />
   <title>SÄT · Радар ВКО и Оскемен</title>
   <style>
     :root {
@@ -218,13 +232,15 @@
       font-weight: 700;
       color: var(--text);
       margin-bottom: 4px;
+      overflow-wrap: anywhere;
     }
 
     .bulletin-body {
       font-size: 13px;
       color: #e2e8f0;
       white-space: pre-line;
-      line-height: 1.48;
+      overflow-wrap: anywhere;
+      line-height: 1.5;
     }
 
     /* Admin Project News & Plans */
@@ -274,13 +290,15 @@
       font-weight: 700;
       color: var(--text);
       margin-bottom: 4px;
+      overflow-wrap: anywhere;
     }
 
     .news-body {
       font-size: 13px;
       color: #cbd5e1;
       white-space: pre-line;
-      line-height: 1.46;
+      overflow-wrap: anywhere;
+      line-height: 1.48;
     }
 
     .section-head {
@@ -387,6 +405,8 @@
       font-size: 12px;
       color: var(--muted);
       margin-bottom: 10px;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
     }
 
     .btn-call {
@@ -455,6 +475,8 @@
       font-size: 12px;
       color: var(--muted);
       margin-top: 2px;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
     }
 
     .roads-notice {
@@ -505,8 +527,8 @@
     }
 
     .road-report-card {
-      min-width: 245px;
-      max-width: 245px;
+      min-width: 255px;
+      max-width: 265px;
       background: var(--card);
       border: 1px solid var(--border);
       border-left: 3px solid var(--accent);
@@ -535,6 +557,8 @@
       font-size: 12px;
       color: #cbd5e1;
       margin-bottom: 8px;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
     }
 
     .rr-foot {
@@ -622,6 +646,7 @@
       font-size: 13px;
       color: var(--text);
       white-space: pre-line;
+      overflow-wrap: anywhere;
     }
 
     .post-photo {
@@ -972,8 +997,9 @@
     }
 
     .field textarea {
-      min-height: 92px;
+      min-height: 130px;
       resize: vertical;
+      line-height: 1.48;
     }
 
     .photo-row {
@@ -1163,15 +1189,15 @@
   <div class="modal-backdrop" id="newsModal">
     <div class="modal">
       <h3 id="newsModalHeading">Новость / Планы развития SÄT</h3>
-      <p class="modal-desc">Напишите, что вы планируете сделать дальше в проекте, какие функции появятся или какие новости важно знать жителям и водителям.</p>
+      <p class="modal-desc">Можно написать развёрнутый текст с абзацами и списками — длинные сообщения поддерживаются.</p>
       <input type="hidden" id="newsEditId" value="" />
       <div class="field">
         <label>Заголовок новости или плана</label>
-        <input type="text" id="newsTitle" maxlength="80" placeholder="Например: Отмена занятий в школах при морозах и непогоде" />
+        <input type="text" id="newsTitle" maxlength="160" placeholder="Например: Отмена занятий в школах при морозах и непогоде" />
       </div>
       <div class="field">
-        <label>Что планируете сделать / подробности</label>
-        <textarea id="newsBody" maxlength="700" placeholder="В ближайших планах развития SÄT — запуск раздела со сведениями об отмене занятий в школах при морозах и неблагоприятных погодных условиях. Информация будет размещаться своевременно на основании официальных сообщений уполномоченных органов и ведомств."></textarea>
+        <label>Подробный текст новости / планов (до 2500 символов)</label>
+        <textarea id="newsBody" maxlength="2500" style="min-height:170px" placeholder="В ближайших планах развития SÄT — запуск раздела со сведениями об отмене занятий в школах при морозах и неблагоприятных погодных условиях. Информация будет размещаться своевременно на основании официальных сообщений уполномоченных органов и ведомств."></textarea>
       </div>
       <div class="modal-actions">
         <button class="btn-secondary" onclick="closeModal('newsModal')">Отмена</button>
@@ -1184,7 +1210,7 @@
   <div class="modal-backdrop" id="bulletinModal">
     <div class="modal">
       <h3 id="bulletinModalHeading">Новая официальная сводка от Админа SÄT</h3>
-      <p class="modal-desc">Эта сводка закрепится в самом верху приложения в отдельной выделенной карточке с пометкой «Сводка · Админ SÄT».</p>
+      <p class="modal-desc">Закрепляется в самом верху приложения. Поддерживаются подробные сводки по городу, воздуху и погоде.</p>
       <input type="hidden" id="bulEditId" value="" />
       <div class="field">
         <label>Важность карточки</label>
@@ -1195,11 +1221,11 @@
       </div>
       <div class="field">
         <label>Заголовок сводки</label>
-        <input type="text" id="bulTitle" maxlength="80" placeholder="Например: Официальная сводка по Оскемену (28.11, данные Казгидромет)" />
+        <input type="text" id="bulTitle" maxlength="160" placeholder="Например: Официальная сводка по Оскемену (28.11, данные Казгидромет)" />
       </div>
       <div class="field">
-        <label>Текст сводки</label>
-        <textarea id="bulBody" maxlength="700" placeholder="Опишите актуальную обстановку по трассам и районам Оскемена..."></textarea>
+        <label>Полный текст сводки (до 3000 символов)</label>
+        <textarea id="bulBody" maxlength="3000" style="min-height:190px" placeholder="Опишите актуальную обстановку по городу, воздуху/НМУ, погоде и районам..."></textarea>
       </div>
       <div class="field">
         <label>Фото или схема (необязательно)</label>
@@ -1267,15 +1293,15 @@
       </div>
       <div class="field">
         <label>Ваше имя или название службы</label>
-        <input type="text" id="supName" maxlength="50" placeholder="Например: Отогрев авто «Алтай»" />
+        <input type="text" id="supName" maxlength="80" placeholder="Например: Отогрев авто «Алтай»" />
       </div>
       <div class="field">
         <label>Ваш телефон / WhatsApp для связи</label>
-        <input type="tel" id="supContact" maxlength="30" placeholder="+7 705 ..." />
+        <input type="tel" id="supContact" maxlength="40" placeholder="+7 705 ..." />
       </div>
       <div class="field">
-        <label>Описание услуги или вопрос</label>
-        <input type="text" id="supMessage" maxlength="180" placeholder="Например: Выезд по всем районам за 20 мин" />
+        <label>Описание услуги или подробный вопрос (до 1000 символов)</label>
+        <textarea id="supMessage" maxlength="1000" placeholder="Например: Выезд по всем районам за 20 мин, график работы, условия..."></textarea>
       </div>
       <div class="modal-actions">
         <button class="btn-secondary" onclick="closeModal('supportRequestModal')">Отмена</button>
@@ -1345,12 +1371,12 @@
           <option value="__custom__">✏️ Другое (своя причина)</option>
         </select>
         <div class="extra-box" id="rrCustomCondBox">
-          <input type="text" id="rrCustomCond" maxlength="50" placeholder="Укажите причину, например: Сильный боковой ветер" />
+          <input type="text" id="rrCustomCond" maxlength="100" placeholder="Укажите причину, например: Сильный боковой ветер" />
         </div>
       </div>
       <div class="field">
-        <label>Комментарий водителям</label>
-        <input type="text" id="rrNote" maxlength="160" placeholder="Например: После Секисовки сильный гололёд, ехать 50 км/ч" />
+        <label>Комментарий водителям (до 800 символов)</label>
+        <textarea id="rrNote" maxlength="800" placeholder="Опишите состояние покрытия, видимость, участки очистки или посты..."></textarea>
       </div>
       <div class="field">
         <label>Фото с дороги (необязательно)</label>
@@ -1389,7 +1415,7 @@
           <option value="__custom__">➕ Другой район / место (вписать свой)</option>
         </select>
         <div class="extra-box" id="repCustomDistrictBox">
-          <input type="text" id="repCustomDistrict" maxlength="45" placeholder="Например: Весь город (Оскемен) или Ахмирово" />
+          <input type="text" id="repCustomDistrict" maxlength="80" placeholder="Например: Весь город (Оскемен) или Ахмирово" />
         </div>
       </div>
       <div class="field">
@@ -1404,12 +1430,12 @@
           <option value="__custom__">✏️ Другое (своя причина)</option>
         </select>
         <div class="extra-box" id="repCustomTypeBox">
-          <input type="text" id="repCustomType" maxlength="55" placeholder="Укажите свою причину" />
+          <input type="text" id="repCustomType" maxlength="100" placeholder="Укажите свою причину" />
         </div>
       </div>
       <div class="field">
-        <label>Коротко по делу (необязательно)</label>
-        <textarea id="repNote" maxlength="450" placeholder="Опишите обстановку коротко по делу..."></textarea>
+        <label>Подробное сообщение по району (до 1200 символов)</label>
+        <textarea id="repNote" maxlength="1200" placeholder="Опишите обстановку в районе, улицы, мосты или детали..."></textarea>
       </div>
       <div class="field">
         <label>Фото с места (ремонтные работы, гололёд и т.д.)</label>
@@ -1437,15 +1463,15 @@
       <h3>Добавить карточку службы (Витрина)</h3>
       <div class="field">
         <label>Название услуги</label>
-        <input type="text" id="srvTitle" placeholder="Например: Отогрев авто 24/7" />
+        <input type="text" id="srvTitle" maxlength="100" placeholder="Например: Отогрев авто 24/7" />
       </div>
       <div class="field">
-        <label>Короткое описание</label>
-        <input type="text" id="srvDesc" placeholder="Выезд за 15 мин по всем районам" />
+        <label>Описание услуги (до 500 символов)</label>
+        <textarea id="srvDesc" maxlength="500" style="min-height:80px" placeholder="Выезд по всем районам, график, дополнительные услуги"></textarea>
       </div>
       <div class="field">
         <label>Телефон (формат +77... или 112)</label>
-        <input type="tel" id="srvPhone" placeholder="+77050000000" />
+        <input type="tel" id="srvPhone" maxlength="30" placeholder="+77050000000" />
       </div>
       <div class="field">
         <label>Выделение VIP (золотая карточка)</label>
@@ -1467,7 +1493,7 @@
       <h3>Добавить направление трассы</h3>
       <div class="field">
         <label>Маршрут</label>
-        <input type="text" id="roadName" placeholder="Например: Оскемен — Таврическое" />
+        <input type="text" id="roadName" maxlength="120" placeholder="Например: Оскемен — Таврическое" />
       </div>
       <div class="field">
         <label>Статус</label>
@@ -1478,8 +1504,8 @@
         </select>
       </div>
       <div class="field">
-        <label>Комментарий</label>
-        <input type="text" id="roadNote" placeholder="Движение открыто для всех видов транспорта" />
+        <label>Комментарий по трассе (до 600 символов)</label>
+        <textarea id="roadNote" maxlength="600" style="min-height:85px" placeholder="Движение открыто для всех видов транспорта"></textarea>
       </div>
       <div class="modal-actions">
         <button class="btn-secondary" onclick="closeModal('roadModal')">Отмена</button>
@@ -1719,14 +1745,14 @@
     ];
 
     const defaultRoads = [
-      { id: "ridder", order: 1, name: "Оскемен — Риддер", status: "warn", note: "С 06:00 ограничение для грузовых и автобусов (15–105 км, Белоусовка — Риддер) из-за метели и гололёда. Ориентировочно до 10:00" },
-      { id: "altai", order: 2, name: "Оскемен — Алтай / Бухтарма", status: "open", note: "Проезд открыт для всех видов транспорта. Через Осиновский перевал снег, метель, гололёд и сильный ветер" },
-      { id: "serebryansk", order: 3, name: "Оскемен — Серебрянск", status: "open", note: "Движение открыто для всех видов транспорта. На перевале и подъёмах местами гололёд и порывистый ветер" },
-      { id: "kurchum", order: 4, name: "Оскемен — Самарское — Курчум", status: "open", note: "Движение открыто для всех видов транспорта, местами гололёд и низовая метель" },
-      { id: "shemonaikha", order: 5, name: "Оскемен — Шемонаиха (граница РФ)", status: "warn", note: "С 06:00 ограничение для грузовых и автобусов (1126–1212 км, Предгорное — гр. РФ) из-за непогоды. Ориентировочно до 10:00" },
-      { id: "zaisan", order: 6, name: "Оскемен — Калбатау — Зайсан — Майкапчагай", status: "open", note: "Трасса открыта для всех видов транспорта, местами гололёд и сильный порывистый ветер до 23–28 м/с" },
-      { id: "astana", order: 7, name: "Оскемен — Семей — Павлодар — Астана", status: "open", note: "Магистраль открыта для всех видов транспорта, местами гололёд и порывистый ветер" },
-      { id: "almaty", order: 8, name: "Оскемен — Калбатау — Аягоз — Алматы", status: "open", note: "Проезд открыт для всех видов транспорта, местами гололёд и сильный боковой ветер" }
+      { id: "ridder", order: 1, name: "Оскемен — Риддер", status: "open", note: "Движение открыто для всех видов транспорта (сверка по карте QAJ / 1403). Учитывайте осадки и гололёд." },
+      { id: "altai", order: 2, name: "Оскемен — Алтай / Бухтарма", status: "open", note: "Проезд открыт для всех видов транспорта. Через Осиновский перевал снег, низовая метель, гололёд и сильный ветер." },
+      { id: "serebryansk", order: 3, name: "Оскемен — Серебрянск", status: "open", note: "Движение открыто для всех видов транспорта. На подъёмах местами гололёд и порывистый ветер." },
+      { id: "kurchum", order: 4, name: "Оскемен — Самарское — Курчум", status: "open", note: "Движение открыто для всех видов транспорта, местами гололёд и низовая метель." },
+      { id: "shemonaikha", order: 5, name: "Оскемен — Шемонаиха (граница РФ)", status: "open", note: "Ограничения сняты, движение открыто для всех видов транспорта (сверка по карте QAJ / 1403)." },
+      { id: "zaisan", order: 6, name: "Оскемен — Калбатау — Зайсан — Майкапчагай", status: "open", note: "Трасса открыта для всех видов транспорта, местами гололёд и сильный порывистый ветер до 23–28 м/с." },
+      { id: "astana", order: 7, name: "Оскемен — Семей — Павлодар — Астана", status: "open", note: "Магистраль открыта для всех видов транспорта, местами гололёд и порывистый ветер." },
+      { id: "almaty", order: 8, name: "Оскемен — Калбатау — Аягоз — Алматы", status: "open", note: "Проезд открыт для всех видов транспорта, местами гололёд и сильный боковой ветер." }
     ];
 
     const LEGACY_ROAD_IDS = ["samarskoe", "semey", "ayagoz", "katon", "glubokoe"];
@@ -1744,8 +1770,8 @@
       {
         id: "rr-2",
         route: "Оскемен — Риддер",
-        condition: "🌨 Метель / Плохая видимость",
-        note: "До 10:00 ограничение для фур и автобусов после Белоусовки, легковые едут аккуратно.",
+        condition: "✅ Дорога чистая / Проезд свободный",
+        note: "Ограничения сняты, проезд открыт для всех видов транспорта, но местами скользко.",
         authorName: "Водитель",
         photo: "",
         createdAt: Date.now() - 3200000
@@ -1753,9 +1779,9 @@
     ];
 
     const defaultFeed = [
-      { id: "f-101", district: "КШТ", type: "❄️ Гололёд / Пробка", note: "Утром на проспекте Сатпаева скользко после ночных осадков, порывистый ветер.", authorName: "Житель", photo: "", timeText: "18 мин назад", createdAt: Date.now() - 1080000 },
-      { id: "f-102", district: "Центр", type: "❄️ Гололёд / Пробка", note: "На Ульбинском мосту скользко, соблюдайте дистанцию.", authorName: "Житель", photo: "", timeText: "35 мин назад", createdAt: Date.now() - 2100000 },
-      { id: "f-103", district: "Защита", type: "✅ Всё спокойно / Чисто", note: "Дороги посыпаны, проезд свободный.", authorName: "Житель", photo: "", timeText: "1 ч назад", createdAt: Date.now() - 3600000 }
+      { id: "f-101", district: "КШТ", type: "❄️ Гололёд / Пробка", note: "На проспекте Сатпаева скользко после осадков, порывистый ветер.", authorName: "Житель", photo: "", timeText: "18 мин назад", createdAt: Date.now() - 1080000 },
+      { id: "f-102", district: "Центр", type: "❄️ Гололёд / Пробка", note: "На мостах скользко, соблюдайте дистанцию и скоростной режим.", authorName: "Житель", photo: "", timeText: "35 мин назад", createdAt: Date.now() - 2100000 },
+      { id: "f-103", district: "Защита", type: "✅ Всё спокойно / Чисто", note: "Основные магистрали проездные, воздух продувается ветром.", authorName: "Житель", photo: "", timeText: "1 ч назад", createdAt: Date.now() - 3600000 }
     ];
 
     let bulletins = JSON.parse(localStorage.getItem("sat_radar_bulletins")) || [];
@@ -2149,7 +2175,7 @@
           <div class="author-info">
             <strong>${escapeHtml(req.topic || "Обращение")} · ${escapeHtml(formatRelativeTime(req.createdAt))}</strong>
             <span>От: ${escapeHtml(req.name || "Без имени")} (${escapeHtml(req.contact || "без контакта")})</span>
-            <span style="color:#f1f5f9;margin-top:4px">${escapeHtml(req.message || "")}</span>
+            <span style="color:#f1f5f9;margin-top:4px;white-space:pre-line;overflow-wrap:anywhere">${escapeHtml(req.message || "")}</span>
           </div>
           <div style="display:flex;flex-direction:column;gap:5px">
             ${req.contact ? `<a class="mini-btn" href="tel:${escapeHtml(req.contact)}">Позвонить</a>` : ""}
@@ -2540,7 +2566,7 @@
       }
 
       if (!note && !photo) {
-        showToast("Напишите пару слов о дороге или прикрепите фото");
+        showToast("Напишите подробнее о дороге или прикрепите фото");
         return;
       }
 
@@ -2666,14 +2692,24 @@
 
     window.shareSummary = function() {
       const statusText = { open: "🟢 Открыто", warn: "🟡 Ограничение", closed: "🔴 Закрыто" };
-      const lines = roads.map(r => `• ${r.name}: ${statusText[r.status]}`).join("\n");
-      const text = `📍 SÄT · Радар ВКО (Оскемен)\n\nСводка по трассам (сверка по 1403 / QAJ):\n${lines}\n\nСмотреть обстановку и отзывы водителей: ${window.location.href}`;
+      const lines = roads.map(r => `• ${r.name}: ${statusText[r.status] || "Открыто"}`).join("\n");
+      const text = [
+        "SÄT · Радар ВКО — информационная сводка по Оскемену и области",
+        "",
+        "Актуальные данные по состоянию республиканских трасс, погодной обстановке по городу и круглосуточные номера экстренных служб (112, 1403).",
+        "",
+        "Трассы из Оскемена:",
+        lines,
+        "",
+        "Страница открывается в браузере, без регистрации и без ввода каких-либо личных данных:",
+        window.location.href
+      ].join("\n");
 
       if (navigator.share) {
-        navigator.share({ title: "SÄT · Радар ВКО", text }).catch(() => {});
+        navigator.share({ title: "SÄT · Радар ВКО — Оскемен и трассы", text }).catch(() => {});
       } else if (navigator.clipboard) {
         navigator.clipboard.writeText(text);
-        showToast("Сводка скопирована для отправки в чат");
+        showToast("Сообщение со ссылкой скопировано");
       }
     };
 
