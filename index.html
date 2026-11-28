@@ -160,7 +160,7 @@
       display: none;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .admin-bulletins-wrap.has-items {
@@ -225,6 +225,62 @@
       color: #e2e8f0;
       white-space: pre-line;
       line-height: 1.48;
+    }
+
+    /* Admin Project News & Plans */
+    .project-news-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .project-news-wrap.has-items {
+      display: flex;
+    }
+
+    .news-card {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.09) 0%, rgba(19, 24, 34, 0.98) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-left: 4px solid var(--green);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .news-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .news-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.14);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .news-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .news-body {
+      font-size: 13px;
+      color: #cbd5e1;
+      white-space: pre-line;
+      line-height: 1.46;
     }
 
     .section-head {
@@ -657,6 +713,11 @@
       color: var(--accent);
     }
 
+    .mini-btn.green {
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #34d399;
+    }
+
     .bottom-bar {
       position: fixed;
       bottom: 0;
@@ -1025,6 +1086,7 @@
       <span>🔐 Админ SÄT</span>
       <div style="display:flex;gap:4px;flex-wrap:wrap">
         <button class="mini-btn accent" onclick="openBulletinModal()">+ Сводка SÄT</button>
+        <button class="mini-btn green" onclick="openNewsModal()">+ Новость SÄT</button>
         <button class="mini-btn gold" id="adminSupportBtn" onclick="openAdminSupportModal()">Заявки (0)</button>
         <button class="mini-btn" onclick="openStatsModal()">Статистика</button>
         <button class="mini-btn" onclick="openServiceModal()">+ Служба</button>
@@ -1035,6 +1097,9 @@
 
     <!-- 0. Pinned Official Admin Bulletins -->
     <div class="admin-bulletins-wrap" id="adminBulletinsList"></div>
+
+    <!-- 0.1. Admin Project News & Plans -->
+    <div class="project-news-wrap" id="projectNewsList"></div>
 
     <!-- 1. Urgent Services -->
     <div class="section-head">
@@ -1091,6 +1156,27 @@
     <div class="bottom-inner">
       <button class="btn-primary" onclick="openReportModal()">+ По району города</button>
       <button class="btn-secondary" onclick="shareSummary()">Поделиться сводкой</button>
+    </div>
+  </div>
+
+  <!-- Modal: Admin Create/Edit Project News & Plans -->
+  <div class="modal-backdrop" id="newsModal">
+    <div class="modal">
+      <h3 id="newsModalHeading">Новость / Планы развития SÄT</h3>
+      <p class="modal-desc">Напишите, что вы планируете сделать дальше в проекте, какие функции появятся или какие новости важно знать жителям и водителям.</p>
+      <input type="hidden" id="newsEditId" value="" />
+      <div class="field">
+        <label>Заголовок новости или плана</label>
+        <input type="text" id="newsTitle" maxlength="80" placeholder="Например: Скоро добавим отмену занятий в школах при морозах" />
+      </div>
+      <div class="field">
+        <label>Что планируете сделать / подробности</label>
+        <textarea id="newsBody" maxlength="700" placeholder="Опишите ваши планы и обновления по развитию SÄT..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('newsModal')">Отмена</button>
+        <button class="btn-primary" onclick="submitNews()">Опубликовать новость</button>
+      </div>
     </div>
   </div>
 
@@ -1444,6 +1530,7 @@
     const db = getFirestore(app);
 
     const bulletinsCol = collection(db, "radar_bulletins");
+    const newsCol = collection(db, "radar_news");
     const servicesCol = collection(db, "radar_services");
     const roadsCol = collection(db, "radar_roads");
     const roadReportsCol = collection(db, "radar_road_reports");
@@ -1672,6 +1759,7 @@
     ];
 
     let bulletins = JSON.parse(localStorage.getItem("sat_radar_bulletins")) || [];
+    let projectNews = JSON.parse(localStorage.getItem("sat_radar_news")) || [];
     let services = JSON.parse(localStorage.getItem("sat_radar_services_v2")) || defaultServices;
     let roads = JSON.parse(localStorage.getItem("sat_radar_roads_v2")) || defaultRoads;
     let roadReports = JSON.parse(localStorage.getItem("sat_radar_road_reports")) || defaultRoadReports;
@@ -1690,6 +1778,7 @@
     function saveCache() {
       try {
         localStorage.setItem("sat_radar_bulletins", JSON.stringify(bulletins.slice(0, 10)));
+        localStorage.setItem("sat_radar_news", JSON.stringify(projectNews.slice(0, 10)));
         localStorage.setItem("sat_radar_services_v2", JSON.stringify(services));
         localStorage.setItem("sat_radar_roads_v2", JSON.stringify(roads));
         localStorage.setItem("sat_radar_road_reports", JSON.stringify(roadReports.slice(0, 15)));
@@ -1802,6 +1891,35 @@
           <div class="item-actions admin-only">
             <button class="mini-btn" onclick="editBulletin('${b.id}')">Изменить</button>
             <button class="mini-btn danger" onclick="deleteBulletin('${b.id}')">Удалить сводку</button>
+          </div>
+        `;
+        box.appendChild(card);
+      });
+    }
+
+    function renderProjectNews() {
+      const box = document.getElementById("projectNewsList");
+      box.innerHTML = "";
+      if (!projectNews || projectNews.length === 0) {
+        box.classList.remove("has-items");
+        return;
+      }
+      box.classList.add("has-items");
+
+      projectNews.forEach(n => {
+        const timeStr = formatClockTime(n.updatedAt || n.createdAt);
+        const card = document.createElement("div");
+        card.className = "news-card";
+        card.innerHTML = `
+          <div class="news-head">
+            <span class="news-badge">🚀 Новости SÄT · Планы</span>
+            <span class="bulletin-time">${timeStr ? `Обновлено в ${timeStr}` : formatRelativeTime(n.createdAt)}</span>
+          </div>
+          ${n.title ? `<div class="news-title">${escapeHtml(n.title)}</div>` : ""}
+          <div class="news-body">${escapeHtml(n.body || "")}</div>
+          <div class="item-actions admin-only">
+            <button class="mini-btn" onclick="editNews('${n.id}')">Изменить</button>
+            <button class="mini-btn danger" onclick="deleteNews('${n.id}')">Удалить новость</button>
           </div>
         `;
         box.appendChild(card);
@@ -2042,6 +2160,69 @@
       });
     }
 
+    window.openNewsModal = function() {
+      document.getElementById("newsEditId").value = "";
+      document.getElementById("newsModalHeading").textContent = "Новость / Планы развития SÄT";
+      document.getElementById("newsTitle").value = "";
+      document.getElementById("newsBody").value = "";
+      document.getElementById("newsModal").classList.add("open");
+    };
+
+    window.editNews = function(id) {
+      const n = projectNews.find(x => x.id === id);
+      if (!n) return;
+      document.getElementById("newsEditId").value = n.id;
+      document.getElementById("newsModalHeading").textContent = "Изменить новость SÄT";
+      document.getElementById("newsTitle").value = n.title || "";
+      document.getElementById("newsBody").value = n.body || "";
+      document.getElementById("newsModal").classList.add("open");
+    };
+
+    window.submitNews = async function() {
+      const editId = document.getElementById("newsEditId").value;
+      const title = document.getElementById("newsTitle").value.trim();
+      const body = document.getElementById("newsBody").value.trim();
+
+      if (!title && !body) {
+        showToast("Введите заголовок или текст новости");
+        return;
+      }
+
+      const nowTs = Date.now();
+      closeModal("newsModal");
+
+      try {
+        if (editId) {
+          await setDoc(doc(db, "radar_news", editId), {
+            title,
+            body,
+            updatedAt: nowTs
+          }, { merge: true });
+          showToast("Новость SÄT обновлена");
+        } else {
+          await addDoc(newsCol, {
+            title,
+            body,
+            createdAt: nowTs,
+            updatedAt: nowTs
+          });
+          showToast("Новость / планы опубликованы");
+        }
+      } catch (e) {
+        showToast("Ошибка сохранения новости в базу");
+      }
+    };
+
+    window.deleteNews = async function(id) {
+      projectNews = projectNews.filter(n => n.id !== id);
+      saveCache();
+      renderProjectNews();
+      try {
+        await deleteDoc(doc(db, "radar_news", id));
+        showToast("Новость удалена");
+      } catch (e) {}
+    };
+
     window.openBulletinModal = function() {
       document.getElementById("bulEditId").value = "";
       document.getElementById("bulletinModalHeading").textContent = "Новая официальная сводка от Админа SÄT";
@@ -2199,6 +2380,12 @@
         bulletins = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         saveCache();
         renderBulletins();
+      }, () => {});
+
+      onSnapshot(query(newsCol, orderBy("createdAt", "desc"), limit(10)), (snap) => {
+        projectNews = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        saveCache();
+        renderProjectNews();
       }, () => {});
 
       onSnapshot(doc(db, "radar_meta", "roads_status"), (snap) => {
@@ -2502,6 +2689,7 @@
         if (pin === ADMIN_PIN) {
           document.body.classList.add("is-admin");
           renderBulletins();
+          renderProjectNews();
           renderRoadReports();
           renderFeed();
           showToast("Режим администратора включён");
@@ -2514,6 +2702,7 @@
     window.exitAdmin = function() {
       document.body.classList.remove("is-admin");
       renderBulletins();
+      renderProjectNews();
       renderRoadReports();
       renderFeed();
       showToast("Выход из режима админа");
@@ -2668,6 +2857,7 @@
       const mm = String(now.getMinutes()).padStart(2, "0");
       document.getElementById("clockText").textContent = `Оскемен ${hh}:${mm}`;
       renderBulletins();
+      renderProjectNews();
       renderRoadReports();
       renderFeed();
     }
@@ -2680,6 +2870,7 @@
     setInterval(updateClock, 30000);
     trackVisit();
     renderBulletins();
+    renderProjectNews();
     renderServices();
     renderRoads();
     renderRoadReports();
