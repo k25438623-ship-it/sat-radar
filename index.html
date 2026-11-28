@@ -329,6 +329,14 @@
       margin-top: 2px;
     }
 
+    .roads-notice {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 7px;
+      padding: 0 4px;
+      line-height: 1.4;
+    }
+
     .status-badge {
       padding: 5px 10px;
       border-radius: 8px;
@@ -740,6 +748,7 @@
       font-size: 11px;
       color: var(--muted);
       text-align: center;
+      line-height: 1.5;
     }
 
     .support-link {
@@ -948,11 +957,11 @@
     </div>
     <div class="services-scroll" id="servicesList"></div>
 
-    <!-- 2. Official Highways Status -->
+    <!-- 2. Highways Status -->
     <div class="section-head">
       <div class="section-head-left">
         <h2>Трассы из Оскемена</h2>
-        <small id="roadsUpdated">Сверка перед выездом · 1403 / 112</small>
+        <small id="roadsUpdated">Сводка 1403 / QAJ · Проверяйте перед выездом</small>
       </div>
       <div style="display:flex;gap:6px;align-items:center">
         <a class="btn-inline-add" href="https://ru.qaj.kz/maps/" target="_blank" rel="noopener noreferrer">Карта QAJ</a>
@@ -960,6 +969,9 @@
       </div>
     </div>
     <div class="roads-card" id="roadsList"></div>
+    <div class="roads-notice">
+      ⚠️ Обстановка на трассах ВКО меняется оперативно. Перед выездом обязательно сверяйте статус по номеру <strong>1403</strong> (ҚазАвтоЖол) или <strong>112</strong>.
+    </div>
 
     <!-- 3. Driver Live Road Reports -->
     <div class="section-head">
@@ -981,7 +993,7 @@
     <div class="feed-list" id="feedList"></div>
 
     <div class="disclaimer">
-      Информация носит справочный характер и формируется на основе открытых данных и сообщений водителей и жителей города. Официальные штормовые предупреждения и закрытия трасс уточняйте по единому номеру <strong>112</strong> или в колл-центре «ҚазАвтоЖол» <strong>1403</strong>.<br />
+      <strong>SÄT · Радар ВКО</strong> является информационно-справочной площадкой взаимопомощи водителей и жителей. Все сведения публикуются на основе открытых источников и сообщений пользователей в ознакомительных целях. Администрация не несёт ответственности за задержку обновления дорожных сводок и решения о выезде на трассу — перед поездкой обязательно уточняйте официальную информацию по телефонам <strong>1403</strong> и <strong>112</strong>.<br />
       <span class="support-link" onclick="openSupportRequestModal()">Написать в техподдержку / Разместить службу</span>
       <div class="copyright-line">© SÄT · Б.Ш.А. Все права защищены 2026</div>
     </div>
@@ -1353,9 +1365,9 @@
       if (!el) return;
       const t = formatClockTime(roadsLastUpdatedTs);
       if (t) {
-        el.textContent = `Обновлено в ${t} · 1403 / 112`;
+        el.textContent = `Сводка от ${t} · Сверка по 1403 / QAJ`;
       } else {
-        el.textContent = "Сверка перед выездом · 1403 / 112";
+        el.textContent = "Сводка 1403 / QAJ · Проверяйте перед выездом";
       }
     }
 
@@ -1481,14 +1493,14 @@
     ];
 
     const defaultRoads = [
-      { id: "ridder", order: 1, name: "Оскемен — Риддер", status: "open", note: "Движение открыто для всех видов транспорта" },
-      { id: "altai", order: 2, name: "Оскемен — Алтай / Бухтарма", status: "warn", note: "Через Осиновский перевал. Местами гололёд и низовая метель" },
-      { id: "serebryansk", order: 3, name: "Оскемен — Серебрянск", status: "open", note: "Через Осиновский перевал. Проезд открыт" },
-      { id: "kurchum", order: 4, name: "Оскемен — Самарское — Курчум", status: "open", note: "Движение открыто для всех видов транспорта" },
-      { id: "zaisan", order: 5, name: "Оскемен — Калбатау — Зайсан — Майкапчагай", status: "open", note: "Трасса открыта, местами низовая метель" },
-      { id: "shemonaikha", order: 6, name: "Оскемен — Шемонаиха", status: "open", note: "В сторону границы. Движение в штатном режиме" },
-      { id: "astana", order: 7, name: "Оскемен — Семей — Павлодар — Астана", status: "open", note: "Магистраль открыта для всех видов транспорта" },
-      { id: "almaty", order: 8, name: "Оскемен — Калбатау — Аягоз — Алматы", status: "open", note: "Проезд открыт" }
+      { id: "ridder", order: 1, name: "Оскемен — Риддер", status: "warn", note: "С 06:00 ограничение для грузовых и автобусов (15–105 км, Белоусовка — Риддер) из-за метели и гололёда" },
+      { id: "altai", order: 2, name: "Оскемен — Алтай / Бухтарма", status: "open", note: "Движение открыто, но через Осиновский перевал гололёд, метель и сильный боковой ветер" },
+      { id: "serebryansk", order: 3, name: "Оскемен — Серебрянск", status: "open", note: "Проезд открыт, местами гололёд и сильный ветер" },
+      { id: "kurchum", order: 4, name: "Оскемен — Самарское — Курчум", status: "open", note: "Движение открыто для всех видов транспорта, местами гололёд и низовая метель" },
+      { id: "zaisan", order: 5, name: "Оскемен — Калбатау — Зайсан — Майкапчагай", status: "open", note: "Трасса открыта, местами гололёд и сильный порывистый ветер" },
+      { id: "shemonaikha", order: 6, name: "Оскемен — Шемонаиха", status: "warn", note: "С 06:00 ограничение для грузовых и автобусов (1126–1212 км, Предгорное — гр. РФ) из-за непогоды" },
+      { id: "astana", order: 7, name: "Оскемен — Семей — Павлодар — Астана", status: "open", note: "Магистраль открыта для всех видов транспорта, местами гололёд" },
+      { id: "almaty", order: 8, name: "Оскемен — Калбатау — Аягоз — Алматы", status: "open", note: "Проезд открыт, местами гололёд и порывистый ветер" }
     ];
 
     const LEGACY_ROAD_IDS = ["samarskoe", "semey", "ayagoz", "katon", "glubokoe"];
@@ -1506,8 +1518,8 @@
       {
         id: "rr-2",
         route: "Оскемен — Риддер",
-        condition: "✅ Дорога чистая / Проезд свободный",
-        note: "Доехал за час, трасса чистая, без перемётов.",
+        condition: "🌨 Метель / Плохая видимость",
+        note: "До 10:00 ограничение для фур и автобусов после Белоусовки, легковые едут аккуратно.",
         authorName: "Водитель",
         photo: "",
         createdAt: Date.now() - 3200000
@@ -1515,8 +1527,8 @@
     ];
 
     const defaultFeed = [
-      { id: "f-101", district: "КШТ", type: "🌫 Сильный смог / НМУ", note: "В районе проспекта Сатпаева ощущается запах гари.", authorName: "Житель", photo: "", timeText: "18 мин назад", createdAt: Date.now() - 1080000 },
-      { id: "f-102", district: "Центр", type: "❄️ Гололёд / Пробка", note: "На Ульбинском мосту скользко, плотный поток.", authorName: "Житель", photo: "", timeText: "35 мин назад", createdAt: Date.now() - 2100000 },
+      { id: "f-101", district: "КШТ", type: "❄️ Гололёд / Пробка", note: "Утром на проспекте Сатпаева скользко после ночных осадков, порывистый ветер.", authorName: "Житель", photo: "", timeText: "18 мин назад", createdAt: Date.now() - 1080000 },
+      { id: "f-102", district: "Центр", type: "❄️ Гололёд / Пробка", note: "На Ульбинском мосту скользко, соблюдайте дистанцию.", authorName: "Житель", photo: "", timeText: "35 мин назад", createdAt: Date.now() - 2100000 },
       { id: "f-103", district: "Защита", type: "✅ Всё спокойно / Чисто", note: "Дороги посыпаны, проезд свободный.", authorName: "Житель", photo: "", timeText: "1 ч назад", createdAt: Date.now() - 3600000 }
     ];
 
@@ -2207,7 +2219,7 @@
     window.shareSummary = function() {
       const statusText = { open: "🟢 Открыто", warn: "🟡 Ограничение", closed: "🔴 Закрыто" };
       const lines = roads.map(r => `• ${r.name}: ${statusText[r.status]}`).join("\n");
-      const text = `📍 SÄT · Радар ВКО (Оскемен)\n\nСтатус трасс сейчас:\n${lines}\n\nСмотреть обстановку и отзывы водителей: ${window.location.href}`;
+      const text = `📍 SÄT · Радар ВКО (Оскемен)\n\nСводка по трассам (сверка по 1403 / QAJ):\n${lines}\n\nСмотреть обстановку и отзывы водителей: ${window.location.href}`;
 
       if (navigator.share) {
         navigator.share({ title: "SÄT · Радар ВКО", text }).catch(() => {});
