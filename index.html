@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b0e14" />
   <link rel="manifest" href="manifest.json" />
-  <title>SÄT · Радар ВКО и Оскемен</title>
+  <title>САТ · Радар ВКО и Оскемен</title>
   <style>
     :root {
       --bg: #0b0e14;
@@ -188,6 +188,18 @@
       white-space: nowrap;
     }
 
+    .btn-inline-gold {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fbbf24;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
     .services-scroll {
       display: flex;
       gap: 10px;
@@ -202,8 +214,8 @@
     }
 
     .service-card {
-      min-width: 195px;
-      max-width: 195px;
+      min-width: 205px;
+      max-width: 205px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -263,11 +275,18 @@
     }
 
     .service-card.promo-slot {
-      border-style: dashed;
-      border-color: #334155;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
+      min-width: 230px;
+      max-width: 230px;
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.07) 0%, var(--card) 100%);
+      text-align: left;
+    }
+
+    .service-card.promo-slot .btn-call {
+      background: var(--accent);
+      color: #0b0e14;
+      border-color: var(--accent);
+      font-weight: 700;
     }
 
     .roads-card {
@@ -603,9 +622,9 @@
 
     .stats-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .stat-card {
@@ -622,10 +641,21 @@
       color: var(--accent);
     }
 
+    .stat-num.gold {
+      color: var(--gold);
+    }
+
     .stat-lbl {
       font-size: 10px;
       color: var(--muted);
       margin-top: 2px;
+    }
+
+    .stats-note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      text-align: center;
     }
 
     .author-list {
@@ -662,7 +692,7 @@
 
     .disclaimer {
       margin-top: 22px;
-      padding: 12px;
+      padding: 14px 12px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.02);
       border: 1px solid var(--border);
@@ -678,6 +708,16 @@
       font-weight: 600;
       text-decoration: underline;
       cursor: pointer;
+    }
+
+    .copyright-line {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 600;
+      color: #cbd5e1;
+      letter-spacing: 0.02em;
     }
 
     .modal-backdrop {
@@ -823,8 +863,8 @@
 
   <header>
     <div class="header-inner">
-      <div class="brand" id="brandTap" title="SÄT · Радар ВКО">
-        <div class="logo-badge">SÄT</div>
+      <div class="brand" id="brandTap" title="САТ · Радар ВКО">
+        <div class="logo-badge">САТ</div>
         <div class="brand-title">
           <h1>Радар ВКО</h1>
           <span>Оскемен · Трассы и город</span>
@@ -848,7 +888,7 @@
 
   <main class="container">
     <div class="admin-bar" id="adminBar">
-      <span>🔐 Админ SÄT</span>
+      <span>🔐 Админ САТ</span>
       <div style="display:flex;gap:4px;flex-wrap:wrap">
         <button class="mini-btn gold" id="adminSupportBtn" onclick="openAdminSupportModal()">Заявки (0)</button>
         <button class="mini-btn" onclick="openStatsModal()">Статистика</button>
@@ -861,7 +901,7 @@
     <!-- 1. Urgent Services -->
     <div class="section-head">
       <h2>Срочная помощь 24/7</h2>
-      <small>Оскемен и трассы</small>
+      <button class="btn-inline-gold" onclick="openSupportRequestModal('Размещение службы на витрине')">+ Добавить службу</button>
     </div>
     <div class="services-scroll" id="servicesList"></div>
 
@@ -890,6 +930,7 @@
     <div class="disclaimer">
       Информация носит справочный характер и формируется на основе открытых данных и сообщений водителей и жителей города. Официальные штормовые предупреждения и закрытия трасс уточняйте по единому номеру <strong>112</strong>.<br />
       <span class="support-link" onclick="openSupportRequestModal()">Написать в техподдержку / Разместить службу</span>
+      <div class="copyright-line">© 2026 САТ · Б.Ш.А · Все права защищены</div>
     </div>
   </main>
 
@@ -918,8 +959,8 @@
   <!-- Modal: Public Support / Placement Request -->
   <div class="modal-backdrop" id="supportRequestModal">
     <div class="modal">
-      <h3>Техподдержка и размещение службы</h3>
-      <p class="modal-desc">Оставьте заявку прямо здесь — сообщение придёт администратору SÄT без публикации вашего номера в открытом доступе.</p>
+      <h3>Размещение службы и техподдержка САТ</h3>
+      <p class="modal-desc">Хотите, чтобы вашу службу видели водители и жители Оскемена в блоке «Срочная помощь 24/7»? Оставьте заявку — она придёт администратору САТ.</p>
       <div class="field">
         <label>Тема обращения</label>
         <select id="supTopic">
@@ -933,16 +974,16 @@
         <input type="text" id="supName" maxlength="50" placeholder="Например: Отогрев авто «Алтай»" />
       </div>
       <div class="field">
-        <label>Ваш телефон / WhatsApp для ответа</label>
+        <label>Ваш телефон / WhatsApp для связи</label>
         <input type="tel" id="supContact" maxlength="30" placeholder="+7 705 ..." />
       </div>
       <div class="field">
-        <label>Сообщение</label>
-        <input type="text" id="supMessage" maxlength="180" placeholder="Коротко опишите ваш запрос" />
+        <label>Описание услуги или вопрос</label>
+        <input type="text" id="supMessage" maxlength="180" placeholder="Например: Выезд по всем районам за 20 мин" />
       </div>
       <div class="modal-actions">
         <button class="btn-secondary" onclick="closeModal('supportRequestModal')">Отмена</button>
-        <button class="btn-primary" onclick="submitSupportRequest()">Отправить</button>
+        <button class="btn-primary" onclick="submitSupportRequest()">Отправить заявку</button>
       </div>
     </div>
   </div>
@@ -961,11 +1002,15 @@
   <!-- Modal: Admin Stats & Authors -->
   <div class="modal-backdrop" id="statsModal">
     <div class="modal">
-      <h3>Посещаемость и авторы SÄT</h3>
+      <h3>Посещаемость и авторы САТ</h3>
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-num" id="statUniqueToday">0</div>
-          <div class="stat-lbl">Уник. сегодня</div>
+          <div class="stat-num gold" id="statNewToday">0</div>
+          <div class="stat-lbl">Новых за сегодня</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statActive24h">0</div>
+          <div class="stat-lbl">Заходили за 24 ч</div>
         </div>
         <div class="stat-card">
           <div class="stat-num" id="statUniqueTotal">0</div>
@@ -976,6 +1021,7 @@
           <div class="stat-lbl">Открытий</div>
         </div>
       </div>
+      <div class="stats-note" id="statsAuthorsSummary">Авторов с входом через Google: 0</div>
       <div class="field">
         <label id="authorsCountLabel">Кто писал в радар (0 авторов)</label>
         <div class="author-list" id="authorsList"></div>
@@ -1102,7 +1148,7 @@
         <input type="text" id="srvDesc" placeholder="Выезд за 15 мин по всем районам" />
       </div>
       <div class="field">
-        <label>Телефон (формат +77...)</label>
+        <label>Телефон (формат +77... или 112)</label>
         <input type="tel" id="srvPhone" placeholder="+77050000000" />
       </div>
       <div class="field">
@@ -1224,13 +1270,22 @@
 
     async function trackVisit() {
       let visitorId = localStorage.getItem("sat_radar_vid");
+      let firstVisitDate = localStorage.getItem("sat_radar_first_date");
+      const today = getTodayKey();
+
       if (!visitorId) {
         visitorId = "v_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
         localStorage.setItem("sat_radar_vid", visitorId);
       }
-      const today = getTodayKey();
+      if (!firstVisitDate) {
+        firstVisitDate = today;
+        localStorage.setItem("sat_radar_first_date", firstVisitDate);
+      }
+
       try {
         await setDoc(doc(db, "radar_visitors", visitorId), {
+          firstDate: firstVisitDate,
+          firstSeen: Date.now(),
           lastSeen: Date.now(),
           lastDate: today,
           opens: increment(1),
@@ -1301,28 +1356,20 @@
 
     const defaultServices = [
       {
-        id: "srv-1",
-        title: "Отогрев авто 24/7",
-        desc: "Пушка, прикурить, выезд по Оскемену за 15–20 мин",
-        phone: "+77051112233",
-        vip: true,
+        id: "srv-112",
+        title: "112 · Служба спасения",
+        desc: "Экстренная помощь на трассах ВКО и в городе (бесплатно)",
+        phone: "112",
+        vip: false,
         order: 1
       },
       {
-        id: "srv-2",
-        title: "Эвакуатор ВКО",
-        desc: "Город и трассы (Риддер, Алтай, Самарское). Круглосуточно",
-        phone: "+77772223344",
-        vip: true,
-        order: 2
-      },
-      {
-        id: "srv-3",
-        title: "Выездной шиномонтаж",
-        desc: "Ремонт проколов и замена колёс на месте",
-        phone: "+77013334455",
+        id: "srv-109",
+        title: "109 · iKomek Оскемен",
+        desc: "Единый контакт-центр: свет, вода, дороги, ЖКХ города",
+        phone: "109",
         vip: false,
-        order: 3
+        order: 2
       }
     ];
 
@@ -1366,7 +1413,7 @@
       { id: "f-103", district: "Защита", type: "✅ Всё спокойно / Чисто", note: "Дороги посыпаны, проезд свободный.", authorName: "Житель", photo: "", timeText: "1 ч назад", createdAt: Date.now() - 3600000 }
     ];
 
-    let services = JSON.parse(localStorage.getItem("sat_radar_services")) || defaultServices;
+    let services = JSON.parse(localStorage.getItem("sat_radar_services_v2")) || defaultServices;
     let roads = JSON.parse(localStorage.getItem("sat_radar_roads_v2")) || defaultRoads;
     let roadReports = JSON.parse(localStorage.getItem("sat_radar_road_reports")) || defaultRoadReports;
     let feed = JSON.parse(localStorage.getItem("sat_radar_feed")) || defaultFeed;
@@ -1383,7 +1430,7 @@
 
     function saveCache() {
       try {
-        localStorage.setItem("sat_radar_services", JSON.stringify(services));
+        localStorage.setItem("sat_radar_services_v2", JSON.stringify(services));
         localStorage.setItem("sat_radar_roads_v2", JSON.stringify(roads));
         localStorage.setItem("sat_radar_road_reports", JSON.stringify(roadReports.slice(0, 15)));
         localStorage.setItem("sat_radar_feed", JSON.stringify(feed.slice(0, 20)));
@@ -1470,31 +1517,38 @@
     function renderServices() {
       const box = document.getElementById("servicesList");
       box.innerHTML = "";
+
+      const promo = document.createElement("div");
+      promo.className = "service-card promo-slot";
+      promo.innerHTML = `
+        <div>
+          <span class="service-tag" style="color:var(--accent)">Для бизнеса ВКО</span>
+          <h3>Разместите свою службу</h3>
+          <p>Отогрев авто, эвакуатор, шиномонтаж, СТО или доставка — ваш номер увидят водители и жители города.</p>
+        </div>
+        <button class="btn-call" onclick="openSupportRequestModal('Размещение службы на витрине')">+ Подать заявку</button>
+      `;
+      box.appendChild(promo);
+
       services.forEach(s => {
         const el = document.createElement("div");
         el.className = "service-card" + (s.vip ? " vip" : "");
+        const tagHtml = s.vip
+          ? '<span class="service-tag">★ Партнёр САТ</span>'
+          : '<span class="service-tag" style="color:#34d399">Служба 24/7</span>';
         el.innerHTML = `
           <div>
-            ${s.vip ? '<span class="service-tag">★ Рекомендуем</span>' : '<span class="service-tag" style="color:#94a3b8">Служба</span>'}
+            ${tagHtml}
             <h3>${escapeHtml(s.title)}</h3>
             <p>${escapeHtml(s.desc)}</p>
           </div>
           <div>
-            <a class="btn-call" href="tel:${escapeHtml(s.phone)}">Позвонить</a>
+            <a class="btn-call" href="tel:${escapeHtml(s.phone)}">📞 Позвонить (${escapeHtml(s.phone)})</a>
             <button class="mini-btn danger admin-only" style="margin-top:6px;width:100%;justify-content:center" onclick="deleteService('${s.id}')">Удалить</button>
           </div>
         `;
         box.appendChild(el);
       });
-
-      const promo = document.createElement("div");
-      promo.className = "service-card promo-slot";
-      promo.innerHTML = `
-        <p style="margin-bottom:8px;color:#cbd5e1;font-weight:600">Ваша служба здесь</p>
-        <p style="font-size:11px;margin-bottom:10px">Отогрев, эвакуатор, СТО или доставка в Оскемене</p>
-        <button class="btn-call" onclick="openSupportRequestModal('Размещение службы на витрине')">+ Оставить заявку</button>
-      `;
-      box.appendChild(promo);
     }
 
     function renderRoads() {
@@ -1620,13 +1674,18 @@
 
     function renderStatsModal() {
       const today = getTodayKey();
+      const dayAgo = Date.now() - 24 * 60 * 60 * 1000;
       const uniqueTotal = visitorsList.length;
-      const uniqueToday = visitorsList.filter(v => v.lastDate === today).length;
+      const newToday = visitorsList.filter(v => (v.firstDate || v.lastDate) === today).length;
+      const active24h = visitorsList.filter(v => Number(v.lastSeen || 0) >= dayAgo || v.lastDate === today).length;
       const totalOpens = visitorsList.reduce((sum, v) => sum + (Number(v.opens) || 1), 0);
 
-      document.getElementById("statUniqueToday").textContent = uniqueToday;
+      document.getElementById("statNewToday").textContent = newToday;
+      document.getElementById("statActive24h").textContent = active24h;
       document.getElementById("statUniqueTotal").textContent = uniqueTotal;
       document.getElementById("statTotalOpens").textContent = totalOpens;
+      document.getElementById("statsAuthorsSummary").textContent =
+        `Вошли через Google для публикаций: ${authorsList.length} чел.`;
 
       const box = document.getElementById("authorsList");
       box.innerHTML = "";
@@ -1723,7 +1782,7 @@
 
       try {
         await addDoc(supportCol, item);
-        showToast("Заявка отправлена администратору");
+        showToast("Заявка отправлена администратору САТ");
       } catch (e) {
         showToast("Ошибка отправки (проверьте правила Firestore)");
       }
@@ -1758,6 +1817,7 @@
 
     let syncedRoadsOnce = false;
     let seededServices = false;
+    const LEGACY_SERVICE_IDS = ["srv-1", "srv-2", "srv-3"];
 
     function startRealtimeSync() {
       onSnapshot(query(roadsCol, orderBy("order", "asc")), async (snap) => {
@@ -1795,15 +1855,25 @@
       }, () => {});
 
       onSnapshot(query(servicesCol, orderBy("order", "asc")), async (snap) => {
-        if (snap.empty && !seededServices) {
+        const existingIds = new Set(snap.docs.map(d => d.id));
+        if (!seededServices) {
           seededServices = true;
-          for (const s of defaultServices) {
-            await setDoc(doc(db, "radar_services", s.id), s);
+          for (const oldSrv of LEGACY_SERVICE_IDS) {
+            if (existingIds.has(oldSrv)) {
+              await deleteDoc(doc(db, "radar_services", oldSrv));
+            }
           }
-          return;
+          if (snap.empty) {
+            for (const s of defaultServices) {
+              await setDoc(doc(db, "radar_services", s.id), s);
+            }
+            return;
+          }
         }
         if (!snap.empty) {
-          services = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          services = snap.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            .filter(s => !LEGACY_SERVICE_IDS.includes(s.id));
           saveCache();
           renderServices();
         }
@@ -2021,10 +2091,10 @@
     window.shareSummary = function() {
       const statusText = { open: "🟢 Открыто", warn: "🟡 Ограничение", closed: "🔴 Закрыто" };
       const lines = roads.map(r => `• ${r.name}: ${statusText[r.status]}`).join("\n");
-      const text = `📍 SÄT · Радар ВКО (Оскемен)\n\nСтатус трасс сейчас:\n${lines}\n\nСмотреть обстановку и отзывы водителей: ${window.location.href}`;
+      const text = `📍 САТ · Радар ВКО (Оскемен)\n\nСтатус трасс сейчас:\n${lines}\n\nСмотреть обстановку и отзывы водителей: ${window.location.href}`;
 
       if (navigator.share) {
-        navigator.share({ title: "SÄT · Радар ВКО", text }).catch(() => {});
+        navigator.share({ title: "САТ · Радар ВКО", text }).catch(() => {});
       } else if (navigator.clipboard) {
         navigator.clipboard.writeText(text);
         showToast("Сводка скопирована для отправки в чат");
@@ -2039,7 +2109,7 @@
       tapTimer = setTimeout(() => { tapCount = 0; }, 1200);
       if (tapCount >= 5) {
         tapCount = 0;
-        const pin = prompt("Введите PIN администратора SÄT:");
+        const pin = prompt("Введите PIN администратора САТ:");
         if (pin === ADMIN_PIN) {
           document.body.classList.add("is-admin");
           showToast("Режим администратора включён");
