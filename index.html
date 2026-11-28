@@ -1135,7 +1135,7 @@
       </div>
       <div class="field">
         <label>Комментарий водителям</label>
-        <input type="text" id="rrNote" maxlength="120" placeholder="Например: После Секисовки сильный гололёд, ехать 50 км/ч" />
+        <input type="text" id="rrNote" maxlength="160" placeholder="Например: После Секисовки сильный гололёд, ехать 50 км/ч" />
       </div>
       <div class="field">
         <label>Фото с дороги (необязательно)</label>
@@ -1174,7 +1174,7 @@
           <option value="__custom__">➕ Другой район / место (вписать свой)</option>
         </select>
         <div class="extra-box" id="repCustomDistrictBox">
-          <input type="text" id="repCustomDistrict" maxlength="45" placeholder="Например: Ахмирово, Ново-Явленка или Правый берег" />
+          <input type="text" id="repCustomDistrict" maxlength="45" placeholder="Например: Весь город (Оскемен) или Ахмирово" />
         </div>
       </div>
       <div class="field">
@@ -1189,12 +1189,12 @@
           <option value="__custom__">✏️ Другое (своя причина)</option>
         </select>
         <div class="extra-box" id="repCustomTypeBox">
-          <input type="text" id="repCustomType" maxlength="55" placeholder="Укажите причину, например: Авария на трубе или нет автобусов" />
+          <input type="text" id="repCustomType" maxlength="55" placeholder="Укажите свою причину" />
         </div>
       </div>
       <div class="field">
         <label>Коротко по делу (необязательно)</label>
-        <input type="text" id="repNote" maxlength="110" placeholder="Например: Перекопали проезд, идут ремонтные работы" />
+        <input type="text" id="repNote" maxlength="320" placeholder="Например: Перекопали проезд, идут ремонтные работы" />
       </div>
       <div class="field">
         <label>Фото с места (ремонтные работы, гололёд и т.д.)</label>
@@ -1342,8 +1342,13 @@
       localStorage.setItem("sat_radar_my_posts", JSON.stringify([...myPostIds].slice(-100)));
     }
     function isMyPost(item) {
+      if (isAdminMode()) return true;
       if (currentUser && item.uid && item.uid === currentUser.uid) return true;
       return myPostIds.has(item.id);
+    }
+
+    function isAdminMode() {
+      return document.body.classList.contains("is-admin");
     }
 
     function getTodayKey() {
@@ -1461,6 +1466,10 @@
     };
 
     function requireGoogleAuth(nextAction) {
+      if (isAdminMode()) {
+        nextAction();
+        return;
+      }
       if (currentUser) {
         if (bannedUids.has(currentUser.uid)) {
           showToast("Публикация для этого аккаунта ограничена");
@@ -1493,14 +1502,14 @@
     ];
 
     const defaultRoads = [
-      { id: "ridder", order: 1, name: "Оскемен — Риддер", status: "warn", note: "С 06:00 ограничение для грузовых и автобусов (15–105 км, Белоусовка — Риддер) из-за метели и гололёда" },
-      { id: "altai", order: 2, name: "Оскемен — Алтай / Бухтарма", status: "open", note: "Движение открыто, но через Осиновский перевал гололёд, метель и сильный боковой ветер" },
-      { id: "serebryansk", order: 3, name: "Оскемен — Серебрянск", status: "open", note: "Проезд открыт, местами гололёд и сильный ветер" },
+      { id: "ridder", order: 1, name: "Оскемен — Риддер", status: "warn", note: "С 06:00 ограничение для грузовых и автобусов (15–105 км, Белоусовка — Риддер) из-за метели и гололёда. Ориентировочно до 10:00" },
+      { id: "altai", order: 2, name: "Оскемен — Алтай / Бухтарма", status: "open", note: "Проезд открыт для всех видов транспорта. Через Осиновский перевал снег, метель, гололёд и сильный ветер" },
+      { id: "serebryansk", order: 3, name: "Оскемен — Серебрянск", status: "open", note: "Движение открыто для всех видов транспорта. На перевале и подъёмах местами гололёд и порывистый ветер" },
       { id: "kurchum", order: 4, name: "Оскемен — Самарское — Курчум", status: "open", note: "Движение открыто для всех видов транспорта, местами гололёд и низовая метель" },
-      { id: "zaisan", order: 5, name: "Оскемен — Калбатау — Зайсан — Майкапчагай", status: "open", note: "Трасса открыта, местами гололёд и сильный порывистый ветер" },
-      { id: "shemonaikha", order: 6, name: "Оскемен — Шемонаиха", status: "warn", note: "С 06:00 ограничение для грузовых и автобусов (1126–1212 км, Предгорное — гр. РФ) из-за непогоды" },
-      { id: "astana", order: 7, name: "Оскемен — Семей — Павлодар — Астана", status: "open", note: "Магистраль открыта для всех видов транспорта, местами гололёд" },
-      { id: "almaty", order: 8, name: "Оскемен — Калбатау — Аягоз — Алматы", status: "open", note: "Проезд открыт, местами гололёд и порывистый ветер" }
+      { id: "shemonaikha", order: 5, name: "Оскемен — Шемонаиха (граница РФ)", status: "warn", note: "С 06:00 ограничение для грузовых и автобусов (1126–1212 км, Предгорное — гр. РФ) из-за непогоды. Ориентировочно до 10:00" },
+      { id: "zaisan", order: 6, name: "Оскемен — Калбатау — Зайсан — Майкапчагай", status: "open", note: "Трасса открыта для всех видов транспорта, местами гололёд и сильный порывистый ветер до 23–28 м/с" },
+      { id: "astana", order: 7, name: "Оскемен — Семей — Павлодар — Астана", status: "open", note: "Магистраль открыта для всех видов транспорта, местами гололёд и порывистый ветер" },
+      { id: "almaty", order: 8, name: "Оскемен — Калбатау — Аягоз — Алматы", status: "open", note: "Проезд открыт для всех видов транспорта, местами гололёд и сильный боковой ветер" }
     ];
 
     const LEGACY_ROAD_IDS = ["samarskoe", "semey", "ayagoz", "katon", "glubokoe"];
@@ -2072,7 +2081,7 @@
     };
 
     window.submitRoadReport = async function() {
-      if (!currentUser) {
+      if (!currentUser && !isAdminMode()) {
         openRoadReportModal();
         return;
       }
@@ -2101,9 +2110,9 @@
         condition,
         note,
         photo,
-        uid: currentUser.uid,
-        authorName: currentUser.displayName || currentUser.email || "Водитель",
-        authorEmail: currentUser.email || "",
+        uid: currentUser ? currentUser.uid : "admin_sat",
+        authorName: isAdminMode() ? "Админ SÄT" : (currentUser.displayName || currentUser.email || "Водитель"),
+        authorEmail: currentUser ? (currentUser.email || "") : "",
         createdAt: Date.now()
       };
 
@@ -2159,7 +2168,7 @@
     };
 
     window.submitReport = async function() {
-      if (!currentUser) {
+      if (!currentUser && !isAdminMode()) {
         openReportModal();
         return;
       }
@@ -2193,9 +2202,9 @@
         type,
         note,
         photo,
-        uid: currentUser.uid,
-        authorName: currentUser.displayName || currentUser.email || "Житель",
-        authorEmail: currentUser.email || "",
+        uid: currentUser ? currentUser.uid : "admin_sat",
+        authorName: isAdminMode() ? "Админ SÄT" : (currentUser.displayName || currentUser.email || "Житель"),
+        authorEmail: currentUser ? (currentUser.email || "") : "",
         timeText: "Только что",
         createdAt: Date.now()
       };
@@ -2240,6 +2249,8 @@
         const pin = prompt("Введите PIN администратора SÄT:");
         if (pin === ADMIN_PIN) {
           document.body.classList.add("is-admin");
+          renderRoadReports();
+          renderFeed();
           showToast("Режим администратора включён");
         } else if (pin !== null) {
           showToast("Неверный PIN");
@@ -2249,6 +2260,8 @@
 
     window.exitAdmin = function() {
       document.body.classList.remove("is-admin");
+      renderRoadReports();
+      renderFeed();
       showToast("Выход из режима админа");
     };
 
