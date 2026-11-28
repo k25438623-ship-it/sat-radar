@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="Сводка по погоде, воздуху, дорогам Оскемена и трассам ВКО." />
   <meta name="twitter:image" content="https://k25438623-ship-it.github.io/sat-radar/preview.png" />
 
-  <link rel="manifest" href="manifest.json" />
+  <link rel="manifest" href="manifest.json?v=20261128g" />
   <link rel="icon" href="https://k25438623-ship-it.github.io/sat-radar/preview.png" />
   <title>SÄT · Радар ВКО и Оскемен</title>
   <style>
@@ -1241,8 +1241,8 @@
 
   <div class="modal-backdrop" id="authModal">
     <div class="modal">
-      <h3>Войдите через Google, чтобы написать</h3>
-      <p class="modal-desc">Смотреть обстановку можно свободно. Чтобы публиковать отметки и фото с трасс или районов, войдите через Google — это защищает ленту от спама и сохраняет ваши записи за вами.</p>
+      <h3>Войдите через Google, чтобы продолжить</h3>
+      <p class="modal-desc">Смотреть обстановку можно свободно. Чтобы оставлять отметки или отправить заявку администратору, войдите через Google в один клик — без заполнения анкет и обязательного ввода номера.</p>
       <button class="btn-google" onclick="loginWithGoogle()">
         <span>G</span>
         <span>Продолжить с Google</span>
@@ -1270,8 +1270,11 @@
 
   <div class="modal-backdrop" id="supportRequestModal">
     <div class="modal">
-      <h3>Размещение службы и техподдержка SÄT</h3>
-      <p class="modal-desc">Хотите, чтобы вашу службу видели водители и жители Оскемена в блоке «Срочная помощь 24/7»? Оставьте заявку — она придёт администратору SÄT.</p>
+      <h3>Заявка и техподдержка SÄT</h3>
+      <div class="account-box" id="supGoogleBox">
+        <strong id="supGoogleName">Аккаунт Google</strong>
+        <span id="supGoogleEmail">email@gmail.com · Данные подтянутся автоматически</span>
+      </div>
       <div class="field">
         <label>Тема обращения</label>
         <select id="supTopic">
@@ -1281,16 +1284,12 @@
         </select>
       </div>
       <div class="field">
-        <label>Ваше имя или название службы</label>
-        <input type="text" id="supName" maxlength="80" />
-      </div>
-      <div class="field">
-        <label>Ваш телефон / WhatsApp для связи</label>
-        <input type="tel" id="supContact" maxlength="40" placeholder="+7 705 ..." />
-      </div>
-      <div class="field">
         <label>Описание услуги или подробный вопрос (до 1000 символов)</label>
-        <textarea id="supMessage" maxlength="1000"></textarea>
+        <textarea id="supMessage" maxlength="1000" placeholder="Напишите, какую службу хотите добавить (название, график, рабочий телефон для карточки) или ваш вопрос..."></textarea>
+      </div>
+      <div class="field">
+        <label>Телефон / WhatsApp для быстрой связи (необязательно)</label>
+        <input type="tel" id="supContact" maxlength="40" placeholder="Можно оставить пустым — связь через ваш Google Email" />
       </div>
       <div class="modal-actions">
         <button class="btn-secondary" onclick="closeModal('supportRequestModal')">Отмена</button>
@@ -1522,6 +1521,20 @@
 
     const ADMIN_PIN = "2026";
     const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
+    const APP_BUILD_VERSION = "2026-11-28-evening-v3";
+
+    // Очищаем весь старый локальный кэш при обновлении версии сборки
+    if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
+      [
+        "sat_radar_bulletins",
+        "sat_radar_news",
+        "sat_radar_services_v2",
+        "sat_radar_roads_v2",
+        "sat_radar_road_reports",
+        "sat_radar_feed"
+      ].forEach(k => localStorage.removeItem(k));
+      localStorage.setItem("sat_radar_build_ver", APP_BUILD_VERSION);
+    }
 
     const firebaseConfig = {
       apiKey: "AIzaSyBMunbPJA6-ahngY2vLSKL9DZOLhacNIcE",
@@ -1560,7 +1573,7 @@
     let visitorsList = [];
     let authorsList = [];
     let supportRequests = [];
-    let roadsLastUpdatedTs = Number(localStorage.getItem("sat_radar_roads_ts") || 0);
+    let roadsLastUpdatedTs = Number(localStorage.getItem("sat_radar_roads_ts") || Date.now());
 
     let myPostIds = new Set(JSON.parse(localStorage.getItem("sat_radar_my_posts") || "[]"));
     function rememberMyPost(docId) {
@@ -1690,7 +1703,7 @@
       }
       if (currentUser) {
         if (bannedUids.has(currentUser.uid)) {
-          showToast("Публикация для этого аккаунта ограничена");
+          showToast("Действие для этого аккаунта ограничено");
           return;
         }
         nextAction();
@@ -1700,41 +1713,44 @@
       }
     }
 
+    // Актуальная вечерняя сводка от 28 ноября 2026 года (по данным РГП «Казгидромет»)
+    const defaultBulletins = [
+      {
+        id: "bul-2026-11-28-evening",
+        priority: "urgent",
+        title: "Официальные данные РГП «Казгидромет» · г. Оскемен (28 ноября, вечер)",
+        body: "• Погода: облачно, осадки (дождь, снег), гололёд, низовая метель.\n• Температура воздуха: понижение с 0…+2 °C до -5…-7 °C, на дорогах гололедица.\n• Ветер (штормовое предупреждение): юго-западный с порывами 15–20 м/с (днём временами 23–28 м/с).\n• Воздух (НМУ): предупреждения о неблагоприятных метеоусловиях (НМУ) по г. Оскемен не объявлено.",
+        photo: "",
+        createdAt: Date.now(),
+        updatedAt: Date.now()
+      }
+    ];
+
     const defaultServices = [
       { id: "srv-112", title: "112 · Служба спасения", desc: "Экстренная помощь на трассах ВКО и в городе (бесплатно)", phone: "112", vip: false, order: 1 },
       { id: "srv-109", title: "109 · iKomek Оскемен", desc: "Единый контакт-центр: свет, вода, дороги, ЖКХ города", phone: "109", vip: false, order: 2 }
     ];
 
     const defaultRoads = [
-      { id: "ridder", order: 1, name: "Оскемен — Риддер", status: "open", note: "Движение открыто для всех видов транспорта (сверка по карте QAJ / 1403). Учитывайте осадки и гололёд." },
-      { id: "altai", order: 2, name: "Оскемен — Алтай / Бухтарма", status: "open", note: "Проезд открыт для всех видов транспорта. Через Осиновский перевал снег, низовая метель, гололёд и сильный ветер." },
-      { id: "serebryansk", order: 3, name: "Оскемен — Серебрянск", status: "open", note: "Движение открыто для всех видов транспорта. На подъёмах местами гололёд и порывистый ветер." },
-      { id: "kurchum", order: 4, name: "Оскемен — Самарское — Курчум", status: "open", note: "Движение открыто для всех видов транспорта, местами гололёд и низовая метель." },
-      { id: "shemonaikha", order: 5, name: "Оскемен — Шемонаиха (граница РФ)", status: "open", note: "Ограничения сняты, движение открыто для всех видов транспорта (сверка по карте QAJ / 1403)." },
-      { id: "zaisan", order: 6, name: "Оскемен — Калбатау — Зайсан — Майкапчагай", status: "open", note: "Трасса открыта для всех видов транспорта, местами гололёд и сильный порывистый ветер до 23–28 м/с." },
-      { id: "astana", order: 7, name: "Оскемен — Семей — Павлодар — Астана", status: "open", note: "Магистраль открыта для всех видов транспорта, местами гололёд и порывистый ветер." },
-      { id: "almaty", order: 8, name: "Оскемен — Калбатау — Аягоз — Алматы", status: "open", note: "Проезд открыт для всех видов транспорта, местами гололёд и сильный боковой ветер." }
+      { id: "ridder", order: 1, name: "Оскемен — Риддер", status: "open", note: "Движение по трассе открыто для всех видов транспорта (утреннее ограничение для грузовых и автобусов на участке Белоусовка — Риддер снято). Местами сохраняются снежный накат и гололёд — соблюдайте дистанцию." },
+      { id: "altai", order: 2, name: "Оскемен — Алтай / Бухтарма", status: "open", note: "Проезд по направлению открыт для всех видов транспорта. На Осиновском перевале сохраняются снежный накат, низовая метель и гололёд — будьте внимательны на подъёмах и спусках." },
+      { id: "serebryansk", order: 3, name: "Оскемен — Серебрянск", status: "open", note: "Движение по трассе открыто для всех видов транспорта. На подъёмах и поворотах местами гололёд и порывистый ветер." },
+      { id: "kurchum", order: 4, name: "Оскемен — Самарское — Курчум", status: "open", note: "Движение по направлению открыто для всех видов транспорта. На перевальных участках местами гололёд и низовая метель." },
+      { id: "shemonaikha", order: 5, name: "Оскемен — Шемонаиха (граница РФ)", status: "open", note: "Движение по трассе полностью открыто для всех видов транспорта (утреннее ограничение для грузовых и автобусов на участке с. Предгорное — граница РФ снято). Местами сохраняется гололёд и порывистый ветер." },
+      { id: "zaisan", order: 6, name: "Оскемен — Калбатау — Зайсан — Майкапчагай", status: "open", note: "Трасса открыта для всех видов транспорта. По направлению местами гололёд и сильный порывистый ветер." },
+      { id: "astana", order: 7, name: "Оскемен — Семей — Павлодар — Астана", status: "open", note: "Магистраль открыта для всех видов транспорта. Местами скользко и порывистый ветер." },
+      { id: "almaty", order: 8, name: "Оскемен — Калбатау — Аягоз — Алматы", status: "open", note: "Проезд по направлению открыт для всех видов транспорта. Местами гололёд и сильный боковой ветер." }
     ];
 
     const LEGACY_ROAD_IDS = ["samarskoe", "semey", "ayagoz", "katon", "glubokoe"];
 
-    const defaultRoadReports = [
-      { id: "rr-1", route: "Оскемен — Алтай / Бухтарма", condition: "❄️ Гололёд / Накат", note: "На Осиновском перевале скользко, посыпают, но лучше не спешить.", authorName: "Водитель", photo: "", createdAt: Date.now() - 1500000 },
-      { id: "rr-2", route: "Оскемен — Риддер", condition: "✅ Дорога чистая / Проезд свободный", note: "Ограничения сняты, проезд открыт для всех видов транспорта, но местами скользко.", authorName: "Водитель", photo: "", createdAt: Date.now() - 3200000 }
-    ];
-
-    const defaultFeed = [
-      { id: "f-101", district: "КШТ", type: "❄️ Гололёд / Пробка", note: "На проспекте Сатпаева скользко после осадков, порывистый ветер.", authorName: "Житель", photo: "", timeText: "18 мин назад", createdAt: Date.now() - 1080000 },
-      { id: "f-102", district: "Центр", type: "❄️ Гололёд / Пробка", note: "На мостах скользко, соблюдайте дистанцию и скоростной режим.", authorName: "Житель", photo: "", timeText: "35 мин назад", createdAt: Date.now() - 2100000 },
-      { id: "f-103", district: "Защита", type: "✅ Всё спокойно / Чисто", note: "Основные магистрали проездные, воздух продувается ветром.", authorName: "Житель", photo: "", timeText: "1 ч назад", createdAt: Date.now() - 3600000 }
-    ];
-
-    let bulletins = JSON.parse(localStorage.getItem("sat_radar_bulletins")) || [];
+    // Демо-примеры полностью удалены — лента и трассы наполняются только реальными отметками пользователей
+    let bulletins = JSON.parse(localStorage.getItem("sat_radar_bulletins")) || defaultBulletins;
     let projectNews = JSON.parse(localStorage.getItem("sat_radar_news")) || [];
     let services = JSON.parse(localStorage.getItem("sat_radar_services_v2")) || defaultServices;
     let roads = JSON.parse(localStorage.getItem("sat_radar_roads_v2")) || defaultRoads;
-    let roadReports = JSON.parse(localStorage.getItem("sat_radar_road_reports")) || defaultRoadReports;
-    let feed = JSON.parse(localStorage.getItem("sat_radar_feed")) || defaultFeed;
+    let roadReports = JSON.parse(localStorage.getItem("sat_radar_road_reports")) || [];
+    let feed = JSON.parse(localStorage.getItem("sat_radar_feed")) || [];
 
     function getAllDistricts() {
       const extra = [];
@@ -2085,16 +2101,18 @@
         return;
       }
       supportRequests.forEach(req => {
+        const contactInfo = [req.email, req.contact].filter(Boolean).join(" · ") || "через Google";
         const row = document.createElement("div");
         row.className = "author-row";
         row.innerHTML = `
           <div class="author-info">
             <strong>${escapeHtml(req.topic || "Обращение")} · ${escapeHtml(formatRelativeTime(req.createdAt))}</strong>
-            <span>От: ${escapeHtml(req.name || "Без имени")} (${escapeHtml(req.contact || "без контакта")})</span>
+            <span>От: ${escapeHtml(req.name || "Пользователь Google")} (${escapeHtml(contactInfo)})</span>
             <span style="color:#f1f5f9;margin-top:4px;white-space:pre-line;overflow-wrap:anywhere">${escapeHtml(req.message || "")}</span>
           </div>
           <div style="display:flex;flex-direction:column;gap:5px">
             ${req.contact ? `<a class="mini-btn" href="tel:${escapeHtml(req.contact)}">Позвонить</a>` : ""}
+            ${req.email ? `<a class="mini-btn accent" href="mailto:${escapeHtml(req.email)}">Email</a>` : ""}
             <button class="mini-btn danger" onclick="deleteSupportRequest('${req.id}')">Удалить</button>
           </div>
         `;
@@ -2218,31 +2236,41 @@
     };
 
     window.openSupportRequestModal = function(presetTopic) {
-      if (presetTopic) document.getElementById("supTopic").value = presetTopic;
-      if (currentUser && !document.getElementById("supName").value) {
-        document.getElementById("supName").value = currentUser.displayName || "";
-      }
-      document.getElementById("supportRequestModal").classList.add("open");
+      requireGoogleAuth(() => {
+        if (presetTopic) document.getElementById("supTopic").value = presetTopic;
+        document.getElementById("supGoogleName").textContent = isAdminMode()
+          ? "Админ SÄT"
+          : (currentUser.displayName || "Пользователь Google");
+        document.getElementById("supGoogleEmail").textContent = isAdminMode()
+          ? "Режим администратора"
+          : `${currentUser.email || ""} · Данные подтянутся автоматически`;
+        document.getElementById("supportRequestModal").classList.add("open");
+      });
     };
 
     window.submitSupportRequest = async function() {
+      if (!currentUser && !isAdminMode()) {
+        openSupportRequestModal();
+        return;
+      }
       const topic = document.getElementById("supTopic").value;
-      const name = document.getElementById("supName").value.trim();
       const contact = document.getElementById("supContact").value.trim();
       const message = document.getElementById("supMessage").value.trim();
-      if (!contact && !message) {
-        showToast("Укажите телефон/WhatsApp или текст сообщения");
+      if (!message) {
+        showToast("Напишите текст заявки или вопроса");
         return;
       }
       const item = {
         topic,
-        name: name || "Посетитель",
+        name: isAdminMode() ? "Админ SÄT" : (currentUser.displayName || currentUser.email || "Пользователь Google"),
+        email: currentUser ? (currentUser.email || "") : "",
         contact,
         message,
-        uid: currentUser ? currentUser.uid : "",
+        uid: currentUser ? currentUser.uid : "admin_sat",
         createdAt: Date.now()
       };
       document.getElementById("supMessage").value = "";
+      document.getElementById("supContact").value = "";
       closeModal("supportRequestModal");
       try {
         await addDoc(supportCol, item);
@@ -2285,9 +2313,13 @@
 
     function startRealtimeSync() {
       onSnapshot(query(bulletinsCol, orderBy("createdAt", "desc"), limit(10)), (snap) => {
-        bulletins = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        saveCache();
-        renderBulletins();
+        if (!snap.empty) {
+          bulletins = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          saveCache();
+          renderBulletins();
+        } else if (bulletins.length > 0) {
+          renderBulletins();
+        }
       }, () => {});
 
       onSnapshot(query(newsCol, orderBy("createdAt", "desc"), limit(10)), (snap) => {
@@ -2324,12 +2356,10 @@
       }, () => {});
 
       onSnapshot(query(roadReportsCol, orderBy("createdAt", "desc"), limit(30)), (snap) => {
-        if (!snap.empty) {
-          roadReports = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          saveCache();
-          renderRoadReports();
-          renderStatsModal();
-        }
+        roadReports = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        saveCache();
+        renderRoadReports();
+        renderStatsModal();
       }, () => {});
 
       onSnapshot(query(servicesCol, orderBy("order", "asc")), async (snap) => {
@@ -2352,13 +2382,11 @@
       }, () => {});
 
       onSnapshot(query(feedCol, orderBy("createdAt", "desc"), limit(50)), (snap) => {
-        if (!snap.empty) {
-          feed = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          saveCache();
-          renderChips();
-          renderFeed();
-          renderStatsModal();
-        }
+        feed = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        saveCache();
+        renderChips();
+        renderFeed();
+        renderStatsModal();
       }, () => {});
 
       onSnapshot(visitorsCol, (snap) => {
@@ -2471,7 +2499,7 @@
         const allDistricts = getAllDistricts().filter(d => d !== "Все");
         repDistrictEl.value = (selectedDistrict !== "Все" && allDistricts.includes(selectedDistrict)) ? selectedDistrict : "КШТ";
         document.getElementById("repCustomDistrict").value = "";
-        document.getElementById("repType").value = "🌫 Сильный смог / НМУ";
+        document.getElementById("repType").value = "❄️ Гололёд / Пробка";
         document.getElementById("repCustomType").value = "";
         clearPhoto("rep");
         toggleCustomDistrict();
@@ -2559,9 +2587,12 @@
       const statusText = { open: "🟢 Открыто", warn: "🟡 Ограничение", closed: "🔴 Закрыто" };
       const lines = roads.map(r => `• ${r.name}: ${statusText[r.status] || "🟢 Открыто"}`).join("\n");
       const text = [
-        "SÄT · Радар ВКО — информационная сводка по Оскемену и области",
+        "SÄT · Радар ВКО — сводка по Оскемену и трассам (28 ноября, вечер)",
         "",
-        "Актуальные данные по состоянию республиканских трасс, погодной обстановке по городу, воздуху (НМУ) и круглосуточные номера экстренных служб (112, 1403).",
+        "Официальные данные РГП «Казгидромет» по г. Оскемен:",
+        "• Погода: облачно, осадки (дождь, снег), гололёд, низовая метель; понижение температуры до -5…-7 °C.",
+        "• Ветер (штормовое предупреждение): юго-западный с порывами 15–20 м/с (днём временами 23–28 м/с).",
+        "• Воздух (НМУ): предупреждения об НМУ по г. Оскемен не объявлено.",
         "",
         "Трассы из Оскемена:",
         lines,
@@ -2756,7 +2787,16 @@
     }
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=20261128g").then((reg) => {
+        reg.update().catch(() => {});
+      }).catch(() => {});
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (!refreshing) {
+          refreshing = true;
+          window.location.reload();
+        }
+      });
     }
 
     updateClock();
