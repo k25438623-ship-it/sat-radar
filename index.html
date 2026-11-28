@@ -4,21 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b0e14" />
-  <meta name="description" content="Оперативные сводки по погоде, состоянию воздуха (НМУ), дорогам Оскемена и трассам ВКО. Без регистрации и оплат." />
+  <meta name="description" content="Оперативные сводки по погоде, состоянию воздуха (НМУ), дорогам Оскемена и трассам ВКО. Без обязательной регистрации и оплат." />
 
-  <!-- Превью ссылки для мессенджеров и соцсетей (Open Graph / Twitter) -->
+  <!-- Превью ссылки для WhatsApp, Telegram и соцсетей (Open Graph / Twitter) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SÄT · Радар ВКО" />
+  <meta property="og:url" content="https://k25438623-ship-it.github.io/sat-radar/" />
   <meta property="og:title" content="SÄT · Радар ВКО — Оскемен: трассы и город" />
-  <meta property="og:description" content="Информационная сводка по Оскемену (погода, ветер, воздух/НМУ), статус трасс ВКО и телефоны экстренных служб 24/7. Без регистрации." />
-  <meta property="og:image" content="./preview.png" />
+  <meta property="og:description" content="Информационная сводка по Оскемену (погода, ветер, воздух/НМУ), статус трасс ВКО и телефоны экстренных служб 24/7." />
+  <meta property="og:image" content="https://k25438623-ship-it.github.io/sat-radar/preview.png" />
+
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="SÄT · Радар ВКО — Оскемен: трассы и город" />
   <meta name="twitter:description" content="Сводка по погоде, воздуху, дорогам Оскемена и трассам ВКО." />
-  <meta name="twitter:image" content="./preview.png" />
+  <meta name="twitter:image" content="https://k25438623-ship-it.github.io/sat-radar/preview.png" />
 
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="./preview.png" />
+  <link rel="icon" href="https://k25438623-ship-it.github.io/sat-radar/preview.png" />
   <title>SÄT · Радар ВКО и Оскемен</title>
   <style>
     :root {
@@ -1538,6 +1540,7 @@
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
     const ADMIN_PIN = "2026";
+    const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBMunbPJA6-ahngY2vLSKL9DZOLhacNIcE",
@@ -2692,17 +2695,17 @@
 
     window.shareSummary = function() {
       const statusText = { open: "🟢 Открыто", warn: "🟡 Ограничение", closed: "🔴 Закрыто" };
-      const lines = roads.map(r => `• ${r.name}: ${statusText[r.status] || "Открыто"}`).join("\n");
+      const lines = roads.map(r => `• ${r.name}: ${statusText[r.status] || "🟢 Открыто"}`).join("\n");
       const text = [
         "SÄT · Радар ВКО — информационная сводка по Оскемену и области",
         "",
-        "Актуальные данные по состоянию республиканских трасс, погодной обстановке по городу и круглосуточные номера экстренных служб (112, 1403).",
+        "Актуальные данные по состоянию республиканских трасс, погодной обстановке по городу, воздуху (НМУ) и круглосуточные номера экстренных служб (112, 1403).",
         "",
         "Трассы из Оскемена:",
         lines,
         "",
-        "Страница открывается в браузере, без регистрации и без ввода каких-либо личных данных:",
-        window.location.href
+        "Страница открывается прямо в браузере, без обязательной регистрации и без оплат. Если захотите сами оставлять отметки с трасс или районов — можно спокойно войти через Google. При успешном развитии проекта планируем запуск в Google Play:",
+        SHARE_URL
       ].join("\n");
 
       if (navigator.share) {
