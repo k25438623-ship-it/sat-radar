@@ -604,6 +604,17 @@
       cursor: pointer;
     }
 
+    .btn-danger-full {
+      background: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: 12px;
+      padding: 11px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .btn-google {
       width: 100%;
       background: #ffffff;
@@ -618,6 +629,27 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+    }
+
+    .account-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .account-box strong {
+      display: block;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .account-box span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
     .stats-grid {
@@ -956,6 +988,22 @@
     </div>
   </div>
 
+  <!-- Modal: Account Sign Out Confirmation -->
+  <div class="modal-backdrop" id="accountModal">
+    <div class="modal">
+      <h3>Хотите выйти из аккаунта?</h3>
+      <div class="account-box">
+        <strong id="accUserName">Пользователь</strong>
+        <span id="accUserEmail">example@gmail.com</span>
+      </div>
+      <p class="modal-desc">Если вы выйдете, лента и статусы трасс останутся доступны, а для новых публикаций нужно будет войти снова.</p>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('accountModal')">Остаться</button>
+        <button class="btn-danger-full" onclick="confirmSignOut()">Выйти из аккаунта</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal: Public Support / Placement Request -->
   <div class="modal-backdrop" id="supportRequestModal">
     <div class="modal">
@@ -1230,6 +1278,7 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
     const db = getFirestore(app);
 
     const servicesCol = collection(db, "radar_services");
@@ -1333,12 +1382,18 @@
       }
     };
 
-    window.handleUserPillClick = async function() {
+    window.handleUserPillClick = function() {
       if (!currentUser) return;
-      if (confirm(`Вы вошли как ${currentUser.displayName || currentUser.email}.\nВыйти из аккаунта?`)) {
-        await signOut(auth);
-        showToast("Вы вышли из аккаунта");
-      }
+      document.getElementById("accUserName").textContent = currentUser.displayName || "Автор SÄT";
+      document.getElementById("accUserEmail").textContent = currentUser.email || "";
+      document.getElementById("accountModal").classList.add("open");
+    };
+
+    window.confirmSignOut = async function() {
+      closeModal("accountModal");
+      if (!currentUser) return;
+      await signOut(auth);
+      showToast("Вы вышли из аккаунта");
     };
 
     function requireGoogleAuth(nextAction) {
