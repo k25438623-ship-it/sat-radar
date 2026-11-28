@@ -171,7 +171,6 @@
       box-shadow: 0 0 8px var(--green);
     }
 
-    /* Admin Official Bulletins */
     .admin-bulletins-wrap {
       display: none;
       flex-direction: column;
@@ -245,7 +244,6 @@
       line-height: 1.5;
     }
 
-    /* Admin Project News & Plans */
     .project-news-wrap {
       display: none;
       flex-direction: column;
@@ -1123,13 +1121,9 @@
       </div>
     </div>
 
-    <!-- 0. Pinned Official Admin Bulletins -->
     <div class="admin-bulletins-wrap" id="adminBulletinsList"></div>
-
-    <!-- 0.1. Admin Project News & Plans -->
     <div class="project-news-wrap" id="projectNewsList"></div>
 
-    <!-- 1. Urgent Services -->
     <div class="section-head">
       <div class="section-head-left">
         <h2>Срочная помощь 24/7</h2>
@@ -1138,7 +1132,6 @@
     </div>
     <div class="services-scroll" id="servicesList"></div>
 
-    <!-- 2. Highways Status -->
     <div class="section-head">
       <div class="section-head-left">
         <h2>Трассы из Оскемена</h2>
@@ -1154,7 +1147,6 @@
       ⚠️ Обстановка на трассах ВКО меняется оперативно. Перед выездом обязательно сверяйте статус по номеру <strong>1403</strong> (ҚазАвтоЖол) или <strong>112</strong>.
     </div>
 
-    <!-- 3. Driver Live Road Reports -->
     <div class="section-head">
       <div class="section-head-left">
         <h2>Сводка с трасс от водителей</h2>
@@ -1163,7 +1155,6 @@
     </div>
     <div class="road-reports-scroll" id="roadReportsList"></div>
 
-    <!-- 4. City Live Radar -->
     <div class="section-head">
       <div class="section-head-left">
         <h2>Обстановка по районам</h2>
@@ -1187,7 +1178,7 @@
     </div>
   </div>
 
-  <!-- Modal: Admin Create/Edit Project News & Plans -->
+  <!-- Модальные окна -->
   <div class="modal-backdrop" id="newsModal">
     <div class="modal">
       <h3 id="newsModalHeading">Новость / Планы развития SÄT</h3>
@@ -1199,7 +1190,7 @@
       </div>
       <div class="field">
         <label>Подробный текст новости / планов (до 2500 символов)</label>
-        <textarea id="newsBody" maxlength="2500" style="min-height:170px" placeholder="В ближайших планах развития SÄT — запуск раздела со сведениями об отмене занятий в школах при морозах и неблагоприятных погодных условиях. Информация будет размещаться своевременно на основании официальных сообщений уполномоченных органов и ведомств."></textarea>
+        <textarea id="newsBody" maxlength="2500" style="min-height:170px"></textarea>
       </div>
       <div class="modal-actions">
         <button class="btn-secondary" onclick="closeModal('newsModal')">Отмена</button>
@@ -1208,7 +1199,6 @@
     </div>
   </div>
 
-  <!-- Modal: Admin Create/Edit Official Bulletin -->
   <div class="modal-backdrop" id="bulletinModal">
     <div class="modal">
       <h3 id="bulletinModalHeading">Новая официальная сводка от Админа SÄT</h3>
@@ -1223,11 +1213,11 @@
       </div>
       <div class="field">
         <label>Заголовок сводки</label>
-        <input type="text" id="bulTitle" maxlength="160" placeholder="Например: Официальная сводка по Оскемену (28.11, данные Казгидромет)" />
+        <input type="text" id="bulTitle" maxlength="160" />
       </div>
       <div class="field">
         <label>Полный текст сводки (до 3000 символов)</label>
-        <textarea id="bulBody" maxlength="3000" style="min-height:190px" placeholder="Опишите актуальную обстановку по городу, воздуху/НМУ, погоде и районам..."></textarea>
+        <textarea id="bulBody" maxlength="3000" style="min-height:190px"></textarea>
       </div>
       <div class="field">
         <label>Фото или схема (необязательно)</label>
@@ -1249,7 +1239,6 @@
     </div>
   </div>
 
-  <!-- Modal: Google Auth Gate for Posting -->
   <div class="modal-backdrop" id="authModal">
     <div class="modal">
       <h3>Войдите через Google, чтобы написать</h3>
@@ -1264,7 +1253,6 @@
     </div>
   </div>
 
-  <!-- Modal: Account Sign Out Confirmation -->
   <div class="modal-backdrop" id="accountModal">
     <div class="modal">
       <h3>Хотите выйти из аккаунта?</h3>
@@ -1280,7 +1268,6 @@
     </div>
   </div>
 
-  <!-- Modal: Public Support / Placement Request -->
   <div class="modal-backdrop" id="supportRequestModal">
     <div class="modal">
       <h3>Размещение службы и техподдержка SÄT</h3>
@@ -1295,7 +1282,7 @@
       </div>
       <div class="field">
         <label>Ваше имя или название службы</label>
-        <input type="text" id="supName" maxlength="80" placeholder="Например: Отогрев авто «Алтай»" />
+        <input type="text" id="supName" maxlength="80" />
       </div>
       <div class="field">
         <label>Ваш телефон / WhatsApp для связи</label>
@@ -1303,7 +1290,7 @@
       </div>
       <div class="field">
         <label>Описание услуги или подробный вопрос (до 1000 символов)</label>
-        <textarea id="supMessage" maxlength="1000" placeholder="Например: Выезд по всем районам за 20 мин, график работы, условия..."></textarea>
+        <textarea id="supMessage" maxlength="1000"></textarea>
       </div>
       <div class="modal-actions">
         <button class="btn-secondary" onclick="closeModal('supportRequestModal')">Отмена</button>
@@ -1312,7 +1299,6 @@
     </div>
   </div>
 
-  <!-- Modal: Admin Incoming Support Requests -->
   <div class="modal-backdrop" id="adminSupportModal">
     <div class="modal">
       <h3>Входящие заявки и техподдержка</h3>
@@ -1323,7 +1309,6 @@
     </div>
   </div>
 
-  <!-- Modal: Admin Stats & Authors -->
   <div class="modal-backdrop" id="statsModal">
     <div class="modal">
       <h3>Посещаемость и авторы SÄT</h3>
@@ -1354,7 +1339,6 @@
     </div>
   </div>
 
-  <!-- Modal: Driver Road Trip Report -->
   <div class="modal-backdrop" id="roadReportModal">
     <div class="modal">
       <h3>Как прошла поездка по трассе?</h3>
@@ -1373,12 +1357,12 @@
           <option value="__custom__">✏️ Другое (своя причина)</option>
         </select>
         <div class="extra-box" id="rrCustomCondBox">
-          <input type="text" id="rrCustomCond" maxlength="100" placeholder="Укажите причину, например: Сильный боковой ветер" />
+          <input type="text" id="rrCustomCond" maxlength="100" />
         </div>
       </div>
       <div class="field">
         <label>Комментарий водителям (до 800 символов)</label>
-        <textarea id="rrNote" maxlength="800" placeholder="Опишите состояние покрытия, видимость, участки очистки или посты..."></textarea>
+        <textarea id="rrNote" maxlength="800"></textarea>
       </div>
       <div class="field">
         <label>Фото с дороги (необязательно)</label>
@@ -1400,7 +1384,6 @@
     </div>
   </div>
 
-  <!-- Modal: Add District Report -->
   <div class="modal-backdrop" id="reportModal">
     <div class="modal">
       <h3>Сообщить обстановку в районе</h3>
@@ -1417,7 +1400,7 @@
           <option value="__custom__">➕ Другой район / место (вписать свой)</option>
         </select>
         <div class="extra-box" id="repCustomDistrictBox">
-          <input type="text" id="repCustomDistrict" maxlength="80" placeholder="Например: Весь город (Оскемен) или Ахмирово" />
+          <input type="text" id="repCustomDistrict" maxlength="80" />
         </div>
       </div>
       <div class="field">
@@ -1432,12 +1415,12 @@
           <option value="__custom__">✏️ Другое (своя причина)</option>
         </select>
         <div class="extra-box" id="repCustomTypeBox">
-          <input type="text" id="repCustomType" maxlength="100" placeholder="Укажите свою причину" />
+          <input type="text" id="repCustomType" maxlength="100" />
         </div>
       </div>
       <div class="field">
         <label>Подробное сообщение по району (до 1200 символов)</label>
-        <textarea id="repNote" maxlength="1200" placeholder="Опишите обстановку в районе, улицы, мосты или детали..."></textarea>
+        <textarea id="repNote" maxlength="1200"></textarea>
       </div>
       <div class="field">
         <label>Фото с места (ремонтные работы, гололёд и т.д.)</label>
@@ -1459,21 +1442,20 @@
     </div>
   </div>
 
-  <!-- Modal: Admin Add Service -->
   <div class="modal-backdrop" id="serviceModal">
     <div class="modal">
       <h3>Добавить карточку службы (Витрина)</h3>
       <div class="field">
         <label>Название услуги</label>
-        <input type="text" id="srvTitle" maxlength="100" placeholder="Например: Отогрев авто 24/7" />
+        <input type="text" id="srvTitle" maxlength="100" />
       </div>
       <div class="field">
         <label>Описание услуги (до 500 символов)</label>
-        <textarea id="srvDesc" maxlength="500" style="min-height:80px" placeholder="Выезд по всем районам, график, дополнительные услуги"></textarea>
+        <textarea id="srvDesc" maxlength="500" style="min-height:80px"></textarea>
       </div>
       <div class="field">
         <label>Телефон (формат +77... или 112)</label>
-        <input type="tel" id="srvPhone" maxlength="30" placeholder="+77050000000" />
+        <input type="tel" id="srvPhone" maxlength="30" />
       </div>
       <div class="field">
         <label>Выделение VIP (золотая карточка)</label>
@@ -1489,13 +1471,12 @@
     </div>
   </div>
 
-  <!-- Modal: Admin Add Road -->
   <div class="modal-backdrop" id="roadModal">
     <div class="modal">
       <h3>Добавить направление трассы</h3>
       <div class="field">
         <label>Маршрут</label>
-        <input type="text" id="roadName" maxlength="120" placeholder="Например: Оскемен — Таврическое" />
+        <input type="text" id="roadName" maxlength="120" />
       </div>
       <div class="field">
         <label>Статус</label>
@@ -1507,7 +1488,7 @@
       </div>
       <div class="field">
         <label>Комментарий по трассе (до 600 символов)</label>
-        <textarea id="roadNote" maxlength="600" style="min-height:85px" placeholder="Движение открыто для всех видов транспорта"></textarea>
+        <textarea id="roadNote" maxlength="600" style="min-height:85px"></textarea>
       </div>
       <div class="modal-actions">
         <button class="btn-secondary" onclick="closeModal('roadModal')">Отмена</button>
@@ -1606,20 +1587,14 @@
       if (!ts) return "";
       const d = new Date(Number(ts));
       if (Number.isNaN(d.getTime())) return "";
-      const hh = String(d.getHours()).padStart(2, "0");
-      const mm = String(d.getMinutes()).padStart(2, "0");
-      return `${hh}:${mm}`;
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
     }
 
     function renderRoadsUpdatedLabel() {
       const el = document.getElementById("roadsUpdated");
       if (!el) return;
       const t = formatClockTime(roadsLastUpdatedTs);
-      if (t) {
-        el.textContent = `Сводка от ${t} · Сверка по 1403 / QAJ`;
-      } else {
-        el.textContent = "Сводка 1403 / QAJ · Проверяйте перед выездом";
-      }
+      el.textContent = t ? `Сводка от ${t} · Сверка по 1403 / QAJ` : "Сводка 1403 / QAJ · Проверяйте перед выездом";
     }
 
     async function markRoadsUpdated() {
@@ -1636,7 +1611,6 @@
       let visitorId = localStorage.getItem("sat_radar_vid");
       let firstVisitDate = localStorage.getItem("sat_radar_first_date");
       const today = getTodayKey();
-
       if (!visitorId) {
         visitorId = "v_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
         localStorage.setItem("sat_radar_vid", visitorId);
@@ -1645,7 +1619,6 @@
         firstVisitDate = today;
         localStorage.setItem("sat_radar_first_date", firstVisitDate);
       }
-
       try {
         await setDoc(doc(db, "radar_visitors", visitorId), {
           firstDate: firstVisitDate,
@@ -1674,7 +1647,6 @@
             lastActive: Date.now()
           }, { merge: true });
         } catch (e) {}
-
         if (pendingActionAfterLogin) {
           const fn = pendingActionAfterLogin;
           pendingActionAfterLogin = null;
@@ -1729,22 +1701,8 @@
     }
 
     const defaultServices = [
-      {
-        id: "srv-112",
-        title: "112 · Служба спасения",
-        desc: "Экстренная помощь на трассах ВКО и в городе (бесплатно)",
-        phone: "112",
-        vip: false,
-        order: 1
-      },
-      {
-        id: "srv-109",
-        title: "109 · iKomek Оскемен",
-        desc: "Единый контакт-центр: свет, вода, дороги, ЖКХ города",
-        phone: "109",
-        vip: false,
-        order: 2
-      }
+      { id: "srv-112", title: "112 · Служба спасения", desc: "Экстренная помощь на трассах ВКО и в городе (бесплатно)", phone: "112", vip: false, order: 1 },
+      { id: "srv-109", title: "109 · iKomek Оскемен", desc: "Единый контакт-центр: свет, вода, дороги, ЖКХ города", phone: "109", vip: false, order: 2 }
     ];
 
     const defaultRoads = [
@@ -1761,24 +1719,8 @@
     const LEGACY_ROAD_IDS = ["samarskoe", "semey", "ayagoz", "katon", "glubokoe"];
 
     const defaultRoadReports = [
-      {
-        id: "rr-1",
-        route: "Оскемен — Алтай / Бухтарма",
-        condition: "❄️ Гололёд / Накат",
-        note: "На Осиновском перевале скользко, посыпают, но лучше не спешить.",
-        authorName: "Водитель",
-        photo: "",
-        createdAt: Date.now() - 1500000
-      },
-      {
-        id: "rr-2",
-        route: "Оскемен — Риддер",
-        condition: "✅ Дорога чистая / Проезд свободный",
-        note: "Ограничения сняты, проезд открыт для всех видов транспорта, но местами скользко.",
-        authorName: "Водитель",
-        photo: "",
-        createdAt: Date.now() - 3200000
-      }
+      { id: "rr-1", route: "Оскемен — Алтай / Бухтарма", condition: "❄️ Гололёд / Накат", note: "На Осиновском перевале скользко, посыпают, но лучше не спешить.", authorName: "Водитель", photo: "", createdAt: Date.now() - 1500000 },
+      { id: "rr-2", route: "Оскемен — Риддер", condition: "✅ Дорога чистая / Проезд свободный", note: "Ограничения сняты, проезд открыт для всех видов транспорта, но местами скользко.", authorName: "Водитель", photo: "", createdAt: Date.now() - 3200000 }
     ];
 
     const defaultFeed = [
@@ -1900,13 +1842,10 @@
         return;
       }
       box.classList.add("has-items");
-
       bulletins.forEach(b => {
         const isUrgent = b.priority === "urgent";
         const timeStr = formatClockTime(b.updatedAt || b.createdAt);
-        const photoHtml = b.photo
-          ? `<img class="post-photo" src="${b.photo}" alt="Фото сводки" onclick="openLightbox(this.src)" />`
-          : "";
+        const photoHtml = b.photo ? `<img class="post-photo" src="${b.photo}" alt="Фото сводки" onclick="openLightbox(this.src)" />` : "";
         const card = document.createElement("div");
         card.className = "bulletin-card" + (isUrgent ? " urgent" : "");
         card.innerHTML = `
@@ -1934,7 +1873,6 @@
         return;
       }
       box.classList.add("has-items");
-
       projectNews.forEach(n => {
         const timeStr = formatClockTime(n.updatedAt || n.createdAt);
         const card = document.createElement("div");
@@ -1958,7 +1896,6 @@
     function renderServices() {
       const box = document.getElementById("servicesList");
       box.innerHTML = "";
-
       const promo = document.createElement("div");
       promo.className = "service-card promo-slot";
       promo.innerHTML = `
@@ -1974,9 +1911,7 @@
       services.forEach(s => {
         const el = document.createElement("div");
         el.className = "service-card" + (s.vip ? " vip" : "");
-        const tagHtml = s.vip
-          ? '<span class="service-tag">★ Партнёр SÄT</span>'
-          : '<span class="service-tag" style="color:#34d399">Служба 24/7</span>';
+        const tagHtml = s.vip ? '<span class="service-tag">★ Партнёр SÄT</span>' : '<span class="service-tag" style="color:#34d399">Служба 24/7</span>';
         el.innerHTML = `
           <div>
             ${tagHtml}
@@ -2001,7 +1936,6 @@
         warn: { cls: "st-warn", label: "Ограничение" },
         closed: { cls: "st-closed", label: "Закрыто" }
       };
-
       roads.forEach(r => {
         const st = map[r.status] || map.open;
         const row = document.createElement("div");
@@ -2025,18 +1959,14 @@
     function renderRoadReports() {
       const box = document.getElementById("roadReportsList");
       box.innerHTML = "";
-
       if (roadReports.length === 0) {
         box.innerHTML = `<div class="road-report-card"><p class="rr-text" style="color:#94a3b8">Пока нет свежих сообщений с трасс. Нажмите «+ Написать с трассы», если вы в пути.</p></div>`;
         return;
       }
-
       roadReports.forEach(item => {
         const ownerClass = isMyPost(item) ? " is-owner" : "";
         const author = item.authorName || "Водитель";
-        const photoHtml = item.photo
-          ? `<img class="card-photo" src="${item.photo}" alt="Фото с трассы" onclick="openLightbox(this.src)" />`
-          : "";
+        const photoHtml = item.photo ? `<img class="card-photo" src="${item.photo}" alt="Фото с трассы" onclick="openLightbox(this.src)" />` : "";
         const el = document.createElement("div");
         el.className = "road-report-card" + ownerClass;
         el.innerHTML = `
@@ -2059,9 +1989,7 @@
       const box = document.getElementById("districtChips");
       box.innerHTML = "";
       const allDistricts = getAllDistricts();
-      if (!allDistricts.includes(selectedDistrict)) {
-        selectedDistrict = "Все";
-      }
+      if (!allDistricts.includes(selectedDistrict)) selectedDistrict = "Все";
       allDistricts.forEach(d => {
         const btn = document.createElement("button");
         btn.className = "chip" + (selectedDistrict === d ? " active" : "");
@@ -2078,24 +2006,17 @@
     function renderFeed() {
       const box = document.getElementById("feedList");
       box.innerHTML = "";
-      const filtered = selectedDistrict === "Все"
-        ? feed
-        : feed.filter(item => item.district === selectedDistrict);
-
+      const filtered = selectedDistrict === "Все" ? feed : feed.filter(item => item.district === selectedDistrict);
       document.getElementById("feedCount").textContent = `${filtered.length} отметок`;
-
       if (filtered.length === 0) {
         box.innerHTML = `<div class="feed-item"><p class="feed-text" style="color:#94a3b8">В этом районе пока нет свежих отметок. Нажмите «+ По району города», если вы рядом.</p></div>`;
         return;
       }
-
       filtered.forEach(item => {
         const ownerClass = isMyPost(item) ? " is-owner" : "";
         const timeLabel = item.createdAt ? formatRelativeTime(item.createdAt) : (item.timeText || "Только что");
         const author = item.authorName ? `<div class="feed-author">Автор: ${escapeHtml(item.authorName)}</div>` : "";
-        const photoHtml = item.photo
-          ? `<img class="post-photo" src="${item.photo}" alt="Фото обстановки" onclick="openLightbox(this.src)" />`
-          : "";
+        const photoHtml = item.photo ? `<img class="post-photo" src="${item.photo}" alt="Фото обстановки" onclick="openLightbox(this.src)" />` : "";
         const el = document.createElement("div");
         el.className = "feed-item" + ownerClass;
         el.innerHTML = `
@@ -2126,22 +2047,17 @@
       document.getElementById("statActive24h").textContent = active24h;
       document.getElementById("statUniqueTotal").textContent = uniqueTotal;
       document.getElementById("statTotalOpens").textContent = totalOpens;
-      document.getElementById("statsAuthorsSummary").textContent =
-        `Вошли через Google для публикаций: ${authorsList.length} чел.`;
+      document.getElementById("statsAuthorsSummary").textContent = `Вошли через Google для публикаций: ${authorsList.length} чел.`;
 
       const box = document.getElementById("authorsList");
       box.innerHTML = "";
       document.getElementById("authorsCountLabel").textContent = `Кто писал в радар (${authorsList.length} авторов)`;
-
       if (authorsList.length === 0) {
         box.innerHTML = `<div class="author-row"><div class="author-info"><span>Пока никто не входил через Google для публикации.</span></div></div>`;
         return;
       }
-
       authorsList.forEach(a => {
-        const postsCount =
-          feed.filter(f => f.uid === a.uid).length +
-          roadReports.filter(r => r.uid === a.uid).length;
+        const postsCount = feed.filter(f => f.uid === a.uid).length + roadReports.filter(r => r.uid === a.uid).length;
         const isBanned = bannedUids.has(a.uid);
         const row = document.createElement("div");
         row.className = "author-row";
@@ -2161,16 +2077,13 @@
     function renderAdminSupportModal() {
       const btn = document.getElementById("adminSupportBtn");
       if (btn) btn.textContent = `Заявки (${supportRequests.length})`;
-
       const box = document.getElementById("adminSupportList");
       if (!box) return;
       box.innerHTML = "";
-
       if (supportRequests.length === 0) {
         box.innerHTML = `<div class="author-row"><div class="author-info"><span>Новых заявок и сообщений в техподдержку пока нет.</span></div></div>`;
         return;
       }
-
       supportRequests.forEach(req => {
         const row = document.createElement("div");
         row.className = "author-row";
@@ -2211,30 +2124,18 @@
       const editId = document.getElementById("newsEditId").value;
       const title = document.getElementById("newsTitle").value.trim();
       const body = document.getElementById("newsBody").value.trim();
-
       if (!title && !body) {
         showToast("Введите заголовок или текст новости");
         return;
       }
-
       const nowTs = Date.now();
       closeModal("newsModal");
-
       try {
         if (editId) {
-          await setDoc(doc(db, "radar_news", editId), {
-            title,
-            body,
-            updatedAt: nowTs
-          }, { merge: true });
+          await setDoc(doc(db, "radar_news", editId), { title, body, updatedAt: nowTs }, { merge: true });
           showToast("Новость SÄT обновлена");
         } else {
-          await addDoc(newsCol, {
-            title,
-            body,
-            createdAt: nowTs,
-            updatedAt: nowTs
-          });
+          await addDoc(newsCol, { title, body, createdAt: nowTs, updatedAt: nowTs });
           showToast("Новость / планы опубликованы");
         }
       } catch (e) {
@@ -2286,35 +2187,19 @@
       const title = document.getElementById("bulTitle").value.trim();
       const body = document.getElementById("bulBody").value.trim();
       const photo = pendingPhotos.bul || "";
-
       if (!title && !body) {
         showToast("Введите заголовок или текст сводки");
         return;
       }
-
       const nowTs = Date.now();
       closeModal("bulletinModal");
       clearPhoto("bul");
-
       try {
         if (editId) {
-          await setDoc(doc(db, "radar_bulletins", editId), {
-            priority,
-            title,
-            body,
-            photo,
-            updatedAt: nowTs
-          }, { merge: true });
+          await setDoc(doc(db, "radar_bulletins", editId), { priority, title, body, photo, updatedAt: nowTs }, { merge: true });
           showToast("Сводка SÄT обновлена");
         } else {
-          await addDoc(bulletinsCol, {
-            priority,
-            title,
-            body,
-            photo,
-            createdAt: nowTs,
-            updatedAt: nowTs
-          });
+          await addDoc(bulletinsCol, { priority, title, body, photo, createdAt: nowTs, updatedAt: nowTs });
           showToast("Официальная сводка закреплена сверху");
         }
       } catch (e) {
@@ -2333,9 +2218,7 @@
     };
 
     window.openSupportRequestModal = function(presetTopic) {
-      if (presetTopic) {
-        document.getElementById("supTopic").value = presetTopic;
-      }
+      if (presetTopic) document.getElementById("supTopic").value = presetTopic;
       if (currentUser && !document.getElementById("supName").value) {
         document.getElementById("supName").value = currentUser.displayName || "";
       }
@@ -2347,12 +2230,10 @@
       const name = document.getElementById("supName").value.trim();
       const contact = document.getElementById("supContact").value.trim();
       const message = document.getElementById("supMessage").value.trim();
-
       if (!contact && !message) {
         showToast("Укажите телефон/WhatsApp или текст сообщения");
         return;
       }
-
       const item = {
         topic,
         name: name || "Посетитель",
@@ -2361,10 +2242,8 @@
         uid: currentUser ? currentUser.uid : "",
         createdAt: Date.now()
       };
-
       document.getElementById("supMessage").value = "";
       closeModal("supportRequestModal");
-
       try {
         await addDoc(supportCol, item);
         showToast("Заявка отправлена администратору SÄT");
@@ -2430,21 +2309,15 @@
         if (!syncedRoadsOnce) {
           syncedRoadsOnce = true;
           for (const oldId of LEGACY_ROAD_IDS) {
-            if (existingIds.has(oldId)) {
-              await deleteDoc(doc(db, "radar_roads", oldId));
-            }
+            if (existingIds.has(oldId)) await deleteDoc(doc(db, "radar_roads", oldId));
           }
           for (const r of defaultRoads) {
-            if (!existingIds.has(r.id)) {
-              await setDoc(doc(db, "radar_roads", r.id), r);
-            }
+            if (!existingIds.has(r.id)) await setDoc(doc(db, "radar_roads", r.id), r);
           }
           return;
         }
         if (!snap.empty) {
-          roads = snap.docs
-            .map(d => ({ id: d.id, ...d.data() }))
-            .filter(r => !LEGACY_ROAD_IDS.includes(r.id));
+          roads = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => !LEGACY_ROAD_IDS.includes(r.id));
           saveCache();
           renderRoads();
         }
@@ -2464,21 +2337,15 @@
         if (!seededServices) {
           seededServices = true;
           for (const oldSrv of LEGACY_SERVICE_IDS) {
-            if (existingIds.has(oldSrv)) {
-              await deleteDoc(doc(db, "radar_services", oldSrv));
-            }
+            if (existingIds.has(oldSrv)) await deleteDoc(doc(db, "radar_services", oldSrv));
           }
           if (snap.empty) {
-            for (const s of defaultServices) {
-              await setDoc(doc(db, "radar_services", s.id), s);
-            }
+            for (const s of defaultServices) await setDoc(doc(db, "radar_services", s.id), s);
             return;
           }
         }
         if (!snap.empty) {
-          services = snap.docs
-            .map(d => ({ id: d.id, ...d.data() }))
-            .filter(s => !LEGACY_SERVICE_IDS.includes(s.id));
+          services = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(s => !LEGACY_SERVICE_IDS.includes(s.id));
           saveCache();
           renderServices();
         }
@@ -2567,7 +2434,6 @@
         }
         condition = `✏️ ${customCond}`;
       }
-
       if (!note && !photo) {
         showToast("Напишите подробнее о дороге или прикрепите фото");
         return;
@@ -2603,11 +2469,7 @@
       requireGoogleAuth(() => {
         const repDistrictEl = document.getElementById("repDistrict");
         const allDistricts = getAllDistricts().filter(d => d !== "Все");
-        if (selectedDistrict !== "Все" && allDistricts.includes(selectedDistrict)) {
-          repDistrictEl.value = selectedDistrict;
-        } else {
-          repDistrictEl.value = "КШТ";
-        }
+        repDistrictEl.value = (selectedDistrict !== "Все" && allDistricts.includes(selectedDistrict)) ? selectedDistrict : "КШТ";
         document.getElementById("repCustomDistrict").value = "";
         document.getElementById("repType").value = "🌫 Сильный смог / НМУ";
         document.getElementById("repCustomType").value = "";
@@ -2756,7 +2618,6 @@
       saveCache();
       renderRoads();
       await markRoadsUpdated();
-
       try {
         await setDoc(doc(db, "radar_roads", id), { status: nextStatus }, { merge: true });
         showToast("Статус трассы обновлён у всех");
@@ -2775,7 +2636,6 @@
         saveCache();
         renderRoads();
         await markRoadsUpdated();
-
         try {
           await setDoc(doc(db, "radar_roads", id), { note: cleanNote }, { merge: true });
           showToast("Комментарий обновлён");
@@ -2789,18 +2649,15 @@
       const name = document.getElementById("roadName").value.trim();
       const status = document.getElementById("roadStatus").value;
       const note = document.getElementById("roadNote").value.trim() || "Движение в штатном режиме";
-
       if (!name) {
         showToast("Укажите маршрут трассы");
         return;
       }
-
       const id = "road-" + Date.now();
       const roadObj = { id, order: roads.length + 1, name, status, note };
       document.getElementById("roadName").value = "";
       document.getElementById("roadNote").value = "";
       closeModal("roadModal");
-
       try {
         await setDoc(doc(db, "radar_roads", id), roadObj);
         await markRoadsUpdated();
@@ -2838,18 +2695,15 @@
       const desc = document.getElementById("srvDesc").value.trim();
       const phone = document.getElementById("srvPhone").value.trim();
       const vip = document.getElementById("srvVip").value === "true";
-
       if (!title || !phone) {
         showToast("Укажите название и телефон");
         return;
       }
-
       const srv = { title, desc, phone, vip, order: Date.now() };
       document.getElementById("srvTitle").value = "";
       document.getElementById("srvDesc").value = "";
       document.getElementById("srvPhone").value = "";
       closeModal("serviceModal");
-
       try {
         await addDoc(servicesCol, srv);
         showToast("Служба добавлена на витрину");
