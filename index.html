@@ -15,7 +15,7 @@
   <meta name="twitter:title" content="SÄT · Радар ВКО — Оскемен: трассы и город" />
   <meta name="twitter:description" content="Сводка по погоде, воздуху, дорогам Оскемена и трассам ВКО." />
   <meta name="twitter:image" content="https://k25438623-ship-it.github.io/sat-radar/preview.png" />
-  <link rel="manifest" href="manifest.json?v=20261130b" />
+  <link rel="manifest" href="manifest.json?v=20261130c" />
   <link rel="icon" href="https://k25438623-ship-it.github.io/sat-radar/preview.png" />
   <title>SÄT · Радар ВКО и Оскемен</title>
   <style>
@@ -35,7 +35,8 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     input, textarea, select { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
     html, body { overscroll-behavior-y: contain; overscroll-behavior: none; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; padding-bottom: 92px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; padding-bottom: 92px; transition: opacity 0.28s ease; }
+    body.updating-app { opacity: 0.35; pointer-events: none; }
     .container { max-width: 540px; margin: 0 auto; padding: 14px; }
     header { position: sticky; top: 0; z-index: 30; background: rgba(11, 14, 20, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 12px 14px; }
     .header-inner { max-width: 540px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -101,7 +102,7 @@
     .closure-notes li::before { content: "•"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
     .closure-soft-note { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); line-height: 1.45; }
 
-    /* Блок ЖКХ: Свет · Вода · Тепло + передача показаний + локальный калькулятор */
+    /* Блок ЖКХ: Свет · Вода · Тепло · Газ + передача показаний + локальный калькулятор */
     .jkh-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; }
     .jkh-status-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 13px; color: var(--text); overflow-wrap: anywhere; }
     .jkh-reminder { display: none; margin-top: 8px; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45); color: #fbbf24; border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 600; }
@@ -112,13 +113,13 @@
     .jkh-toggle-btn { width: 100%; margin-top: 10px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.35); color: var(--accent); border-radius: 11px; padding: 9px 12px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left; display: flex; justify-content: space-between; align-items: center; }
     .jkh-drawer { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
     .jkh-drawer.open { display: block; }
-    .jkh-links-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+    .jkh-links-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 12px; }
     .jkh-link-btn { text-decoration: none; text-align: center; background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 8px 6px; font-size: 11px; font-weight: 700; }
     .jkh-link-btn small { display: block; font-size: 10px; font-weight: 500; color: var(--muted); margin-top: 2px; }
     .calc-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
     .calc-title { font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
     .calc-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
-    .calc-tab { flex: 1; background: var(--card-2); border: 1px solid var(--border); color: var(--muted); border-radius: 8px; padding: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .calc-tab { flex: 1; background: var(--card-2); border: 1px solid var(--border); color: var(--muted); border-radius: 8px; padding: 6px 4px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .calc-tab.active { background: var(--accent); color: #0b0e14; border-color: var(--accent); }
     .calc-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .calc-inputs input { width: 100%; background: var(--card); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 8px 10px; font-size: 13px; }
@@ -325,7 +326,7 @@
     </div>
     <div class="closures-card" id="closuresCard"></div>
 
-    <!-- Блок ЖКХ: Свет · Вода · Тепло + передача показаний + локальный калькулятор -->
+    <!-- Блок ЖКХ: Свет · Вода · Тепло · Газ + передача показаний + локальный калькулятор -->
     <div class="section-head">
       <div class="section-head-left">
         <h2>ЖКХ Оскемена · Свет · Вода · Тепло</h2>
@@ -354,6 +355,7 @@
           <a class="jkh-link-btn" id="jkhLinkLight" href="https://besk.kz/" target="_blank" rel="noopener noreferrer">Свет · ОЭСК<small>Открыть сервис</small></a>
           <a class="jkh-link-btn" id="jkhLinkWater" href="https://ukg-vodokanal.kz/" target="_blank" rel="noopener noreferrer">Вода · Водоканал<small>Открыть сервис</small></a>
           <a class="jkh-link-btn" id="jkhLinkHeat" href="https://ukteplo.kz/" target="_blank" rel="noopener noreferrer">Тепло · Жылу<small>Открыть сервис</small></a>
+          <a class="jkh-link-btn" id="jkhLinkGas" href="https://www.aimaq.kz/" target="_blank" rel="noopener noreferrer">Газ · Сервис<small>Открыть сервис</small></a>
         </div>
 
         <div class="calc-box">
@@ -361,6 +363,7 @@
           <div class="calc-tabs">
             <button type="button" class="calc-tab active" id="calcTabLight" onclick="switchCalcMode('light')">💡 Свет (кВт·ч)</button>
             <button type="button" class="calc-tab" id="calcTabWater" onclick="switchCalcMode('water')">💧 Вода (м³)</button>
+            <button type="button" class="calc-tab" id="calcTabGas" onclick="switchCalcMode('gas')">🔥 Газ (м³)</button>
           </div>
           <div class="calc-inputs">
             <input type="number" step="0.01" min="0" id="calcPrevInput" placeholder="Было (пред.)" oninput="runJkhCalc()" />
@@ -370,7 +373,7 @@
         </div>
 
         <div class="jkh-note">
-          ⚠️ Справочный информационный блок SÄT. Ссылки ведут на открытые ресурсы поставщиков услуг (проверяйте актуальность перед отправкой). Расчёт в калькуляторе ориентировочный по заданному тарифу — точные начисления смотрите в квитанции.
+          ⚠️ Справочный информационный блок SÄT. Ссылки ведут на открытые ресурсы поставщиков услуг (проверяйте актуальность перед отправкой). Расчёт по формуле точный; итоговая сумма в квитанции может отличаться из-за дифференцированных тарифов, ОДН и перерасчётов поставщика.
         </div>
       </div>
     </div>
@@ -409,10 +412,10 @@
   <!-- Модальные окна -->
   <div class="modal-backdrop" id="jkhModal">
     <div class="modal">
-      <h3>Настройки блока ЖКХ · Свет · Вода · Тепло</h3>
-      <p class="modal-desc">Обновляйте статус отключений при авариях/ремонтах. Тарифы и ссылки используются для справочного калькулятора и перехода на сайты/боты служб.</p>
+      <h3>Настройки блока ЖКХ · Свет · Вода · Тепло · Газ</h3>
+      <p class="modal-desc">Обновляйте статус отключений при авариях/ремонтах. Тарифы и ссылки используются для справочного калькулятора и перехода на сайты/сервисы служб.</p>
       <div class="field">
-        <label>Статус отключений (свет / вода / тепло)</label>
+        <label>Статус отключений (свет / вода / тепло / газ)</label>
         <input type="text" id="jkhStatusInput" maxlength="200" placeholder="🟢 Крупных отключений света, воды и тепла в городе не объявлено" />
       </div>
       <div class="field">
@@ -422,6 +425,10 @@
       <div class="field">
         <label>Справочный тариф на воду (₸ за 1 м³)</label>
         <input type="number" step="0.01" id="jkhTariffWaterInput" />
+      </div>
+      <div class="field">
+        <label>Справочный тариф на газ (₸ за 1 м³)</label>
+        <input type="number" step="0.01" id="jkhTariffGasInput" />
       </div>
       <div class="field">
         <label>Ссылка на передачу показаний: Свет (ОЭСК)</label>
@@ -434,6 +441,10 @@
       <div class="field">
         <label>Ссылка на передачу показаний: Тепло (Шығыс Жылу)</label>
         <input type="url" id="jkhUrlHeatInput" />
+      </div>
+      <div class="field">
+        <label>Ссылка на сервис передачи показаний: Газ</label>
+        <input type="url" id="jkhUrlGasInput" />
       </div>
       <div class="modal-actions">
         <button class="btn-secondary" onclick="closeModal('jkhModal')">Отмена</button>
@@ -819,7 +830,7 @@
 
     const ADMIN_PIN = "2026";
     const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
-    const APP_BUILD_VERSION = "2026-11-30-final-v10";
+    const APP_BUILD_VERSION = "2026-11-30-gas-v11";
 
     if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
       [
@@ -884,9 +895,11 @@
       status: "🟢 Крупных отключений света, воды и тепла в городе не объявлено",
       tariffLight: 22.0,
       tariffWater: 140.0,
+      tariffGas: 45.0,
       urlLight: "https://besk.kz/",
       urlWater: "https://ukg-vodokanal.kz/",
-      urlHeat: "https://ukteplo.kz/"
+      urlHeat: "https://ukteplo.kz/",
+      urlGas: "https://www.aimaq.kz/"
     };
     let jkhData = JSON.parse(localStorage.getItem("sat_radar_jkh")) || { ...defaultJkhData };
 
@@ -901,9 +914,11 @@
       const lBtn = document.getElementById("jkhLinkLight");
       const wBtn = document.getElementById("jkhLinkWater");
       const hBtn = document.getElementById("jkhLinkHeat");
+      const gBtn = document.getElementById("jkhLinkGas");
       if (lBtn) lBtn.href = jkhData.urlLight || defaultJkhData.urlLight;
       if (wBtn) wBtn.href = jkhData.urlWater || defaultJkhData.urlWater;
       if (hBtn) hBtn.href = jkhData.urlHeat || defaultJkhData.urlHeat;
+      if (gBtn) gBtn.href = jkhData.urlGas || defaultJkhData.urlGas;
 
       runJkhCalc();
     }
@@ -917,9 +932,10 @@
     };
 
     window.switchCalcMode = function(mode) {
-      activeCalcMode = mode === "water" ? "water" : "light";
+      activeCalcMode = (mode === "water" || mode === "gas") ? mode : "light";
       document.getElementById("calcTabLight").classList.toggle("active", activeCalcMode === "light");
       document.getElementById("calcTabWater").classList.toggle("active", activeCalcMode === "water");
+      document.getElementById("calcTabGas").classList.toggle("active", activeCalcMode === "gas");
       runJkhCalc();
     };
 
@@ -933,27 +949,44 @@
         resEl.textContent = "Введите показания «Было» и «Стало»";
         return;
       }
+      if (prevVal < 0 || currVal < 0) {
+        resEl.textContent = "Показания не могут быть отрицательными";
+        return;
+      }
       if (currVal < prevVal) {
         resEl.textContent = "Проверьте цифры: текущее показание меньше предыдущего";
         return;
       }
-      const diff = currVal - prevVal;
-      const isWater = activeCalcMode === "water";
-      const rate = isWater
-        ? (Number(jkhData.tariffWater) || defaultJkhData.tariffWater)
-        : (Number(jkhData.tariffLight) || defaultJkhData.tariffLight);
-      const unit = isWater ? "м³" : "кВт·ч";
-      const total = Math.round(diff * rate);
-      resEl.textContent = `Расход: ${diff.toFixed(2).replace(/\.00$/, "")} ${unit} · ≈ ${total.toLocaleString("ru-RU")} ₸ (по тарифу ${rate} ₸)`;
+
+      const diff = Math.round((currVal - prevVal) * 100) / 100;
+      let rate = Number(jkhData.tariffLight) || defaultJkhData.tariffLight;
+      let unit = "кВт·ч";
+
+      if (activeCalcMode === "water") {
+        rate = Number(jkhData.tariffWater) || defaultJkhData.tariffWater;
+        unit = "м³";
+      } else if (activeCalcMode === "gas") {
+        rate = Number(jkhData.tariffGas) || defaultJkhData.tariffGas;
+        unit = "м³";
+      }
+
+      const rawTotal = Math.round(diff * rate * 100) / 100;
+      const formattedTotal = Number.isInteger(rawTotal)
+        ? rawTotal.toLocaleString("ru-RU")
+        : rawTotal.toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      resEl.textContent = `Расход: ${diff} ${unit} · ≈ ${formattedTotal} ₸ (тариф ${rate} ₸)`;
     };
 
     window.openJkhModal = function() {
       document.getElementById("jkhStatusInput").value = jkhData.status || defaultJkhData.status;
       document.getElementById("jkhTariffLightInput").value = jkhData.tariffLight ?? defaultJkhData.tariffLight;
       document.getElementById("jkhTariffWaterInput").value = jkhData.tariffWater ?? defaultJkhData.tariffWater;
+      document.getElementById("jkhTariffGasInput").value = jkhData.tariffGas ?? defaultJkhData.tariffGas;
       document.getElementById("jkhUrlLightInput").value = jkhData.urlLight || defaultJkhData.urlLight;
       document.getElementById("jkhUrlWaterInput").value = jkhData.urlWater || defaultJkhData.urlWater;
       document.getElementById("jkhUrlHeatInput").value = jkhData.urlHeat || defaultJkhData.urlHeat;
+      document.getElementById("jkhUrlGasInput").value = jkhData.urlGas || defaultJkhData.urlGas;
       document.getElementById("jkhModal").classList.add("open");
     };
 
@@ -962,9 +995,11 @@
         status: document.getElementById("jkhStatusInput").value.trim() || defaultJkhData.status,
         tariffLight: parseFloat(document.getElementById("jkhTariffLightInput").value) || defaultJkhData.tariffLight,
         tariffWater: parseFloat(document.getElementById("jkhTariffWaterInput").value) || defaultJkhData.tariffWater,
+        tariffGas: parseFloat(document.getElementById("jkhTariffGasInput").value) || defaultJkhData.tariffGas,
         urlLight: document.getElementById("jkhUrlLightInput").value.trim() || defaultJkhData.urlLight,
         urlWater: document.getElementById("jkhUrlWaterInput").value.trim() || defaultJkhData.urlWater,
         urlHeat: document.getElementById("jkhUrlHeatInput").value.trim() || defaultJkhData.urlHeat,
+        urlGas: document.getElementById("jkhUrlGasInput").value.trim() || defaultJkhData.urlGas,
         updatedAt: Date.now()
       };
       jkhData = next;
@@ -2322,12 +2357,23 @@
     }
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=20261130b").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=20261130c").then((reg) => {
         reg.update().catch(() => {});
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") {
+            reg.update().catch(() => {});
+          }
+        });
       }).catch(() => {});
+
       let refreshing = false;
       navigator.serviceWorker.addEventListener("controllerchange", () => {
-        if (!refreshing) { refreshing = true; window.location.reload(); }
+        if (refreshing) return;
+        refreshing = true;
+        document.body.classList.add("updating-app");
+        setTimeout(() => {
+          window.location.reload();
+        }, 260);
       });
     }
 
