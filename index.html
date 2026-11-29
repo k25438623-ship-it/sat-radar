@@ -19,19 +19,7 @@
   <link rel="icon" href="https://k25438623-ship-it.github.io/sat-radar/preview.png" />
   <title>SÄT · Радар ВКО и Оскемен</title>
   <style>
-    :root {
-      --bg: #0b0e14;
-      --card: #131822;
-      --card-2: #19202d;
-      --border: #232c3d;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --gold: #f59e0b;
-      --green: #10b981;
-      --yellow: #eab308;
-      --red: #ef4444;
-    }
+    :root { --bg: #0b0e14; --card: #131822; --card-2: #19202d; --border: #232c3d; --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --gold: #f59e0b; --green: #10b981; --yellow: #eab308; --red: #ef4444; }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     input, textarea, select { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
     html, body { overscroll-behavior-y: contain; overscroll-behavior: none; }
@@ -101,12 +89,12 @@
     .closure-notes li { padding-left: 12px; position: relative; line-height: 1.42; }
     .closure-notes li::before { content: "•"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
     .closure-soft-note { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); line-height: 1.45; }
-
     /* Блок ЖКХ: Свет · Вода · Тепло · Газ + передача показаний + локальный калькулятор */
     .jkh-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; }
     .jkh-status-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 13px; color: var(--text); overflow-wrap: anywhere; }
-    .jkh-reminder { display: none; margin-top: 8px; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45); color: #fbbf24; border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 600; }
-    .jkh-reminder.show { display: block; }
+    .jkh-reminder { display: block; margin-top: 8px; background: rgba(56, 189, 248, 0.09); border: 1px solid rgba(56, 189, 248, 0.32); color: #cbd5e1; border-radius: 10px; padding: 9px 11px; font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+    .jkh-reminder strong { color: #f8fafc; }
+    .jkh-reminder .jkh-deadline { color: var(--accent); font-weight: 700; }
     .jkh-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
     .jkh-call-btn { display: flex; align-items: center; justify-content: space-between; gap: 6px; text-decoration: none; background: var(--card-2); border: 1px solid var(--border); color: var(--text); padding: 9px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; }
     .jkh-call-btn span { color: var(--accent); font-weight: 700; white-space: nowrap; }
@@ -125,7 +113,6 @@
     .calc-inputs input { width: 100%; background: var(--card); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 8px 10px; font-size: 13px; }
     .calc-result { margin-top: 8px; font-size: 12px; color: #34d399; font-weight: 700; }
     .jkh-note { margin-top: 8px; font-size: 11px; color: var(--muted); line-height: 1.4; }
-
     .bus-search-wrap { position: relative; margin-bottom: 10px; }
     .bus-search-input { width: 100%; background: var(--card); border: 1px solid var(--border); color: var(--text); border-radius: 12px; padding: 10px 36px 10px 12px; font-size: 13px; outline: none; }
     .bus-search-input:focus { border-color: var(--accent); }
@@ -290,9 +277,7 @@
         </div>
       </div>
       <div class="roads-card" id="roadsList"></div>
-      <div class="roads-notice">
-        ⚠️ Обстановка на трассах ВКО меняется оперативно. Перед выездом обязательно сверяйте статус по номеру <strong>1403</strong> (ҚазАвтоЖол) или <strong>112</strong>.
-      </div>
+      <div class="roads-notice">⚠️ Обстановка на трассах ВКО меняется оперативно. Перед выездом обязательно сверяйте статус по номеру <strong>1403</strong> (ҚазАвтоЖол) или <strong>112</strong>.</div>
     </div>
 
     <div id="radarBusPane" style="display:none;">
@@ -312,9 +297,7 @@
         <button type="button" id="busSearchClear" class="bus-search-clear" title="Очистить поиск">✕</button>
       </div>
       <div class="bus-list" id="busScheduleList"></div>
-      <div class="roads-notice">
-        ⚠️ Информация справочная, не является официальной сводкой автовокзала или публичной офертой. Место посадки (пр. Абая, 8 или ул. Мызы), время и наличие рейсов уточняйте по тел. <strong>+7 (7232) 76-50-40</strong>, <strong>+7 (7232) 70-02-25</strong> или <strong>1403</strong>.
-      </div>
+      <div class="roads-notice">⚠️ Информация справочная, не является официальной сводкой автовокзала или публичной офертой. Место посадки (пр. Абая, 8 или ул. Мызы), время и наличие рейсов уточняйте по тел. <strong>+7 (7232) 76-50-40</strong>, <strong>+7 (7232) 70-02-25</strong> или <strong>1403</strong>.</div>
     </div>
 
     <div class="section-head">
@@ -336,20 +319,19 @@
     </div>
     <div class="jkh-card" id="jkhCard">
       <div class="jkh-status-box" id="jkhStatusText">🟢 Крупных отключений света, воды и тепла в городе не объявлено</div>
-      <div class="jkh-reminder" id="jkhReminderBox">⏰ Напоминание (с 20 по 25 число): не забудьте передать показания счётчиков поставщикам услуг.</div>
-
+      <div class="jkh-reminder" id="jkhReminderBox">
+        <strong>Чтобы не платить по среднему:</strong> передавайте показания воды и тепла <span class="jkh-deadline">до 25 числа</span>. По свету и при расчётах через управляющую организацию сроки зависят от графика вашего дома.
+      </div>
       <div class="jkh-grid">
         <a class="jkh-call-btn" href="tel:109">iKomek Оскемен <span>109</span></a>
         <a class="jkh-call-btn" id="jkhWaterTelLink" href="tel:+77232250345">Водоканал <span>Дисп.</span></a>
         <a class="jkh-call-btn" id="jkhLightTelLink" href="tel:+77232253944">ОЭСК (Свет) <span>Дисп.</span></a>
         <a class="jkh-call-btn" id="jkhHeatTelLink" href="tel:+77232702101">Шығыс Жылу <span>Дисп.</span></a>
       </div>
-
       <button type="button" class="jkh-toggle-btn" id="jkhToggleBtn" onclick="toggleJkhDrawer()">
         <span>📊 Передать показания и калькулятор расхода</span>
         <span id="jkhDrawerArrow">▼</span>
       </button>
-
       <div class="jkh-drawer" id="jkhDrawer">
         <div class="jkh-links-grid">
           <a class="jkh-link-btn" id="jkhLinkLight" href="https://besk.kz/" target="_blank" rel="noopener noreferrer">Свет · ОЭСК<small>Открыть сервис</small></a>
@@ -357,7 +339,6 @@
           <a class="jkh-link-btn" id="jkhLinkHeat" href="https://ukteplo.kz/" target="_blank" rel="noopener noreferrer">Тепло · Жылу<small>Открыть сервис</small></a>
           <a class="jkh-link-btn" id="jkhLinkGas" href="https://www.aimaq.kz/" target="_blank" rel="noopener noreferrer">Газ · Сервис<small>Открыть сервис</small></a>
         </div>
-
         <div class="calc-box">
           <div class="calc-title">Калькулятор расхода (считается в браузере)</div>
           <div class="calc-tabs">
@@ -371,10 +352,7 @@
           </div>
           <div class="calc-result" id="calcResultText">Введите показания «Было» и «Стало»</div>
         </div>
-
-        <div class="jkh-note">
-          ⚠️ Справочный информационный блок SÄT. Ссылки ведут на открытые ресурсы поставщиков услуг (проверяйте актуальность перед отправкой). Расчёт по формуле точный; итоговая сумма в квитанции может отличаться из-за дифференцированных тарифов, ОДН и перерасчётов поставщика.
-        </div>
+        <div class="jkh-note">⚠️ Справочный информационный блок SÄT. Ссылки ведут на открытые ресурсы поставщиков услуг (проверяйте актуальность перед отправкой). Расчёт по формуле точный; итоговая сумма в квитанции может отличаться из-за дифференцированных тарифов, ОДН и перерасчётов поставщика.</div>
       </div>
     </div>
 
@@ -574,9 +552,7 @@
       <div style="margin-top:10px">
         <button class="btn-secondary" style="width:100%" onclick="dismissAuthPrompt()">Продолжить просмотр без входа</button>
       </div>
-      <div style="margin-top:10px;font-size:11px;color:#94a3b8;text-align:center;line-height:1.4">
-        Открыли из WhatsApp или Instagram? Если вход не открывается — нажмите <strong>⋮</strong> сверху и выберите <strong>«Открыть в Chrome»</strong>.
-      </div>
+      <div style="margin-top:10px;font-size:11px;color:#94a3b8;text-align:center;line-height:1.4">Открыли из WhatsApp или Instagram? Если вход не открывается — нажмите <strong>⋮</strong> сверху и выберите <strong>«Открыть в Chrome»</strong>.</div>
     </div>
   </div>
 
@@ -830,13 +806,9 @@
 
     const ADMIN_PIN = "2026";
     const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
-    const APP_BUILD_VERSION = "2026-11-30-gas-v11";
-
+    const APP_BUILD_VERSION = "2026-11-30-gas-v12";
     if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
-      [
-        "sat_radar_bulletins", "sat_radar_news", "sat_radar_services_v2",
-        "sat_radar_roads_v2", "sat_radar_intercity", "sat_radar_road_reports", "sat_radar_feed"
-      ].forEach(k => localStorage.removeItem(k));
+      [ "sat_radar_bulletins", "sat_radar_news", "sat_radar_services_v2", "sat_radar_roads_v2", "sat_radar_intercity", "sat_radar_road_reports", "sat_radar_feed" ].forEach(k => localStorage.removeItem(k));
       localStorage.setItem("sat_radar_build_ver", APP_BUILD_VERSION);
     }
 
@@ -883,34 +855,15 @@
     let roadsLastUpdatedTs = Number(localStorage.getItem("sat_radar_roads_ts") || Date.now());
     let myPostIds = new Set(JSON.parse(localStorage.getItem("sat_radar_my_posts") || "[]"));
 
-    const defaultClosureStatus = {
-      schools: "🟢 Школы (1–11 классы): занятия в штатном режиме",
-      collegesUni: "🟢 Колледжи и вузы: занятия по расписанию",
-      updatedLabel: "30 ноября 2026",
-      updatedAt: Date.now()
-    };
+    const defaultClosureStatus = { schools: "🟢 Школы (1–11 классы): занятия в штатном режиме", collegesUni: "🟢 Колледжи и вузы: занятия по расписанию", updatedLabel: "30 ноября 2026", updatedAt: Date.now() };
     let closureStatus = JSON.parse(localStorage.getItem("sat_radar_closures")) || { ...defaultClosureStatus };
 
-    const defaultJkhData = {
-      status: "🟢 Крупных отключений света, воды и тепла в городе не объявлено",
-      tariffLight: 22.0,
-      tariffWater: 140.0,
-      tariffGas: 45.0,
-      urlLight: "https://besk.kz/",
-      urlWater: "https://ukg-vodokanal.kz/",
-      urlHeat: "https://ukteplo.kz/",
-      urlGas: "https://www.aimaq.kz/"
-    };
+    const defaultJkhData = { status: "🟢 Крупных отключений света, воды и тепла в городе не объявлено", tariffLight: 22.0, tariffWater: 140.0, tariffGas: 45.0, urlLight: "https://besk.kz/", urlWater: "https://ukg-vodokanal.kz/", urlHeat: "https://ukteplo.kz/", urlGas: "https://www.aimaq.kz/" };
     let jkhData = JSON.parse(localStorage.getItem("sat_radar_jkh")) || { ...defaultJkhData };
 
     function renderJkhBlock() {
       const statusEl = document.getElementById("jkhStatusText");
       if (statusEl) statusEl.textContent = jkhData.status || defaultJkhData.status;
-
-      const day = new Date().getDate();
-      const remEl = document.getElementById("jkhReminderBox");
-      if (remEl) remEl.classList.toggle("show", day >= 20 && day <= 25);
-
       const lBtn = document.getElementById("jkhLinkLight");
       const wBtn = document.getElementById("jkhLinkWater");
       const hBtn = document.getElementById("jkhLinkHeat");
@@ -919,7 +872,6 @@
       if (wBtn) wBtn.href = jkhData.urlWater || defaultJkhData.urlWater;
       if (hBtn) hBtn.href = jkhData.urlHeat || defaultJkhData.urlHeat;
       if (gBtn) gBtn.href = jkhData.urlGas || defaultJkhData.urlGas;
-
       runJkhCalc();
     }
 
@@ -944,7 +896,6 @@
       const currVal = parseFloat(document.getElementById("calcCurrInput")?.value);
       const resEl = document.getElementById("calcResultText");
       if (!resEl) return;
-
       if (Number.isNaN(prevVal) || Number.isNaN(currVal)) {
         resEl.textContent = "Введите показания «Было» и «Стало»";
         return;
@@ -957,11 +908,9 @@
         resEl.textContent = "Проверьте цифры: текущее показание меньше предыдущего";
         return;
       }
-
       const diff = Math.round((currVal - prevVal) * 100) / 100;
       let rate = Number(jkhData.tariffLight) || defaultJkhData.tariffLight;
       let unit = "кВт·ч";
-
       if (activeCalcMode === "water") {
         rate = Number(jkhData.tariffWater) || defaultJkhData.tariffWater;
         unit = "м³";
@@ -969,12 +918,8 @@
         rate = Number(jkhData.tariffGas) || defaultJkhData.tariffGas;
         unit = "м³";
       }
-
       const rawTotal = Math.round(diff * rate * 100) / 100;
-      const formattedTotal = Number.isInteger(rawTotal)
-        ? rawTotal.toLocaleString("ru-RU")
-        : rawTotal.toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
+      const formattedTotal = Number.isInteger(rawTotal) ? rawTotal.toLocaleString("ru-RU") : rawTotal.toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       resEl.textContent = `Расход: ${diff} ${unit} · ≈ ${formattedTotal} ₸ (тариф ${rate} ₸)`;
     };
 
@@ -1019,30 +964,36 @@
       myPostIds.add(docId);
       localStorage.setItem("sat_radar_my_posts", JSON.stringify([...myPostIds].slice(-100)));
     }
+
     function isMyPost(item) {
       if (isAdminMode()) return true;
       if (currentUser && item.uid && item.uid === currentUser.uid) return true;
       return myPostIds.has(item.id);
     }
+
     function isAdminMode() {
       return document.body.classList.contains("is-admin");
     }
+
     function getTodayKey() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
+
     function formatClockTime(ts) {
       if (!ts) return "";
       const d = new Date(Number(ts));
       if (Number.isNaN(d.getTime())) return "";
       return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
     }
+
     function renderRoadsUpdatedLabel() {
       const el = document.getElementById("roadsUpdated");
       if (!el) return;
       const t = formatClockTime(roadsLastUpdatedTs);
       el.textContent = t ? `Сводка от ${t} · Сверка по 1403 / QAJ` : "Сводка 1403 / QAJ · Проверяйте перед выездом";
     }
+
     async function markRoadsUpdated() {
       const nowTs = Date.now();
       roadsLastUpdatedTs = nowTs;
@@ -1057,9 +1008,7 @@
       const schoolsText = closureStatus.schools || defaultClosureStatus.schools;
       const collegesUniText = closureStatus.collegesUni || defaultClosureStatus.collegesUni;
       const timeClock = formatClockTime(closureStatus.updatedAt);
-      const updatedText = closureStatus.updatedLabel
-        ? `Обновлено: ${closureStatus.updatedLabel}${timeClock ? ` · ${timeClock}` : ""}`
-        : (timeClock ? `Обновлено в ${timeClock}` : "Справочно по официальным каналам");
+      const updatedText = closureStatus.updatedLabel ? `Обновлено: ${closureStatus.updatedLabel}${timeClock ? ` · ${timeClock}` : ""}` : (timeClock ? `Обновлено в ${timeClock}` : "Справочно по официальным каналам");
       box.innerHTML = `
         <div class="closure-status-box">
           <div class="closure-line">${escapeHtml(schoolsText)}</div>
@@ -1070,9 +1019,7 @@
           <li><strong>Школы (1–11 кл.) и колледжи (1–2 курсы):</strong> сводки публикуют Управление образования ВКО и Отдел образования г. Усть-Каменогорска (1 смена — в 06:15–06:45, 2 смена — в 11:15–11:45).</li>
           <li><strong>Старшие курсы колледжей и вузы (ВКТУ, ВКУ, КАСУ и др.):</strong> решение принимает администрация каждого учебного заведения самостоятельно — сверяйтесь с деканатом и официальными каналами вуза.</li>
         </ul>
-        <div class="closure-soft-note">
-          Здесь собраны оперативные сводки из открытых официальных источников, чтобы не искать всё по разным страницам. Данные могут приходить с задержкой, а окончательное решение остаётся за управлением образования, вузами, администрацией и родителями.
-        </div>
+        <div class="closure-soft-note">Здесь собраны оперативные сводки из открытых официальных источников, чтобы не искать всё по разным страницам. Данные могут приходить с задержкой, а окончательное решение остаётся за управлением образования, вузами, администрацией и родителями.</div>
       `;
     }
 
@@ -1137,7 +1084,6 @@
         if (currentUser || isAdminMode()) return;
         if (sessionStorage.getItem("sat_radar_auth_prompt_seen") === "1") return;
         if (document.querySelector(".modal-backdrop.open")) return;
-
         sessionStorage.setItem("sat_radar_auth_prompt_seen", "1");
         document.getElementById("authModalTitle").textContent = "Присоединяйтесь к SÄT · Радар ВКО";
         document.getElementById("authModalDesc").textContent = "Войдите через Google в один клик без анкет — чтобы делиться обстановкой на трассах и в районах Оскемена. Уже входили раньше? Система узнает вас автоматически.";
@@ -1206,7 +1152,10 @@
     };
 
     function requireGoogleAuth(nextAction) {
-      if (isAdminMode()) { nextAction(); return; }
+      if (isAdminMode()) {
+        nextAction();
+        return;
+      }
       if (currentUser) {
         if (bannedUids.has(currentUser.uid)) {
           showToast("Действие для этого аккаунта ограничено");
@@ -1232,10 +1181,12 @@
         updatedAt: Date.now()
       }
     ];
+
     const defaultServices = [
       { id: "srv-112", title: "112 · Служба спасения", desc: "Экстренная помощь на трассах ВКО и в городе (бесплатно)", phone: "112", vip: false, order: 1 },
       { id: "srv-109", title: "109 · iKomek Оскемен", desc: "Единый контакт-центр: свет, вода, дороги, ЖКХ города", phone: "109", vip: false, order: 2 }
     ];
+
     const defaultRoads = [
       { id: "ridder", order: 1, name: "Оскемен — Риддер", status: "open", note: "Движение по трассе открыто для всех видов транспорта (утреннее ограничение для грузовых и автобусов на участке Белоусовка — Риддер снято). Местами сохраняются снежный накат и гололёд — соблюдайте дистанцию." },
       { id: "altai", order: 2, name: "Оскемен — Алтай / Бухтарма", status: "open", note: "Проезд по направлению открыт для всех видов транспорта. На Осиновском перевале сохраняются снежный накат, низовая метель и гололёд — будьте внимательны на подъёмах и спусках." },
@@ -1246,6 +1197,7 @@
       { id: "astana", order: 7, name: "Оскемен — Семей — Павлодар — Астана", status: "open", note: "Магистраль открыта для всех видов транспорта. Местами скользко и порывистый ветер." },
       { id: "almaty", order: 8, name: "Оскемен — Калбатау — Аягоз — Алматы", status: "open", note: "Проезд по направлению открыт для всех видов транспорта. Местами гололёд и сильный боковой ветер." }
     ];
+
     const defaultIntercityRoutes = [
       { id: "bus-belousovka", order: 1, route: "Оскемен — Белоусовка", times: "06:30, 08:10, 09:15, 10:40, 12:20, 14:05, 15:00, 16:15, 17:20, 18:20, 20:30", duration: "~50 мин", note: "Справочно по autovokzal.kz • уточнять в кассе / ул. Мызы" },
       { id: "bus-ridder", order: 2, route: "Оскемен — Риддер", times: "07:30, 10:30, 13:00, 15:00, 16:30, 18:00", duration: "~3 ч", note: "Справочно по autovokzal.kz • уточнять в кассе" },
@@ -1266,8 +1218,8 @@
       { id: "bus-novosibirsk", order: 17, route: "Оскемен — Новосибирск (ч/з Змеиногорск)", times: "16:00, 18:30", duration: "~16 ч", note: "Справочно по autovokzal.kz • уточнять в кассе" },
       { id: "bus-omsk", order: 18, route: "Оскемен — Омск", times: "09:45", duration: "~20 ч 15 мин", note: "Сб, пн • справочно по autovokzal.kz" }
     ];
-    const LEGACY_ROAD_IDS = ["samarskoe", "semey", "ayagoz", "katon", "glubokoe"];
 
+    const LEGACY_ROAD_IDS = ["samarskoe", "semey", "ayagoz", "katon", "glubokoe"];
     let bulletins = JSON.parse(localStorage.getItem("sat_radar_bulletins")) || defaultBulletins;
     let projectNews = JSON.parse(localStorage.getItem("sat_radar_news")) || [];
     let services = JSON.parse(localStorage.getItem("sat_radar_services_v2")) || defaultServices;
@@ -1284,6 +1236,7 @@
         return Number(b.createdAt || 0) - Number(a.createdAt || 0);
       });
     }
+
     intercityRoutes = sortBusRoutes(intercityRoutes);
 
     window.switchRadarTab = function(tabName) {
@@ -1492,11 +1445,7 @@
       const box = document.getElementById("roadsList");
       box.innerHTML = "";
       renderRoadsUpdatedLabel();
-      const map = {
-        open: { cls: "st-open", label: "Открыто" },
-        warn: { cls: "st-warn", label: "Ограничение" },
-        closed: { cls: "st-closed", label: "Закрыто" }
-      };
+      const map = { open: { cls: "st-open", label: "Открыто" }, warn: { cls: "st-warn", label: "Ограничение" }, closed: { cls: "st-closed", label: "Закрыто" } };
       roads.forEach(r => {
         const st = map[r.status] || map.open;
         const row = document.createElement("div");
@@ -1606,7 +1555,10 @@
       const times = document.getElementById("busTimes").value.trim() || "Уточнять в кассе";
       const duration = document.getElementById("busDuration").value.trim();
       const note = document.getElementById("busNote").value.trim();
-      if (!route) { showToast("Укажите направление рейса"); return; }
+      if (!route) {
+        showToast("Укажите направление рейса");
+        return;
+      }
       closeModal("busModal");
       if (editId) {
         intercityRoutes = sortBusRoutes(
@@ -1729,6 +1681,7 @@
       document.getElementById("statUniqueTotal").textContent = uniqueTotal;
       document.getElementById("statTotalOpens").textContent = totalOpens;
       document.getElementById("statsAuthorsSummary").textContent = `Вошли через Google для публикаций: ${authorsList.length} чел.`;
+
       const box = document.getElementById("authorsList");
       box.innerHTML = "";
       document.getElementById("authorsCountLabel").textContent = `Кто писал в радар (${authorsList.length} авторов)`;
@@ -1791,6 +1744,7 @@
       document.getElementById("newsBody").value = "";
       document.getElementById("newsModal").classList.add("open");
     };
+
     window.editNews = function(id) {
       const n = projectNews.find(x => x.id === id);
       if (!n) return;
@@ -1800,11 +1754,15 @@
       document.getElementById("newsBody").value = n.body || "";
       document.getElementById("newsModal").classList.add("open");
     };
+
     window.submitNews = async function() {
       const editId = document.getElementById("newsEditId").value;
       const title = document.getElementById("newsTitle").value.trim();
       const body = document.getElementById("newsBody").value.trim();
-      if (!title && !body) { showToast("Введите заголовок или текст новости"); return; }
+      if (!title && !body) {
+        showToast("Введите заголовок или текст новости");
+        return;
+      }
       const nowTs = Date.now();
       closeModal("newsModal");
       try {
@@ -1815,8 +1773,11 @@
           await addDoc(newsCol, { title, body, createdAt: nowTs, updatedAt: nowTs });
           showToast("Новость / планы опубликованы");
         }
-      } catch (e) { showToast("Ошибка сохранения новости в базу"); }
+      } catch (e) {
+        showToast("Ошибка сохранения новости в базу");
+      }
     };
+
     window.deleteNews = async function(id) {
       projectNews = projectNews.filter(n => n.id !== id);
       saveCache();
@@ -1833,6 +1794,7 @@
       clearPhoto("bul");
       document.getElementById("bulletinModal").classList.add("open");
     };
+
     window.editBulletin = function(id) {
       const b = bulletins.find(x => x.id === id);
       if (!b) return;
@@ -1850,13 +1812,17 @@
       }
       document.getElementById("bulletinModal").classList.add("open");
     };
+
     window.submitBulletin = async function() {
       const editId = document.getElementById("bulEditId").value;
       const priority = document.getElementById("bulPriority").value;
       const title = document.getElementById("bulTitle").value.trim();
       const body = document.getElementById("bulBody").value.trim();
       const photo = pendingPhotos.bul || "";
-      if (!title && !body) { showToast("Введите заголовок или текст сводки"); return; }
+      if (!title && !body) {
+        showToast("Введите заголовок или текст сводки");
+        return;
+      }
       const nowTs = Date.now();
       closeModal("bulletinModal");
       clearPhoto("bul");
@@ -1868,8 +1834,11 @@
           await addDoc(bulletinsCol, { priority, title, body, photo, createdAt: nowTs, updatedAt: nowTs });
           showToast("Официальная сводка закреплена сверху");
         }
-      } catch (e) { showToast("Ошибка сохранения сводки в базу"); }
+      } catch (e) {
+        showToast("Ошибка сохранения сводки в базу");
+      }
     };
+
     window.deleteBulletin = async function(id) {
       bulletins = bulletins.filter(b => b.id !== id);
       saveCache();
@@ -1885,12 +1854,16 @@
         document.getElementById("supportRequestModal").classList.add("open");
       });
     };
+
     window.submitSupportRequest = async function() {
       if (!currentUser && !isAdminMode()) { openSupportRequestModal(); return; }
       const topic = document.getElementById("supTopic").value;
       const contact = document.getElementById("supContact").value.trim();
       const message = document.getElementById("supMessage").value.trim();
-      if (!message) { showToast("Напишите текст заявки или вопроса"); return; }
+      if (!message) {
+        showToast("Напишите текст заявки или вопроса");
+        return;
+      }
       const item = {
         topic,
         name: isAdminMode() ? "Админ SÄT" : (currentUser.displayName || currentUser.email || "Пользователь Google"),
@@ -1903,15 +1876,23 @@
       document.getElementById("supMessage").value = "";
       document.getElementById("supContact").value = "";
       closeModal("supportRequestModal");
-      try { await addDoc(supportCol, item); showToast("Заявка отправлена администратору SÄT"); } catch (e) { showToast("Ошибка отправки (проверьте правила Firestore)"); }
+      try {
+        await addDoc(supportCol, item);
+        showToast("Заявка отправлена администратору SÄT");
+      } catch (e) {
+        showToast("Ошибка отправки (проверьте правила Firestore)");
+      }
     };
+
     window.deleteSupportRequest = async function(id) {
       try { await deleteDoc(doc(db, "radar_support", id)); showToast("Заявка удалена"); } catch (e) {}
     };
+
     window.openAdminSupportModal = function() {
       renderAdminSupportModal();
       document.getElementById("adminSupportModal").classList.add("open");
     };
+
     window.toggleBanAuthor = async function(uid) {
       if (!uid) return;
       try {
@@ -1922,7 +1903,9 @@
           await setDoc(doc(db, "radar_banned", uid), { bannedAt: Date.now() });
           showToast("Пользователь заблокирован");
         }
-      } catch (e) { showToast("Ошибка изменения статуса"); }
+      } catch (e) {
+        showToast("Ошибка изменения статуса");
+      }
     };
 
     let syncedRoadsOnce = false;
@@ -2072,10 +2055,12 @@
       const val = document.getElementById("rrCondition").value;
       document.getElementById("rrCustomCondBox").classList.toggle("show", val === "__custom__");
     };
+
     window.toggleCustomDistrict = function() {
       const val = document.getElementById("repDistrict").value;
       document.getElementById("repCustomDistrictBox").classList.toggle("show", val === "__custom__");
     };
+
     window.toggleCustomType = function() {
       const val = document.getElementById("repType").value;
       document.getElementById("repCustomTypeBox").classList.toggle("show", val === "__custom__");
@@ -2108,12 +2093,21 @@
       const photo = pendingPhotos.rr || "";
       let condition = condSel;
       if (condSel === "__custom__") {
-        if (!customCond) { showToast("Укажите свою причину"); return; }
+        if (!customCond) {
+          showToast("Укажите свою причину");
+          return;
+        }
         condition = `✏️ ${customCond}`;
       }
-      if (!note && !photo) { showToast("Напишите подробнее о дороге или прикрепите фото"); return; }
+      if (!note && !photo) {
+        showToast("Напишите подробнее о дороге или прикрепите фото");
+        return;
+      }
       const item = {
-        route, condition, note, photo,
+        route,
+        condition,
+        note,
+        photo,
         uid: currentUser ? currentUser.uid : "admin_sat",
         authorName: isAdminMode() ? "Админ SÄT" : (currentUser.displayName || currentUser.email || "Водитель"),
         authorEmail: currentUser ? (currentUser.email || "") : "",
@@ -2128,7 +2122,9 @@
         rememberMyPost(ref.id);
         renderRoadReports();
         showToast("Сообщение с трассы опубликовано");
-      } catch (e) { showToast("Ошибка публикации (проверьте правила Firestore)"); }
+      } catch (e) {
+        showToast("Ошибка публикации (проверьте правила Firestore)");
+      }
     };
 
     window.openReportModal = function() {
@@ -2146,10 +2142,22 @@
       });
     };
 
-    window.openStatsModal = function() { renderStatsModal(); document.getElementById("statsModal").classList.add("open"); };
-    window.openServiceModal = function() { document.getElementById("serviceModal").classList.add("open"); };
-    window.openRoadModal = function() { document.getElementById("roadModal").classList.add("open"); };
-    window.closeModal = function(id) { document.getElementById(id).classList.remove("open"); };
+    window.openStatsModal = function() {
+      renderStatsModal();
+      document.getElementById("statsModal").classList.add("open");
+    };
+
+    window.openServiceModal = function() {
+      document.getElementById("serviceModal").classList.add("open");
+    };
+
+    window.openRoadModal = function() {
+      document.getElementById("roadModal").classList.add("open");
+    };
+
+    window.closeModal = function(id) {
+      document.getElementById(id).classList.remove("open");
+    };
 
     window.submitReport = async function() {
       if (!currentUser && !isAdminMode()) { openReportModal(); return; }
@@ -2161,16 +2169,25 @@
       const photo = pendingPhotos.rep || "";
       let district = distSel;
       if (distSel === "__custom__") {
-        if (!customDist) { showToast("Введите название района или места"); return; }
+        if (!customDist) {
+          showToast("Введите название района или места");
+          return;
+        }
         district = customDist;
       }
       let type = typeSel;
       if (typeSel === "__custom__") {
-        if (!customType) { showToast("Укажите свою причину"); return; }
+        if (!customType) {
+          showToast("Укажите свою причину");
+          return;
+        }
         type = `✏️ ${customType}`;
       }
       const item = {
-        district, type, note, photo,
+        district,
+        type,
+        note,
+        photo,
         uid: currentUser ? currentUser.uid : "admin_sat",
         authorName: isAdminMode() ? "Админ SÄT" : (currentUser.displayName || currentUser.email || "Житель"),
         authorEmail: currentUser ? (currentUser.email || "") : "",
@@ -2187,7 +2204,9 @@
         rememberMyPost(ref.id);
         renderFeed();
         showToast("Отметка опубликована для всех");
-      } catch (e) { showToast("Ошибка публикации (проверьте правила Firestore)"); }
+      } catch (e) {
+        showToast("Ошибка публикации (проверьте правила Firestore)");
+      }
     };
 
     window.shareSummary = function() {
@@ -2209,7 +2228,6 @@
         "Открывается в браузере без обязательной регистрации. Сверка трасс — 1403 / 112:",
         SHARE_URL
       ].join("\n");
-
       if (navigator.share) {
         navigator.share({ title: "SÄT · Радар ВКО — Оскемен и трассы", text }).catch(() => {});
       } else if (navigator.clipboard) {
@@ -2260,7 +2278,12 @@
       saveCache();
       renderRoads();
       await markRoadsUpdated();
-      try { await setDoc(doc(db, "radar_roads", id), { status: nextStatus }, { merge: true }); showToast("Статус трассы обновлён у всех"); } catch (e) { showToast("Ошибка сохранения в базу"); }
+      try {
+        await setDoc(doc(db, "radar_roads", id), { status: nextStatus }, { merge: true });
+        showToast("Статус трассы обновлён у всех");
+      } catch (e) {
+        showToast("Ошибка сохранения в базу");
+      }
     };
 
     window.editRoadNote = async function(id) {
@@ -2273,7 +2296,12 @@
         saveCache();
         renderRoads();
         await markRoadsUpdated();
-        try { await setDoc(doc(db, "radar_roads", id), { note: cleanNote }, { merge: true }); showToast("Комментарий обновлён"); } catch (e) { showToast("Ошибка сохранения в базу"); }
+        try {
+          await setDoc(doc(db, "radar_roads", id), { note: cleanNote }, { merge: true });
+          showToast("Комментарий обновлён");
+        } catch (e) {
+          showToast("Ошибка сохранения в базу");
+        }
       }
     };
 
@@ -2281,7 +2309,10 @@
       const name = document.getElementById("roadName").value.trim();
       const status = document.getElementById("roadStatus").value;
       const note = document.getElementById("roadNote").value.trim() || "Движение в штатном режиме";
-      if (!name) { showToast("Укажите маршрут трассы"); return; }
+      if (!name) {
+        showToast("Укажите маршрут трассы");
+        return;
+      }
       const id = "road-" + Date.now();
       const roadObj = { id, order: roads.length + 1, name, status, note };
       document.getElementById("roadName").value = "";
@@ -2291,7 +2322,12 @@
         await setDoc(doc(db, "radar_roads", id), roadObj);
         await markRoadsUpdated();
         showToast("Трасса добавлена");
-      } catch (e) { roads.push(roadObj); saveCache(); renderRoads(); showToast("Сохранено локально"); }
+      } catch (e) {
+        roads.push(roadObj);
+        saveCache();
+        renderRoads();
+        showToast("Сохранено локально");
+      }
     };
 
     window.deleteRoad = async function(id) {
@@ -2313,13 +2349,24 @@
       const desc = document.getElementById("srvDesc").value.trim();
       const phone = document.getElementById("srvPhone").value.trim();
       const vip = document.getElementById("srvVip").value === "true";
-      if (!title || !phone) { showToast("Укажите название и телефон"); return; }
+      if (!title || !phone) {
+        showToast("Укажите название и телефон");
+        return;
+      }
       const srv = { title, desc, phone, vip, order: Date.now() };
       document.getElementById("srvTitle").value = "";
       document.getElementById("srvDesc").value = "";
       document.getElementById("srvPhone").value = "";
       closeModal("serviceModal");
-      try { await addDoc(servicesCol, srv); showToast("Служба добавлена на витрину"); } catch (e) { services.unshift({ id: String(Date.now()), ...srv }); saveCache(); renderServices(); showToast("Сохранено локально"); }
+      try {
+        await addDoc(servicesCol, srv);
+        showToast("Служба добавлена на витрину");
+      } catch (e) {
+        services.unshift({ id: String(Date.now()), ...srv });
+        saveCache();
+        renderServices();
+        showToast("Сохранено локально");
+      }
     };
 
     window.deleteService = async function(id) {
@@ -2365,15 +2412,12 @@
           }
         });
       }).catch(() => {});
-
       let refreshing = false;
       navigator.serviceWorker.addEventListener("controllerchange", () => {
         if (refreshing) return;
         refreshing = true;
         document.body.classList.add("updating-app");
-        setTimeout(() => {
-          window.location.reload();
-        }, 260);
+        setTimeout(() => { window.location.reload(); }, 260);
       });
     }
 
