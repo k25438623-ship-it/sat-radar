@@ -16,7 +16,7 @@
   <meta name="twitter:title" content="SÄT · Радар ВКО — Оскемен: трассы и город" />
   <meta name="twitter:description" content="Сводка по погоде, воздуху, дорогам Оскемена и трассам ВКО." />
   <meta name="twitter:image" content="https://k25438623-ship-it.github.io/sat-radar/preview.png" />
-  <link rel="manifest" href="manifest.json?v=20261129d" />
+  <link rel="manifest" href="manifest.json?v=20261129e" />
   <link rel="icon" href="https://k25438623-ship-it.github.io/sat-radar/preview.png" />
   <title>SÄT · Радар ВКО и Оскемен</title>
   <style>
@@ -1285,7 +1285,7 @@
       <div class="section-head" style="margin-top:8px;">
         <div class="section-head-left">
           <h2>Автовокзал · Межгород</h2>
-          <small>пр. Абая, 8 · Справочная база SÄT (по данным autovokzal.kz)</small>
+          <small>пр. Абая, 8 · Справочное расписание SÄT (часть пригорода — с ул. Мызы)</small>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <button type="button" class="btn-inline-gold admin-only" onclick="openBusModal()">+ Рейс</button>
@@ -1305,7 +1305,7 @@
       </div>
       <div class="bus-list" id="busScheduleList"></div>
       <div class="roads-notice">
-        ⚠️ Расписание справочное, не является публичной офертой — рейсы зависят от дня недели, погоды и решения перевозчика. Уточняйте перед выездом по тел. <strong>+7 (7232) 76-50-40</strong>, <strong>+7 (7232) 70-02-25</strong> или <strong>1403</strong>.
+        ⚠️ Информация справочная, не является официальной сводкой автовокзала или публичной офертой. Место посадки (пр. Абая, 8 или ул. Мызы), время и наличие рейсов уточняйте по тел. <strong>+7 (7232) 76-50-40</strong>, <strong>+7 (7232) 70-02-25</strong> или <strong>1403</strong>.
       </div>
     </div>
 
@@ -1692,7 +1692,7 @@
 
     const ADMIN_PIN = "2026";
     const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
-    const APP_BUILD_VERSION = "2026-11-29-bus-tab-v6";
+    const APP_BUILD_VERSION = "2026-11-29-bus-tab-v7";
 
     if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
       [
@@ -1915,9 +1915,9 @@
     ];
 
     const defaultIntercityRoutes = [
-      { id: "bus-belousovka", order: 1, route: "Оскемен — Белоусовка", times: "06:30, 08:10, 09:15, 10:40, 12:20, 14:05, 15:00, 16:15, 17:20, 18:20, 20:30", duration: "~50 мин", note: "Справочно по autovokzal.kz • уточнять в кассе" },
+      { id: "bus-belousovka", order: 1, route: "Оскемен — Белоусовка", times: "06:30, 08:10, 09:15, 10:40, 12:20, 14:05, 15:00, 16:15, 17:20, 18:20, 20:30", duration: "~50 мин", note: "Справочно по autovokzal.kz • уточнять в кассе / ул. Мызы" },
       { id: "bus-ridder", order: 2, route: "Оскемен — Риддер", times: "07:30, 10:30, 13:00, 15:00, 16:30, 18:00", duration: "~3 ч", note: "Справочно по autovokzal.kz • уточнять в кассе" },
-      { id: "bus-glubokoe", order: 3, route: "Оскемен — Глубокое", times: "Будни: 07:50–17:50 · Вых: 09:00–15:30", duration: "~1 ч 15 мин", note: "Справочно по autovokzal.kz • уточнять в кассе" },
+      { id: "bus-glubokoe", order: 3, route: "Оскемен — Глубокое", times: "Будни: 07:50–17:50 · Вых: 09:00–15:30", duration: "~1 ч 15 мин", note: "Справочно по autovokzal.kz • уточнять в кассе / ул. Мызы" },
       { id: "bus-shemonaikha", order: 4, route: "Оскемен — Шемонаиха (ч/з Верх-Убу)", times: "10:00, 17:00", duration: "~3 ч 20 мин", note: "Справочно по autovokzal.kz • уточнять в кассе" },
       { id: "bus-altai", order: 5, route: "Оскемен — Алтайский", times: "09:15, 16:00", duration: "~1 ч 30 мин", note: "Справочно по autovokzal.kz • уточнять в кассе" },
       { id: "bus-zaisan", order: 6, route: "Оскемен — Зайсан", times: "14:00", duration: "~10 ч 55 мин", note: "Справочно по autovokzal.kz • уточнять в кассе" },
@@ -3162,7 +3162,7 @@
     }
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=20261129d").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=20261129e").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
       let refreshing = false;
