@@ -33,7 +33,6 @@
       --yellow: #eab308;
       --red: #ef4444;
     }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -43,18 +42,15 @@
       user-select: none;
       -webkit-touch-callout: none;
     }
-
     input, textarea, select {
       -webkit-user-select: text;
       user-select: text;
       -webkit-touch-callout: default;
     }
-
     html, body {
       overscroll-behavior-y: contain;
       overscroll-behavior: none;
     }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
@@ -62,13 +58,11 @@
       line-height: 1.45;
       padding-bottom: 92px;
     }
-
     .container {
       max-width: 540px;
       margin: 0 auto;
       padding: 14px;
     }
-
     header {
       position: sticky;
       top: 0;
@@ -78,7 +72,6 @@
       border-bottom: 1px solid var(--border);
       padding: 12px 14px;
     }
-
     .header-inner {
       max-width: 540px;
       margin: 0 auto;
@@ -87,14 +80,12 @@
       justify-content: space-between;
       gap: 10px;
     }
-
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
       cursor: pointer;
     }
-
     .logo-badge {
       background: linear-gradient(135deg, #0ea5e9, #2563eb);
       color: #fff;
@@ -104,25 +95,21 @@
       padding: 6px 10px;
       border-radius: 10px;
     }
-
     .brand-title h1 {
       font-size: 16px;
       font-weight: 700;
       letter-spacing: -0.01em;
     }
-
     .brand-title span {
       display: block;
       font-size: 11px;
       color: var(--muted);
     }
-
     .header-right {
       display: flex;
       align-items: center;
       gap: 6px;
     }
-
     .live-pill {
       display: flex;
       align-items: center;
@@ -134,7 +121,6 @@
       font-size: 11px;
       color: var(--muted);
     }
-
     .user-pill {
       display: none;
       align-items: center;
@@ -152,11 +138,9 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-
     .user-pill.show {
       display: inline-flex;
     }
-
     .dot {
       width: 7px;
       height: 7px;
@@ -164,18 +148,15 @@
       background: var(--green);
       box-shadow: 0 0 8px var(--green);
     }
-
     .admin-bulletins-wrap {
       display: none;
       flex-direction: column;
       gap: 10px;
       margin-bottom: 12px;
     }
-
     .admin-bulletins-wrap.has-items {
       display: flex;
     }
-
     .bulletin-card {
       background: linear-gradient(180deg, rgba(56, 189, 248, 0.12) 0%, rgba(19, 24, 34, 0.98) 100%);
       border: 1px solid rgba(56, 189, 248, 0.45);
@@ -183,13 +164,11 @@
       border-radius: 14px;
       padding: 12px 14px;
     }
-
     .bulletin-card.urgent {
       background: linear-gradient(180deg, rgba(245, 158, 11, 0.14) 0%, rgba(19, 24, 34, 0.98) 100%);
       border-color: rgba(245, 158, 11, 0.55);
       border-left-color: var(--gold);
     }
-
     .bulletin-head {
       display: flex;
       align-items: center;
@@ -197,7 +176,6 @@
       gap: 8px;
       margin-bottom: 6px;
     }
-
     .bulletin-badge {
       display: inline-flex;
       align-items: center;
@@ -211,17 +189,14 @@
       padding: 3px 8px;
       border-radius: 6px;
     }
-
     .bulletin-card.urgent .bulletin-badge {
       color: #fbbf24;
       background: rgba(245, 158, 11, 0.16);
     }
-
     .bulletin-time {
       font-size: 11px;
       color: var(--muted);
     }
-
     .bulletin-title {
       font-size: 15px;
       font-weight: 700;
@@ -229,7 +204,6 @@
       margin-bottom: 4px;
       overflow-wrap: anywhere;
     }
-
     .bulletin-body {
       font-size: 13px;
       color: #e2e8f0;
@@ -237,18 +211,15 @@
       overflow-wrap: anywhere;
       line-height: 1.5;
     }
-
     .project-news-wrap {
       display: none;
       flex-direction: column;
       gap: 10px;
       margin-bottom: 14px;
     }
-
     .project-news-wrap.has-items {
       display: flex;
     }
-
     .news-card {
       background: linear-gradient(180deg, rgba(16, 185, 129, 0.09) 0%, rgba(19, 24, 34, 0.98) 100%);
       border: 1px solid rgba(56, 189, 248, 0.28);
@@ -256,7 +227,6 @@
       border-radius: 14px;
       padding: 12px 14px;
     }
-
     .news-head {
       display: flex;
       align-items: center;
@@ -264,7 +234,6 @@
       gap: 8px;
       margin-bottom: 6px;
     }
-
     .news-badge {
       display: inline-flex;
       align-items: center;
@@ -278,7 +247,6 @@
       padding: 3px 8px;
       border-radius: 6px;
     }
-
     .news-title {
       font-size: 14px;
       font-weight: 700;
@@ -286,7 +254,6 @@
       margin-bottom: 4px;
       overflow-wrap: anywhere;
     }
-
     .news-body {
       font-size: 13px;
       color: #cbd5e1;
@@ -294,7 +261,6 @@
       overflow-wrap: anywhere;
       line-height: 1.48;
     }
-
     .section-head {
       display: flex;
       align-items: center;
@@ -302,13 +268,11 @@
       margin: 18px 0 10px;
       gap: 8px;
     }
-
     .section-head-left {
       display: flex;
       flex-direction: column;
       gap: 2px;
     }
-
     .section-head h2 {
       font-size: 14px;
       font-weight: 700;
@@ -316,12 +280,10 @@
       letter-spacing: 0.04em;
       color: #cbd5e1;
     }
-
     .section-head small {
       font-size: 11px;
       color: var(--muted);
     }
-
     .btn-inline-add {
       background: rgba(56, 189, 248, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.35);
@@ -336,7 +298,6 @@
       display: inline-flex;
       align-items: center;
     }
-
     .btn-inline-gold {
       background: rgba(245, 158, 11, 0.14);
       border: 1px solid rgba(245, 158, 11, 0.4);
@@ -348,7 +309,6 @@
       cursor: pointer;
       white-space: nowrap;
     }
-
     .services-scroll {
       display: flex;
       gap: 10px;
@@ -357,11 +317,9 @@
       scrollbar-width: none;
       overscroll-behavior-x: contain;
     }
-
     .services-scroll::-webkit-scrollbar {
       display: none;
     }
-
     .service-card {
       min-width: 205px;
       max-width: 205px;
@@ -374,12 +332,10 @@
       justify-content: space-between;
       position: relative;
     }
-
     .service-card.vip {
       border-color: rgba(245, 158, 11, 0.5);
       background: linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, var(--card) 100%);
     }
-
     .service-tag {
       display: inline-block;
       font-size: 10px;
@@ -388,13 +344,11 @@
       color: var(--gold);
       margin-bottom: 4px;
     }
-
     .service-card h3 {
       font-size: 14px;
       font-weight: 700;
       margin-bottom: 4px;
     }
-
     .service-card p {
       font-size: 12px;
       color: var(--muted);
@@ -402,7 +356,6 @@
       white-space: pre-line;
       overflow-wrap: anywhere;
     }
-
     .btn-call {
       display: block;
       width: 100%;
@@ -417,14 +370,12 @@
       border-radius: 9px;
       cursor: pointer;
     }
-
     .service-card.vip .btn-call {
       background: var(--gold);
       color: #0b0e14;
       border-color: var(--gold);
       font-weight: 700;
     }
-
     .service-card.promo-slot {
       min-width: 230px;
       max-width: 230px;
@@ -432,14 +383,12 @@
       background: linear-gradient(180deg, rgba(56, 189, 248, 0.07) 0%, var(--card) 100%);
       text-align: left;
     }
-
     .service-card.promo-slot .btn-call {
       background: var(--accent);
       color: #0b0e14;
       border-color: var(--accent);
       font-weight: 700;
     }
-
     /* Левосторонний переключатель вкладок Трассы / Автовокзал */
     .radar-tabs-wrap {
       display: flex;
@@ -449,7 +398,6 @@
       margin: 16px 0 6px;
       flex-wrap: wrap;
     }
-
     .radar-tabs {
       display: inline-flex;
       gap: 4px;
@@ -458,7 +406,6 @@
       background: var(--card);
       border: 1px solid var(--border);
     }
-
     .radar-tab-btn {
       border: none;
       background: transparent;
@@ -471,19 +418,16 @@
       transition: 0.18s;
       white-space: nowrap;
     }
-
     .radar-tab-btn.active {
       background: var(--accent);
       color: #0b0e14;
     }
-
     .roads-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
     }
-
     .road-item {
       padding: 12px 14px;
       border-bottom: 1px solid var(--border);
@@ -492,16 +436,13 @@
       justify-content: space-between;
       gap: 10px;
     }
-
     .road-item:last-child {
       border-bottom: none;
     }
-
     .road-info h4 {
       font-size: 14px;
       font-weight: 600;
     }
-
     .road-info p {
       font-size: 12px;
       color: var(--muted);
@@ -509,7 +450,6 @@
       white-space: pre-line;
       overflow-wrap: anywhere;
     }
-
     .roads-notice {
       font-size: 11px;
       color: #94a3b8;
@@ -517,12 +457,66 @@
       padding: 0 4px;
       line-height: 1.4;
     }
-
+    /* Лёгкий блок статуса отмены занятий (школы, колледжи, вузы) */
+    .closures-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+    .closure-status-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .closure-line {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+    .closure-line + .closure-line {
+      margin-top: 5px;
+    }
+    .closure-meta {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .closure-notes {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .closure-notes li {
+      padding-left: 12px;
+      position: relative;
+      line-height: 1.42;
+    }
+    .closure-notes li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .closure-soft-note {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
     .bus-search-wrap {
       position: relative;
       margin-bottom: 10px;
     }
-
     .bus-search-input {
       width: 100%;
       background: var(--card);
@@ -533,11 +527,9 @@
       font-size: 13px;
       outline: none;
     }
-
     .bus-search-input:focus {
       border-color: var(--accent);
     }
-
     .bus-search-clear {
       display: none;
       position: absolute;
@@ -555,37 +547,31 @@
       align-items: center;
       justify-content: center;
     }
-
     .bus-search-clear.show {
       display: inline-flex;
     }
-
     .bus-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-
     .bus-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px 14px;
     }
-
     .bus-card-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 8px;
     }
-
     .bus-route-title {
       font-size: 14px;
       font-weight: 700;
       color: var(--text);
     }
-
     .bus-duration {
       font-size: 11px;
       color: var(--muted);
@@ -595,7 +581,6 @@
       padding: 3px 8px;
       border-radius: 7px;
     }
-
     .bus-times {
       margin-top: 5px;
       font-size: 13px;
@@ -603,14 +588,12 @@
       color: var(--accent);
       overflow-wrap: anywhere;
     }
-
     .bus-note {
       margin-top: 3px;
       font-size: 11.5px;
       color: var(--muted);
       overflow-wrap: anywhere;
     }
-
     .status-badge {
       padding: 5px 10px;
       border-radius: 8px;
@@ -618,25 +601,21 @@
       font-weight: 700;
       white-space: nowrap;
     }
-
     .st-open {
       background: rgba(16, 185, 129, 0.14);
       color: #34d399;
       border: 1px solid rgba(16, 185, 129, 0.3);
     }
-
     .st-warn {
       background: rgba(234, 179, 8, 0.14);
       color: #facc15;
       border: 1px solid rgba(234, 179, 8, 0.3);
     }
-
     .st-closed {
       background: rgba(239, 68, 68, 0.14);
       color: #f87171;
       border: 1px solid rgba(239, 68, 68, 0.3);
     }
-
     .road-reports-scroll {
       display: flex;
       gap: 10px;
@@ -645,11 +624,9 @@
       scrollbar-width: none;
       overscroll-behavior-x: contain;
     }
-
     .road-reports-scroll::-webkit-scrollbar {
       display: none;
     }
-
     .road-report-card {
       min-width: 255px;
       max-width: 265px;
@@ -662,21 +639,18 @@
       flex-direction: column;
       justify-content: space-between;
     }
-
     .rr-route {
       font-size: 12px;
       font-weight: 700;
       color: var(--text);
       margin-bottom: 3px;
     }
-
     .rr-cond {
       font-size: 11px;
       font-weight: 700;
       color: var(--gold);
       margin-bottom: 5px;
     }
-
     .rr-text {
       font-size: 12px;
       color: #cbd5e1;
@@ -684,7 +658,6 @@
       white-space: pre-line;
       overflow-wrap: anywhere;
     }
-
     .rr-foot {
       display: flex;
       align-items: center;
@@ -694,7 +667,6 @@
       gap: 6px;
       margin-top: 6px;
     }
-
     .chips {
       display: flex;
       gap: 7px;
@@ -704,11 +676,9 @@
       scrollbar-width: none;
       overscroll-behavior-x: contain;
     }
-
     .chips::-webkit-scrollbar {
       display: none;
     }
-
     .chip {
       background: var(--card);
       border: 1px solid var(--border);
@@ -720,19 +690,16 @@
       white-space: nowrap;
       cursor: pointer;
     }
-
     .chip.active {
       background: var(--accent);
       color: #0b0e14;
       border-color: var(--accent);
     }
-
     .feed-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-
     .feed-item {
       background: var(--card);
       border: 1px solid var(--border);
@@ -740,7 +707,6 @@
       padding: 12px 14px;
       position: relative;
     }
-
     .feed-top {
       display: flex;
       align-items: center;
@@ -748,31 +714,26 @@
       margin-bottom: 4px;
       gap: 8px;
     }
-
     .feed-tag {
       font-size: 12px;
       font-weight: 700;
       color: var(--accent);
     }
-
     .feed-meta {
       font-size: 11px;
       color: var(--muted);
     }
-
     .feed-author {
       font-size: 11px;
       color: #94a3b8;
       margin-bottom: 5px;
     }
-
     .feed-text {
       font-size: 13px;
       color: var(--text);
       white-space: pre-line;
       overflow-wrap: anywhere;
     }
-
     .post-photo {
       width: 100%;
       max-height: 240px;
@@ -782,7 +743,6 @@
       border: 1px solid var(--border);
       cursor: pointer;
     }
-
     .card-photo {
       width: 100%;
       height: 110px;
@@ -792,7 +752,6 @@
       border: 1px solid var(--border);
       cursor: pointer;
     }
-
     .item-actions {
       display: flex;
       align-items: center;
@@ -800,7 +759,6 @@
       margin-top: 8px;
       flex-wrap: wrap;
     }
-
     .admin-bar {
       display: none;
       background: rgba(239, 68, 68, 0.12);
@@ -811,31 +769,25 @@
       font-size: 12px;
       flex-wrap: wrap;
     }
-
     body.is-admin .admin-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
-
     .admin-only {
       display: none;
     }
-
     body.is-admin .admin-only {
       display: inline-flex;
     }
-
     .owner-only {
       display: none;
     }
-
     .is-owner .owner-only,
     body.is-admin .owner-only {
       display: inline-flex;
     }
-
     .mini-btn {
       background: var(--card-2);
       border: 1px solid var(--border);
@@ -846,27 +798,22 @@
       cursor: pointer;
       text-decoration: none;
     }
-
     .mini-btn.danger {
       border-color: rgba(239, 68, 68, 0.4);
       color: #f87171;
     }
-
     .mini-btn.gold {
       border-color: rgba(245, 158, 11, 0.5);
       color: #fbbf24;
     }
-
     .mini-btn.accent {
       border-color: rgba(56, 189, 248, 0.5);
       color: var(--accent);
     }
-
     .mini-btn.green {
       border-color: rgba(16, 185, 129, 0.5);
       color: #34d399;
     }
-
     .bottom-bar {
       position: fixed;
       bottom: 0;
@@ -878,7 +825,6 @@
       padding: 10px 14px;
       z-index: 30;
     }
-
     .bottom-inner {
       max-width: 540px;
       margin: 0 auto;
@@ -886,7 +832,6 @@
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
-
     .btn-primary {
       background: var(--accent);
       color: #0b0e14;
@@ -897,7 +842,6 @@
       font-weight: 700;
       cursor: pointer;
     }
-
     .btn-secondary {
       background: var(--card-2);
       color: var(--text);
@@ -908,7 +852,6 @@
       font-weight: 600;
       cursor: pointer;
     }
-
     .btn-danger-full {
       background: rgba(239, 68, 68, 0.16);
       color: #f87171;
@@ -919,7 +862,6 @@
       font-weight: 700;
       cursor: pointer;
     }
-
     .btn-google {
       width: 100%;
       background: #ffffff;
@@ -935,7 +877,6 @@
       justify-content: center;
       gap: 8px;
     }
-
     .account-box {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -943,27 +884,23 @@
       padding: 12px;
       margin-bottom: 12px;
     }
-
     .account-box strong {
       display: block;
       font-size: 14px;
       color: var(--text);
     }
-
     .account-box span {
       display: block;
       font-size: 12px;
       color: var(--muted);
       margin-top: 2px;
     }
-
     .stats-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin-bottom: 10px;
     }
-
     .stat-card {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -971,30 +908,25 @@
       padding: 10px 8px;
       text-align: center;
     }
-
     .stat-num {
       font-size: 18px;
       font-weight: 800;
       color: var(--accent);
     }
-
     .stat-num.gold {
       color: var(--gold);
     }
-
     .stat-lbl {
       font-size: 10px;
       color: var(--muted);
       margin-top: 2px;
     }
-
     .stats-note {
       font-size: 11px;
       color: var(--muted);
       margin-bottom: 12px;
       text-align: center;
     }
-
     .author-list {
       display: flex;
       flex-direction: column;
@@ -1002,7 +934,6 @@
       max-height: 300px;
       overflow-y: auto;
     }
-
     .author-row {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -1013,20 +944,17 @@
       justify-content: space-between;
       gap: 8px;
     }
-
     .author-info strong {
       display: block;
       font-size: 13px;
       color: var(--text);
     }
-
     .author-info span {
       display: block;
       font-size: 11px;
       color: var(--muted);
       margin-top: 2px;
     }
-
     .disclaimer {
       margin-top: 22px;
       padding: 14px 12px;
@@ -1038,7 +966,6 @@
       text-align: center;
       line-height: 1.5;
     }
-
     .support-link {
       display: inline-block;
       margin-top: 8px;
@@ -1047,7 +974,6 @@
       text-decoration: underline;
       cursor: pointer;
     }
-
     .copyright-line {
       margin-top: 10px;
       padding-top: 8px;
@@ -1057,7 +983,6 @@
       color: #cbd5e1;
       letter-spacing: 0.02em;
     }
-
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -1067,11 +992,9 @@
       align-items: flex-end;
       justify-content: center;
     }
-
     .modal-backdrop.open {
       display: flex;
     }
-
     .modal {
       width: 100%;
       max-width: 540px;
@@ -1083,29 +1006,24 @@
       overflow-y: auto;
       overscroll-behavior: contain;
     }
-
     .modal h3 {
       font-size: 16px;
       margin-bottom: 10px;
     }
-
     .modal-desc {
       font-size: 13px;
       color: var(--muted);
       margin-bottom: 14px;
     }
-
     .field {
       margin-bottom: 12px;
     }
-
     .field label {
       display: block;
       font-size: 12px;
       color: var(--muted);
       margin-bottom: 5px;
     }
-
     .field select, .field input, .field textarea {
       width: 100%;
       background: var(--bg);
@@ -1117,30 +1035,25 @@
       outline: none;
       font-family: inherit;
     }
-
     .field textarea {
       min-height: 130px;
       resize: vertical;
       line-height: 1.48;
     }
-
     .photo-row {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
-
     .photo-preview-wrap {
       display: none;
       margin-top: 8px;
       position: relative;
     }
-
     .photo-preview-wrap.show {
       display: block;
     }
-
     .photo-preview-img {
       width: 100%;
       max-height: 160px;
@@ -1148,23 +1061,19 @@
       border-radius: 10px;
       border: 1px solid var(--border);
     }
-
     .extra-box {
       display: none;
       margin-top: 8px;
     }
-
     .extra-box.show {
       display: block;
     }
-
     .modal-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       margin-top: 14px;
     }
-
     .lightbox {
       display: none;
       position: fixed;
@@ -1175,17 +1084,14 @@
       justify-content: center;
       padding: 16px;
     }
-
     .lightbox.open {
       display: flex;
     }
-
     .lightbox img {
       max-width: 100%;
       max-height: 85vh;
       border-radius: 12px;
     }
-
     .toast {
       position: fixed;
       top: 66px;
@@ -1223,7 +1129,6 @@
   </header>
 
   <div class="toast" id="toast"></div>
-
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
     <img id="lightboxImg" src="" alt="Фото обстановки" />
   </div>
@@ -1234,6 +1139,7 @@
       <div style="display:flex;gap:4px;flex-wrap:wrap">
         <button class="mini-btn accent" onclick="openBulletinModal()">+ Сводка SÄT</button>
         <button class="mini-btn green" onclick="openNewsModal()">+ Новость SÄT</button>
+        <button class="mini-btn accent" onclick="openClosureModal()">Статус занятий</button>
         <button class="mini-btn gold" onclick="openBusModal()">+ Рейс</button>
         <button class="mini-btn gold" id="adminSupportBtn" onclick="openAdminSupportModal()">Заявки (0)</button>
         <button class="mini-btn" onclick="openStatsModal()">Статистика</button>
@@ -1254,7 +1160,7 @@
     </div>
     <div class="services-scroll" id="servicesList"></div>
 
-    <!-- Левосторонний переключатель вкладок: Трассы / Автовокзал -->
+    <!-- Левосторонний переключатель вкладок Трассы / Автовокзал -->
     <div class="radar-tabs-wrap">
       <div class="radar-tabs" role="tablist">
         <button type="button" class="radar-tab-btn active" id="tabRoadsBtn" onclick="switchRadarTab('roads')">Трассы</button>
@@ -1294,13 +1200,7 @@
         </div>
       </div>
       <div class="bus-search-wrap">
-        <input
-          type="text"
-          id="busSearchInput"
-          class="bus-search-input"
-          placeholder="Поиск направления (Белоусовка, Риддер, Зайсан, Семей...)"
-          autocomplete="off"
-        />
+        <input type="text" id="busSearchInput" class="bus-search-input" placeholder="Поиск направления (Белоусовка, Риддер, Зайсан, Семей...)" autocomplete="off" />
         <button type="button" id="busSearchClear" class="bus-search-clear" title="Очистить поиск">✕</button>
       </div>
       <div class="bus-list" id="busScheduleList"></div>
@@ -1308,6 +1208,16 @@
         ⚠️ Информация справочная, не является официальной сводкой автовокзала или публичной офертой. Место посадки (пр. Абая, 8 или ул. Мызы), время и наличие рейсов уточняйте по тел. <strong>+7 (7232) 76-50-40</strong>, <strong>+7 (7232) 70-02-25</strong> или <strong>1403</strong>.
       </div>
     </div>
+
+    <!-- Отдельный лёгкий раздел: Отмена занятий (Школы, колледжи и вузы · ВКО) -->
+    <div class="section-head">
+      <div class="section-head-left">
+        <h2>Отмена занятий · Школы, колледжи и вузы</h2>
+        <small>Оперативные сводки по официальным каналам ВКО</small>
+      </div>
+      <button type="button" class="btn-inline-add admin-only" onclick="openClosureModal()">Изменить</button>
+    </div>
+    <div class="closures-card" id="closuresCard"></div>
 
     <div class="section-head">
       <div class="section-head-left">
@@ -1341,6 +1251,29 @@
   </div>
 
   <!-- Модальные окна -->
+  <div class="modal-backdrop" id="closureModal">
+    <div class="modal">
+      <h3>Статус занятий: школы, колледжи и вузы</h3>
+      <p class="modal-desc">Обновляйте по официальным сообщениям Отдела образования Оскемена, Управления образования ВКО и вузов.</p>
+      <div class="field">
+        <label>Школы (1–11 классы)</label>
+        <input type="text" id="closureSchoolsInput" maxlength="160" placeholder="🟢 Школы (1–11 классы): занятия в штатном режиме" />
+      </div>
+      <div class="field">
+        <label>Колледжи и университеты (вузы)</label>
+        <input type="text" id="closureCollegesUniInput" maxlength="180" placeholder="🟢 Колледжи и вузы: занятия по расписанию" />
+      </div>
+      <div class="field">
+        <label>Время / дата обновления (необязательно)</label>
+        <input type="text" id="closureUpdatedLabelInput" maxlength="80" placeholder="Например: 30 ноября 2026, 06:35" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('closureModal')">Отмена</button>
+        <button class="btn-primary" onclick="submitClosureStatus()">Сохранить статус</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="busModal">
     <div class="modal">
       <h3 id="busModalHeading">Добавить рейс автовокзала</h3>
@@ -1692,7 +1625,7 @@
 
     const ADMIN_PIN = "2026";
     const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
-    const APP_BUILD_VERSION = "2026-11-29-bus-tab-v7";
+    const APP_BUILD_VERSION = "2026-11-30-closures-v8";
 
     if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
       [
@@ -1748,6 +1681,15 @@
     let roadsLastUpdatedTs = Number(localStorage.getItem("sat_radar_roads_ts") || Date.now());
     let myPostIds = new Set(JSON.parse(localStorage.getItem("sat_radar_my_posts") || "[]"));
 
+    const defaultClosureStatus = {
+      schools: "🟢 Школы (1–11 классы): занятия в штатном режиме",
+      collegesUni: "🟢 Колледжи и вузы: занятия по расписанию",
+      updatedLabel: "30 ноября 2026",
+      updatedAt: Date.now()
+    };
+
+    let closureStatus = JSON.parse(localStorage.getItem("sat_radar_closures")) || { ...defaultClosureStatus };
+
     function rememberMyPost(docId) {
       if (!docId) return;
       myPostIds.add(docId);
@@ -1792,6 +1734,61 @@
         await setDoc(doc(db, "radar_meta", "roads_status"), { updatedAt: nowTs }, { merge: true });
       } catch (e) {}
     }
+
+    function renderClosures() {
+      const box = document.getElementById("closuresCard");
+      if (!box) return;
+      const schoolsText = closureStatus.schools || defaultClosureStatus.schools;
+      const collegesUniText = closureStatus.collegesUni || defaultClosureStatus.collegesUni;
+      const timeClock = formatClockTime(closureStatus.updatedAt);
+      const updatedText = closureStatus.updatedLabel
+        ? `Обновлено: ${closureStatus.updatedLabel}${timeClock ? ` · ${timeClock}` : ""}`
+        : (timeClock ? `Обновлено в ${timeClock}` : "Справочно по официальным каналам");
+
+      box.innerHTML = `
+        <div class="closure-status-box">
+          <div class="closure-line">${escapeHtml(schoolsText)}</div>
+          <div class="closure-line">${escapeHtml(collegesUniText)}</div>
+          <div class="closure-meta">${escapeHtml(updatedText)}</div>
+        </div>
+        <ul class="closure-notes">
+          <li><strong>Школы (1–11 кл.) и колледжи (1–2 курсы):</strong> сводки публикуют Управление образования ВКО и Отдел образования г. Усть-Каменогорска (1 смена — в 06:15–06:45, 2 смена — в 11:15–11:45).</li>
+          <li><strong>Старшие курсы колледжей и вузы (ВКТУ, ВКУ, КАСУ и др.):</strong> решение принимает администрация каждого учебного заведения самостоятельно — сверяйтесь с деканатом и официальными каналами вуза.</li>
+        </ul>
+        <div class="closure-soft-note">
+          Здесь собраны оперативные сводки из открытых официальных источников, чтобы не искать всё по разным страницам. Данные могут приходить с задержкой, а окончательное решение остаётся за управлением образования, вузами, администрацией и родителями.
+        </div>
+      `;
+    }
+
+    window.openClosureModal = function() {
+      document.getElementById("closureSchoolsInput").value = closureStatus.schools || defaultClosureStatus.schools;
+      document.getElementById("closureCollegesUniInput").value = closureStatus.collegesUni || defaultClosureStatus.collegesUni;
+      document.getElementById("closureUpdatedLabelInput").value = closureStatus.updatedLabel || "";
+      document.getElementById("closureModal").classList.add("open");
+    };
+
+    window.submitClosureStatus = async function() {
+      const schools = document.getElementById("closureSchoolsInput").value.trim() || defaultClosureStatus.schools;
+      const collegesUni = document.getElementById("closureCollegesUniInput").value.trim() || defaultClosureStatus.collegesUni;
+      const updatedLabel = document.getElementById("closureUpdatedLabelInput").value.trim();
+      const nowTs = Date.now();
+      const payload = { schools, collegesUni, updatedLabel, updatedAt: nowTs };
+
+      closureStatus = payload;
+      try {
+        localStorage.setItem("sat_radar_closures", JSON.stringify(payload));
+      } catch (e) {}
+      renderClosures();
+      closeModal("closureModal");
+
+      try {
+        await setDoc(doc(db, "radar_meta", "school_closures"), payload, { merge: true });
+        showToast("Статус занятий обновлён у всех");
+      } catch (e) {
+        showToast("Сохранено локально");
+      }
+    };
 
     async function trackVisit() {
       let visitorId = localStorage.getItem("sat_radar_vid");
@@ -2207,22 +2204,18 @@
       if (clearBtn) {
         clearBtn.classList.toggle("show", rawVal.trim().length > 0);
       }
-
       const q = normalizeSearchText(rawVal);
       const sorted = sortBusRoutes(intercityRoutes);
-      const list = q
-        ? sorted.filter(item => {
-            const hay = normalizeSearchText(`${item.route || ""} ${item.note || ""} ${item.times || ""}`);
-            return hay.includes(q);
-          })
-        : sorted;
+      const list = q ? sorted.filter(item => {
+        const hay = normalizeSearchText(`${item.route || ""} ${item.note || ""} ${item.times || ""}`);
+        return hay.includes(q);
+      }) : sorted;
 
       box.innerHTML = "";
       if (list.length === 0) {
         box.innerHTML = `<div class="bus-card"><div class="bus-note">Направление не найдено — уточните в справочной автовокзала (+7 7232 76-50-40).</div></div>`;
         return;
       }
-
       list.forEach(item => {
         const card = document.createElement("div");
         card.className = "bus-card";
@@ -2290,7 +2283,6 @@
         return;
       }
       closeModal("busModal");
-
       if (editId) {
         intercityRoutes = sortBusRoutes(
           intercityRoutes.map(x => x.id === editId ? { ...x, route, times, duration, note, updatedAt: Date.now() } : x)
@@ -2686,6 +2678,16 @@
           roadsLastUpdatedTs = Number(snap.data().updatedAt);
           localStorage.setItem("sat_radar_roads_ts", String(roadsLastUpdatedTs));
           renderRoadsUpdatedLabel();
+        }
+      }, () => {});
+
+      onSnapshot(doc(db, "radar_meta", "school_closures"), (snap) => {
+        if (snap.exists()) {
+          closureStatus = { ...defaultClosureStatus, ...snap.data() };
+          try {
+            localStorage.setItem("sat_radar_closures", JSON.stringify(closureStatus));
+          } catch (e) {}
+          renderClosures();
         }
       }, () => {});
 
@@ -3182,6 +3184,7 @@
     renderServices();
     renderRoads();
     renderBusSchedule();
+    renderClosures();
     renderRoadReports();
     renderChips();
     renderFeed();
