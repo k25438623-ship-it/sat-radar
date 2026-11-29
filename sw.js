@@ -1,8 +1,8 @@
-const CACHE_NAME = "sat-radar-v20261130b";
+const CACHE_NAME = "sat-radar-v20261130c";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
-  "./manifest.json?v=20261130b"
+  "./manifest.json?v=20261130c"
 ];
 
 self.addEventListener("install", (event) => {
@@ -24,12 +24,10 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
 
-  // Не кэшируем запросы к Firebase / Google API
   if (req.url.includes("googleapis.com") || req.url.includes("firebase") || req.url.includes("gstatic.com")) {
     return;
   }
 
-  // Для HTML-страниц (навигация) — всегда сначала свежая версия из сети
   if (req.mode === "navigate" || req.destination === "document") {
     event.respondWith(
       fetch(req)
@@ -43,7 +41,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Для остальных файлов — сеть с резервом из кэша
   event.respondWith(
     fetch(req)
       .then((res) => {
