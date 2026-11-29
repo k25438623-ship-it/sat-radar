@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b0e14" />
   <meta name="description" content="Оперативные сводки по погоде, состоянию воздуха (НМУ), дорогам Оскемена и трассам ВКО. Без обязательной регистрации и оплат." />
-
   <!-- Превью ссылки для WhatsApp, Telegram и соцсетей (Open Graph / Twitter) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SÄT · Радар ВКО" />
@@ -13,12 +12,10 @@
   <meta property="og:title" content="SÄT · Радар ВКО — Оскемен: трассы и город" />
   <meta property="og:description" content="Информационная сводка по Оскемену (погода, ветер, воздух/НМУ), статус трасс ВКО и телефоны экстренных служб 24/7." />
   <meta property="og:image" content="https://k25438623-ship-it.github.io/sat-radar/preview.png" />
-
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="SÄT · Радар ВКО — Оскемен: трассы и город" />
   <meta name="twitter:description" content="Сводка по погоде, воздуху, дорогам Оскемена и трассам ВКО." />
   <meta name="twitter:image" content="https://k25438623-ship-it.github.io/sat-radar/preview.png" />
-
   <link rel="manifest" href="manifest.json?v=20261128g" />
   <link rel="icon" href="https://k25438623-ship-it.github.io/sat-radar/preview.png" />
   <title>SÄT · Радар ВКО и Оскемен</title>
@@ -47,16 +44,13 @@
       -webkit-touch-callout: none;
     }
 
-    input,
-    textarea,
-    select {
+    input, textarea, select {
       -webkit-user-select: text;
       user-select: text;
       -webkit-touch-callout: default;
     }
 
-    html,
-    body {
+    html, body {
       overscroll-behavior-y: contain;
       overscroll-behavior: none;
     }
@@ -446,6 +440,43 @@
       font-weight: 700;
     }
 
+    /* Левосторонний переключатель вкладок Трассы / Автовокзал */
+    .radar-tabs-wrap {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 8px;
+      margin: 16px 0 6px;
+      flex-wrap: wrap;
+    }
+
+    .radar-tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 13px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    .radar-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: 0.18s;
+      white-space: nowrap;
+    }
+
+    .radar-tab-btn.active {
+      background: var(--accent);
+      color: #0b0e14;
+    }
+
     .roads-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -485,6 +516,73 @@
       margin-top: 7px;
       padding: 0 4px;
       line-height: 1.4;
+    }
+
+    .bus-search-input {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .bus-search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .bus-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bus-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .bus-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bus-route-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .bus-duration {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 7px;
+    }
+
+    .bus-times {
+      margin-top: 5px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      overflow-wrap: anywhere;
+    }
+
+    .bus-note {
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
     }
 
     .status-badge {
@@ -982,9 +1080,7 @@
       margin-bottom: 5px;
     }
 
-    .field select,
-    .field input,
-    .field textarea {
+    .field select, .field input, .field textarea {
       width: 100%;
       background: var(--bg);
       border: 1px solid var(--border);
@@ -1081,7 +1177,6 @@
   </style>
 </head>
 <body>
-
   <header>
     <div class="header-inner">
       <div class="brand" id="brandTap" title="SÄT · Радар ВКО">
@@ -1113,6 +1208,7 @@
       <div style="display:flex;gap:4px;flex-wrap:wrap">
         <button class="mini-btn accent" onclick="openBulletinModal()">+ Сводка SÄT</button>
         <button class="mini-btn green" onclick="openNewsModal()">+ Новость SÄT</button>
+        <button class="mini-btn gold" onclick="openBusModal()">+ Рейс</button>
         <button class="mini-btn gold" id="adminSupportBtn" onclick="openAdminSupportModal()">Заявки (0)</button>
         <button class="mini-btn" onclick="openStatsModal()">Статистика</button>
         <button class="mini-btn" onclick="openServiceModal()">+ Служба</button>
@@ -1132,19 +1228,56 @@
     </div>
     <div class="services-scroll" id="servicesList"></div>
 
-    <div class="section-head">
-      <div class="section-head-left">
-        <h2>Трассы из Оскемена</h2>
-        <small id="roadsUpdated">Сводка 1403 / QAJ · Проверяйте перед выездом</small>
-      </div>
-      <div style="display:flex;gap:6px;align-items:center">
-        <a class="btn-inline-add" href="https://ru.qaj.kz/maps/" target="_blank" rel="noopener noreferrer">Карта QAJ</a>
-        <a class="btn-inline-add" href="tel:1403">1403</a>
+    <!-- Левосторонний переключатель вкладок: Трассы / Автовокзал -->
+    <div class="radar-tabs-wrap">
+      <div class="radar-tabs" role="tablist">
+        <button type="button" class="radar-tab-btn active" id="tabRoadsBtn" onclick="switchRadarTab('roads')">Трассы</button>
+        <button type="button" class="radar-tab-btn" id="tabBusBtn" onclick="switchRadarTab('bus')">Автовокзал</button>
       </div>
     </div>
-    <div class="roads-card" id="roadsList"></div>
-    <div class="roads-notice">
-      ⚠️ Обстановка на трассах ВКО меняется оперативно. Перед выездом обязательно сверяйте статус по номеру <strong>1403</strong> (ҚазАвтоЖол) или <strong>112</strong>.
+
+    <!-- Вкладка 1: Трассы -->
+    <div id="radarRoadsPane">
+      <div class="section-head" style="margin-top:8px;">
+        <div class="section-head-left">
+          <h2>Трассы из Оскемена</h2>
+          <small id="roadsUpdated">Сводка 1403 / QAJ · Проверяйте перед выездом</small>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <a class="btn-inline-add" href="https://ru.qaj.kz/maps/" target="_blank" rel="noopener noreferrer">Карта QAJ</a>
+          <a class="btn-inline-add" href="tel:1403">1403</a>
+        </div>
+      </div>
+      <div class="roads-card" id="roadsList"></div>
+      <div class="roads-notice">
+        ⚠️ Обстановка на трассах ВКО меняется оперативно. Перед выездом обязательно сверяйте статус по номеру <strong>1403</strong> (ҚазАвтоЖол) или <strong>112</strong>.
+      </div>
+    </div>
+
+    <!-- Вкладка 2: Межгород / Автовокзал -->
+    <div id="radarBusPane" style="display:none;">
+      <div class="section-head" style="margin-top:8px;">
+        <div class="section-head-left">
+          <h2>Автовокзал · Межгород</h2>
+          <small>пр. Абая, 8 · Базовый график по autovokzal.kz</small>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="btn-inline-gold admin-only" onclick="openBusModal()">+ Рейс</button>
+          <a class="btn-inline-add" href="tel:+77232765040">Справка</a>
+          <a class="btn-inline-add" href="tel:1403">1403</a>
+        </div>
+      </div>
+      <input
+        type="text"
+        id="busSearchInput"
+        class="bus-search-input"
+        placeholder="Поиск направления (Риддер, Зайсан, Семей, Астана...)"
+        oninput="renderBusSchedule()"
+      />
+      <div class="bus-list" id="busScheduleList"></div>
+      <div class="roads-notice">
+        ⚠️ Расписание справочное — рейсы зависят от дня недели, погоды и решения перевозчика. Уточняйте перед выездом по тел. <strong>+7 (7232) 76-50-40</strong>, <strong>+7 (7232) 70-02-25</strong> или <strong>1403</strong>.
+      </div>
     </div>
 
     <div class="section-head">
@@ -1179,6 +1312,33 @@
   </div>
 
   <!-- Модальные окна -->
+  <div class="modal-backdrop" id="busModal">
+    <div class="modal">
+      <h3 id="busModalHeading">Добавить рейс автовокзала</h3>
+      <input type="hidden" id="busEditId" value="" />
+      <div class="field">
+        <label>Направление (маршрут)</label>
+        <input type="text" id="busRoute" maxlength="120" placeholder="Например: Оскемен — Риддер" />
+      </div>
+      <div class="field">
+        <label>Время отправления</label>
+        <input type="text" id="busTimes" maxlength="160" placeholder="Например: 07:30, 10:30, 13:00" />
+      </div>
+      <div class="field">
+        <label>Примерное время в пути</label>
+        <input type="text" id="busDuration" maxlength="60" placeholder="Например: ~3 ч" />
+      </div>
+      <div class="field">
+        <label>Примечание / статус рейса</label>
+        <input type="text" id="busNote" maxlength="180" placeholder="Например: Уточнять в кассе / Задержка по погоде" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('busModal')">Отмена</button>
+        <button class="btn-primary" onclick="submitBusRoute()">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="newsModal">
     <div class="modal">
       <h3 id="newsModalHeading">Новость / Планы развития SÄT</h3>
@@ -1498,32 +1658,13 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import {
-      getAuth,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import {
-      getFirestore,
-      collection,
-      doc,
-      setDoc,
-      addDoc,
-      deleteDoc,
-      onSnapshot,
-      query,
-      orderBy,
-      limit,
-      increment
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy, limit, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
     const ADMIN_PIN = "2026";
     const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
-    const APP_BUILD_VERSION = "2026-11-28-evening-v3";
+    const APP_BUILD_VERSION = "2026-11-29-bus-tab-v1";
 
-    // Очищаем весь старый локальный кэш при обновлении версии сборки
     if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
       [
         "sat_radar_bulletins",
@@ -1562,10 +1703,11 @@
     const authorsCol = collection(db, "radar_authors");
     const bannedCol = collection(db, "radar_banned");
     const supportCol = collection(db, "radar_support");
+    const intercityCol = collection(db, "radar_intercity");
 
     const BASE_DISTRICTS = ["Все", "КШТ", "Центр", "Защита", "Согра", "Пристань / Стрелка", "Аблакетка", "Меновное"];
     let selectedDistrict = "Все";
-
+    let activeRadarTab = "roads";
     let pendingPhotos = { rr: "", rep: "", bul: "" };
     let currentUser = null;
     let pendingActionAfterLogin = null;
@@ -1574,13 +1716,14 @@
     let authorsList = [];
     let supportRequests = [];
     let roadsLastUpdatedTs = Number(localStorage.getItem("sat_radar_roads_ts") || Date.now());
-
     let myPostIds = new Set(JSON.parse(localStorage.getItem("sat_radar_my_posts") || "[]"));
+
     function rememberMyPost(docId) {
       if (!docId) return;
       myPostIds.add(docId);
       localStorage.setItem("sat_radar_my_posts", JSON.stringify([...myPostIds].slice(-100)));
     }
+
     function isMyPost(item) {
       if (isAdminMode()) return true;
       if (currentUser && item.uid && item.uid === currentUser.uid) return true;
@@ -1713,7 +1856,6 @@
       }
     }
 
-    // Актуальная вечерняя сводка от 28 ноября 2026 года (по данным РГП «Казгидромет»)
     const defaultBulletins = [
       {
         id: "bul-2026-11-28-evening",
@@ -1742,15 +1884,45 @@
       { id: "almaty", order: 8, name: "Оскемен — Калбатау — Аягоз — Алматы", status: "open", note: "Проезд по направлению открыт для всех видов транспорта. Местами гололёд и сильный боковой ветер." }
     ];
 
+    const defaultIntercityRoutes = [
+      { id: "bus-ridder", order: 1, route: "Оскемен — Риддер", times: "07:30, 10:30, 13:00, 15:00, 16:30, 18:00", duration: "~3 ч", note: "Ориентировочно • уточнять в кассе" },
+      { id: "bus-shemonaikha", order: 2, route: "Оскемен — Шемонаиха (ч/з Верх-Убу)", times: "10:00, 17:00", duration: "~3 ч 20 мин", note: "Ориентировочно • уточнять в кассе" },
+      { id: "bus-glubokoe", order: 3, route: "Оскемен — Глубокое", times: "Утренние и дневные рейсы", duration: "~45 мин", note: "Будни / выходные отличаются" },
+      { id: "bus-altai", order: 4, route: "Оскемен — Алтай (Зыряновск)", times: "Регулярные рейсы", duration: "~3 ч 30 мин", note: "Уточнять время в кассе" },
+      { id: "bus-kurchum", order: 5, route: "Оскемен — Курчум", times: "15:30", duration: "~3 ч 30 мин", note: "Ориентировочно • уточнять в кассе" },
+      { id: "bus-katon", order: 6, route: "Оскемен — Катон-Карагай", times: "08:10", duration: "~7 ч", note: "Ориентировочно • уточнять в кассе" },
+      { id: "bus-markakol", order: 7, route: "Оскемен — Маркаколь", times: "По графику", duration: "~8 ч", note: "Через день • уточнять" },
+      { id: "bus-zaisan", order: 8, route: "Оскемен — Зайсан", times: "14:00", duration: "~10 ч 55 мин", note: "Ориентировочно • уточнять в кассе" },
+      { id: "bus-akzhar", order: 9, route: "Оскемен — Акжар", times: "По графику", duration: "~7 ч", note: "Уточнять в кассе" },
+      { id: "bus-semey", order: 10, route: "Оскемен — Семей", times: "08:00, 10:30", duration: "~4 ч", note: "Ориентировочно • уточнять в кассе" },
+      { id: "bus-ayagoz", order: 11, route: "Оскемен — Аягуз", times: "По графику", duration: "~5 ч 30 мин", note: "Уточнять в кассе" },
+      { id: "bus-karaganda", order: 12, route: "Оскемен — Караганда", times: "По графику", duration: "~13 ч", note: "Через день • уточнять" },
+      { id: "bus-astana", order: 13, route: "Оскемен — Астана", times: "16:40", duration: "~14 ч", note: "Уточнять рейс и места" },
+      { id: "bus-almaty", order: 14, route: "Оскемен — Алматы", times: "19:00", duration: "~17 ч", note: "Обязательно уточнять" },
+      { id: "bus-barnaul", order: 15, route: "Оскемен — Барнаул (РФ)", times: "По графику", duration: "~9 ч", note: "Через день • уточнять" },
+      { id: "bus-novosibirsk", order: 16, route: "Оскемен — Новосибирск (РФ)", times: "По графику", duration: "~12 ч", note: "Обязательно уточнять" },
+      { id: "bus-omsk", order: 17, route: "Оскемен — Омск (РФ)", times: "По графику", duration: "~15 ч", note: "Через день • уточнять" }
+    ];
+
     const LEGACY_ROAD_IDS = ["samarskoe", "semey", "ayagoz", "katon", "glubokoe"];
 
-    // Демо-примеры полностью удалены — лента и трассы наполняются только реальными отметками пользователей
     let bulletins = JSON.parse(localStorage.getItem("sat_radar_bulletins")) || defaultBulletins;
     let projectNews = JSON.parse(localStorage.getItem("sat_radar_news")) || [];
     let services = JSON.parse(localStorage.getItem("sat_radar_services_v2")) || defaultServices;
     let roads = JSON.parse(localStorage.getItem("sat_radar_roads_v2")) || defaultRoads;
+    let intercityRoutes = JSON.parse(localStorage.getItem("sat_radar_intercity")) || defaultIntercityRoutes;
     let roadReports = JSON.parse(localStorage.getItem("sat_radar_road_reports")) || [];
     let feed = JSON.parse(localStorage.getItem("sat_radar_feed")) || [];
+
+    window.switchRadarTab = function(tabName) {
+      activeRadarTab = tabName === "bus" ? "bus" : "roads";
+      const isBus = activeRadarTab === "bus";
+      document.getElementById("tabRoadsBtn").classList.toggle("active", !isBus);
+      document.getElementById("tabBusBtn").classList.toggle("active", isBus);
+      document.getElementById("radarRoadsPane").style.display = isBus ? "none" : "block";
+      document.getElementById("radarBusPane").style.display = isBus ? "block" : "none";
+      if (isBus) renderBusSchedule();
+    };
 
     function getAllDistricts() {
       const extra = [];
@@ -1768,6 +1940,7 @@
         localStorage.setItem("sat_radar_news", JSON.stringify(projectNews.slice(0, 10)));
         localStorage.setItem("sat_radar_services_v2", JSON.stringify(services));
         localStorage.setItem("sat_radar_roads_v2", JSON.stringify(roads));
+        localStorage.setItem("sat_radar_intercity", JSON.stringify(intercityRoutes));
         localStorage.setItem("sat_radar_road_reports", JSON.stringify(roadReports.slice(0, 15)));
         localStorage.setItem("sat_radar_feed", JSON.stringify(feed.slice(0, 20)));
       } catch (e) {}
@@ -1777,7 +1950,9 @@
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.style.display = "block";
-      setTimeout(() => { t.style.display = "none"; }, 2500);
+      setTimeout(() => {
+        t.style.display = "none";
+      }, 2500);
     }
 
     function formatRelativeTime(ts) {
@@ -1971,6 +2146,113 @@
         box.appendChild(row);
       });
     }
+
+    window.renderBusSchedule = function() {
+      const box = document.getElementById("busScheduleList");
+      if (!box) return;
+      const input = document.getElementById("busSearchInput");
+      const q = (input ? input.value : "").trim().toLowerCase();
+      const list = q
+        ? intercityRoutes.filter(item =>
+            (item.route || "").toLowerCase().includes(q) ||
+            (item.note || "").toLowerCase().includes(q) ||
+            (item.times || "").toLowerCase().includes(q)
+          )
+        : intercityRoutes;
+
+      box.innerHTML = "";
+      if (list.length === 0) {
+        box.innerHTML = `<div class="bus-card"><div class="bus-note">Направление не найдено — уточните в справочной автовокзала (+7 7232 76-50-40).</div></div>`;
+        return;
+      }
+
+      list.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "bus-card";
+        card.innerHTML = `
+          <div class="bus-card-top">
+            <div class="bus-route-title">${escapeHtml(item.route)}</div>
+            ${item.duration ? `<span class="bus-duration">${escapeHtml(item.duration)}</span>` : ""}
+          </div>
+          <div class="bus-times">Отправление: ${escapeHtml(item.times || "Уточнять")}</div>
+          ${item.note ? `<div class="bus-note">${escapeHtml(item.note)}</div>` : ""}
+          <div class="item-actions admin-only">
+            <button class="mini-btn" onclick="editBusRoute('${item.id}')">Изменить рейс</button>
+            <button class="mini-btn danger" onclick="deleteBusRoute('${item.id}')">Удалить</button>
+          </div>
+        `;
+        box.appendChild(card);
+      });
+    };
+
+    window.openBusModal = function() {
+      document.getElementById("busEditId").value = "";
+      document.getElementById("busModalHeading").textContent = "Добавить рейс автовокзала";
+      document.getElementById("busRoute").value = "";
+      document.getElementById("busTimes").value = "";
+      document.getElementById("busDuration").value = "";
+      document.getElementById("busNote").value = "Уточнять в кассе";
+      document.getElementById("busModal").classList.add("open");
+    };
+
+    window.editBusRoute = function(id) {
+      const item = intercityRoutes.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById("busEditId").value = item.id;
+      document.getElementById("busModalHeading").textContent = "Редактировать рейс автовокзала";
+      document.getElementById("busRoute").value = item.route || "";
+      document.getElementById("busTimes").value = item.times || "";
+      document.getElementById("busDuration").value = item.duration || "";
+      document.getElementById("busNote").value = item.note || "";
+      document.getElementById("busModal").classList.add("open");
+    };
+
+    window.submitBusRoute = async function() {
+      const editId = document.getElementById("busEditId").value;
+      const route = document.getElementById("busRoute").value.trim();
+      const times = document.getElementById("busTimes").value.trim() || "Уточнять в кассе";
+      const duration = document.getElementById("busDuration").value.trim();
+      const note = document.getElementById("busNote").value.trim();
+      if (!route) {
+        showToast("Укажите направление рейса");
+        return;
+      }
+      closeModal("busModal");
+
+      if (editId) {
+        intercityRoutes = intercityRoutes.map(x => x.id === editId ? { ...x, route, times, duration, note, updatedAt: Date.now() } : x);
+        saveCache();
+        renderBusSchedule();
+        try {
+          await setDoc(doc(db, "radar_intercity", editId), { route, times, duration, note, updatedAt: Date.now() }, { merge: true });
+          showToast("Рейс обновлён у всех");
+        } catch (e) {
+          showToast("Сохранено локально");
+        }
+      } else {
+        const newId = "bus-" + Date.now();
+        const obj = { id: newId, order: intercityRoutes.length + 1, route, times, duration, note, createdAt: Date.now(), updatedAt: Date.now() };
+        intercityRoutes.push(obj);
+        saveCache();
+        renderBusSchedule();
+        try {
+          await setDoc(doc(db, "radar_intercity", newId), obj);
+          showToast("Рейс добавлен у всех");
+        } catch (e) {
+          showToast("Сохранено локально");
+        }
+      }
+    };
+
+    window.deleteBusRoute = async function(id) {
+      intercityRoutes = intercityRoutes.filter(x => x.id !== id);
+      saveCache();
+      renderBusSchedule();
+      try {
+        await deleteDoc(doc(db, "radar_intercity", id));
+        showToast("Рейс удалён");
+      } catch (e) {}
+    };
 
     function renderRoadReports() {
       const box = document.getElementById("roadReportsList");
@@ -2238,12 +2520,8 @@
     window.openSupportRequestModal = function(presetTopic) {
       requireGoogleAuth(() => {
         if (presetTopic) document.getElementById("supTopic").value = presetTopic;
-        document.getElementById("supGoogleName").textContent = isAdminMode()
-          ? "Админ SÄT"
-          : (currentUser.displayName || "Пользователь Google");
-        document.getElementById("supGoogleEmail").textContent = isAdminMode()
-          ? "Режим администратора"
-          : `${currentUser.email || ""} · Данные подтянутся автоматически`;
+        document.getElementById("supGoogleName").textContent = isAdminMode() ? "Админ SÄT" : (currentUser.displayName || "Пользователь Google");
+        document.getElementById("supGoogleEmail").textContent = isAdminMode() ? "Режим администратора" : `${currentUser.email || ""} · Данные подтянутся автоматически`;
         document.getElementById("supportRequestModal").classList.add("open");
       });
     };
@@ -2308,6 +2586,7 @@
     };
 
     let syncedRoadsOnce = false;
+    let syncedBusOnce = false;
     let seededServices = false;
     const LEGACY_SERVICE_IDS = ["srv-1", "srv-2", "srv-3"];
 
@@ -2352,6 +2631,27 @@
           roads = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => !LEGACY_ROAD_IDS.includes(r.id));
           saveCache();
           renderRoads();
+        }
+      }, () => {});
+
+      onSnapshot(query(intercityCol, orderBy("order", "asc")), async (snap) => {
+        const existingIds = new Set(snap.docs.map(d => d.id));
+        if (!syncedBusOnce) {
+          syncedBusOnce = true;
+          if (snap.empty) {
+            for (const item of defaultIntercityRoutes) {
+              await setDoc(doc(db, "radar_intercity", item.id), item);
+            }
+            return;
+          }
+          for (const item of defaultIntercityRoutes) {
+            if (!existingIds.has(item.id)) await setDoc(doc(db, "radar_intercity", item.id), item);
+          }
+        }
+        if (!snap.empty) {
+          intercityRoutes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          saveCache();
+          renderBusSchedule();
         }
       }, () => {});
 
@@ -2453,7 +2753,6 @@
       const customCond = document.getElementById("rrCustomCond").value.trim();
       const note = document.getElementById("rrNote").value.trim();
       const photo = pendingPhotos.rr || "";
-
       let condition = condSel;
       if (condSel === "__custom__") {
         if (!customCond) {
@@ -2466,7 +2765,6 @@
         showToast("Напишите подробнее о дороге или прикрепите фото");
         return;
       }
-
       const item = {
         route,
         condition,
@@ -2477,12 +2775,10 @@
         authorEmail: currentUser ? (currentUser.email || "") : "",
         createdAt: Date.now()
       };
-
       document.getElementById("rrNote").value = "";
       document.getElementById("rrCustomCond").value = "";
       clearPhoto("rr");
       closeModal("roadReportModal");
-
       try {
         const ref = await addDoc(roadReportsCol, item);
         rememberMyPost(ref.id);
@@ -2536,7 +2832,6 @@
       const customType = document.getElementById("repCustomType").value.trim();
       const note = document.getElementById("repNote").value.trim();
       const photo = pendingPhotos.rep || "";
-
       let district = distSel;
       if (distSel === "__custom__") {
         if (!customDist) {
@@ -2545,7 +2840,6 @@
         }
         district = customDist;
       }
-
       let type = typeSel;
       if (typeSel === "__custom__") {
         if (!customType) {
@@ -2554,7 +2848,6 @@
         }
         type = `✏️ ${customType}`;
       }
-
       const item = {
         district,
         type,
@@ -2566,13 +2859,11 @@
         timeText: "Только что",
         createdAt: Date.now()
       };
-
       document.getElementById("repNote").value = "";
       document.getElementById("repCustomDistrict").value = "";
       document.getElementById("repCustomType").value = "";
       clearPhoto("rep");
       closeModal("reportModal");
-
       try {
         const ref = await addDoc(feedCol, item);
         rememberMyPost(ref.id);
@@ -2614,7 +2905,9 @@
     document.getElementById("brandTap").addEventListener("click", () => {
       tapCount++;
       clearTimeout(tapTimer);
-      tapTimer = setTimeout(() => { tapCount = 0; }, 1200);
+      tapTimer = setTimeout(() => {
+        tapCount = 0;
+      }, 1200);
       if (tapCount >= 5) {
         tapCount = 0;
         const pin = prompt("Введите PIN администратора SÄT:");
@@ -2622,6 +2915,7 @@
           document.body.classList.add("is-admin");
           renderBulletins();
           renderProjectNews();
+          renderBusSchedule();
           renderRoadReports();
           renderFeed();
           showToast("Режим администратора включён");
@@ -2635,6 +2929,7 @@
       document.body.classList.remove("is-admin");
       renderBulletins();
       renderProjectNews();
+      renderBusSchedule();
       renderRoadReports();
       renderFeed();
       showToast("Выход из режима админа");
@@ -2806,6 +3101,7 @@
     renderProjectNews();
     renderServices();
     renderRoads();
+    renderBusSchedule();
     renderRoadReports();
     renderChips();
     renderFeed();
