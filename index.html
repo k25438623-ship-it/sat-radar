@@ -16,7 +16,7 @@
   <meta name="twitter:title" content="SÄT · Радар ВКО — Оскемен: трассы и город" />
   <meta name="twitter:description" content="Сводка по погоде, воздуху, дорогам Оскемена и трассам ВКО." />
   <meta name="twitter:image" content="https://k25438623-ship-it.github.io/sat-radar/preview.png" />
-  <link rel="manifest" href="manifest.json?v=20261128g" />
+  <link rel="manifest" href="manifest.json?v=20261129a" />
   <link rel="icon" href="https://k25438623-ship-it.github.io/sat-radar/preview.png" />
   <title>SÄT · Радар ВКО и Оскемен</title>
   <style>
@@ -518,20 +518,46 @@
       line-height: 1.4;
     }
 
+    .bus-search-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
     .bus-search-input {
       width: 100%;
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 10px 36px 10px 12px;
       font-size: 13px;
       outline: none;
-      margin-bottom: 10px;
     }
 
     .bus-search-input:focus {
       border-color: var(--accent);
+    }
+
+    .bus-search-clear {
+      display: none;
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bus-search-clear.show {
+      display: inline-flex;
     }
 
     .bus-list {
@@ -1267,13 +1293,16 @@
           <a class="btn-inline-add" href="tel:1403">1403</a>
         </div>
       </div>
-      <input
-        type="text"
-        id="busSearchInput"
-        class="bus-search-input"
-        placeholder="Поиск направления (Риддер, Зайсан, Семей, Астана...)"
-        oninput="renderBusSchedule()"
-      />
+      <div class="bus-search-wrap">
+        <input
+          type="text"
+          id="busSearchInput"
+          class="bus-search-input"
+          placeholder="Поиск направления (Белоусовка, Риддер, Зайсан, Семей...)"
+          autocomplete="off"
+        />
+        <button type="button" id="busSearchClear" class="bus-search-clear" title="Очистить поиск">✕</button>
+      </div>
       <div class="bus-list" id="busScheduleList"></div>
       <div class="roads-notice">
         ⚠️ Расписание справочное — рейсы зависят от дня недели, погоды и решения перевозчика. Уточняйте перед выездом по тел. <strong>+7 (7232) 76-50-40</strong>, <strong>+7 (7232) 70-02-25</strong> или <strong>1403</strong>.
@@ -1318,7 +1347,7 @@
       <input type="hidden" id="busEditId" value="" />
       <div class="field">
         <label>Направление (маршрут)</label>
-        <input type="text" id="busRoute" maxlength="120" placeholder="Например: Оскемен — Риддер" />
+        <input type="text" id="busRoute" maxlength="120" placeholder="Например: Оскемен — Белоусовка" />
       </div>
       <div class="field">
         <label>Время отправления</label>
@@ -1326,7 +1355,7 @@
       </div>
       <div class="field">
         <label>Примерное время в пути</label>
-        <input type="text" id="busDuration" maxlength="60" placeholder="Например: ~3 ч" />
+        <input type="text" id="busDuration" maxlength="60" placeholder="Например: ~25–30 мин" />
       </div>
       <div class="field">
         <label>Примечание / статус рейса</label>
@@ -1663,7 +1692,7 @@
 
     const ADMIN_PIN = "2026";
     const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
-    const APP_BUILD_VERSION = "2026-11-29-bus-tab-v1";
+    const APP_BUILD_VERSION = "2026-11-29-bus-tab-v3";
 
     if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
       [
@@ -1671,6 +1700,7 @@
         "sat_radar_news",
         "sat_radar_services_v2",
         "sat_radar_roads_v2",
+        "sat_radar_intercity",
         "sat_radar_road_reports",
         "sat_radar_feed"
       ].forEach(k => localStorage.removeItem(k));
@@ -1885,23 +1915,24 @@
     ];
 
     const defaultIntercityRoutes = [
-      { id: "bus-ridder", order: 1, route: "Оскемен — Риддер", times: "07:30, 10:30, 13:00, 15:00, 16:30, 18:00", duration: "~3 ч", note: "Ориентировочно • уточнять в кассе" },
-      { id: "bus-shemonaikha", order: 2, route: "Оскемен — Шемонаиха (ч/з Верх-Убу)", times: "10:00, 17:00", duration: "~3 ч 20 мин", note: "Ориентировочно • уточнять в кассе" },
-      { id: "bus-glubokoe", order: 3, route: "Оскемен — Глубокое", times: "Утренние и дневные рейсы", duration: "~45 мин", note: "Будни / выходные отличаются" },
-      { id: "bus-altai", order: 4, route: "Оскемен — Алтай (Зыряновск)", times: "Регулярные рейсы", duration: "~3 ч 30 мин", note: "Уточнять время в кассе" },
-      { id: "bus-kurchum", order: 5, route: "Оскемен — Курчум", times: "15:30", duration: "~3 ч 30 мин", note: "Ориентировочно • уточнять в кассе" },
-      { id: "bus-katon", order: 6, route: "Оскемен — Катон-Карагай", times: "08:10", duration: "~7 ч", note: "Ориентировочно • уточнять в кассе" },
-      { id: "bus-markakol", order: 7, route: "Оскемен — Маркаколь", times: "По графику", duration: "~8 ч", note: "Через день • уточнять" },
-      { id: "bus-zaisan", order: 8, route: "Оскемен — Зайсан", times: "14:00", duration: "~10 ч 55 мин", note: "Ориентировочно • уточнять в кассе" },
-      { id: "bus-akzhar", order: 9, route: "Оскемен — Акжар", times: "По графику", duration: "~7 ч", note: "Уточнять в кассе" },
-      { id: "bus-semey", order: 10, route: "Оскемен — Семей", times: "08:00, 10:30", duration: "~4 ч", note: "Ориентировочно • уточнять в кассе" },
-      { id: "bus-ayagoz", order: 11, route: "Оскемен — Аягуз", times: "По графику", duration: "~5 ч 30 мин", note: "Уточнять в кассе" },
-      { id: "bus-karaganda", order: 12, route: "Оскемен — Караганда", times: "По графику", duration: "~13 ч", note: "Через день • уточнять" },
-      { id: "bus-astana", order: 13, route: "Оскемен — Астана", times: "16:40", duration: "~14 ч", note: "Уточнять рейс и места" },
-      { id: "bus-almaty", order: 14, route: "Оскемен — Алматы", times: "19:00", duration: "~17 ч", note: "Обязательно уточнять" },
-      { id: "bus-barnaul", order: 15, route: "Оскемен — Барнаул (РФ)", times: "По графику", duration: "~9 ч", note: "Через день • уточнять" },
-      { id: "bus-novosibirsk", order: 16, route: "Оскемен — Новосибирск (РФ)", times: "По графику", duration: "~12 ч", note: "Обязательно уточнять" },
-      { id: "bus-omsk", order: 17, route: "Оскемен — Омск (РФ)", times: "По графику", duration: "~15 ч", note: "Через день • уточнять" }
+      { id: "bus-belousovka", order: 1, route: "Оскемен — Белоусовка", times: "С ~06:30 до ~21:00 (интервал 20–30 мин)", duration: "~25–30 мин", note: "Пригородный рейс • уточнять в кассе / OskemenBus" },
+      { id: "bus-ridder", order: 2, route: "Оскемен — Риддер", times: "07:30, 10:30, 13:00, 15:00, 16:30, 18:00", duration: "~3 ч", note: "Ориентировочно • уточнять в кассе" },
+      { id: "bus-shemonaikha", order: 3, route: "Оскемен — Шемонаиха (ч/з Верх-Убу)", times: "10:00, 17:00", duration: "~3 ч 20 мин", note: "Ориентировочно • уточнять в кассе" },
+      { id: "bus-glubokoe", order: 4, route: "Оскемен — Глубокое", times: "Утренние и дневные рейсы", duration: "~45 мин", note: "Будни / выходные отличаются" },
+      { id: "bus-altai", order: 5, route: "Оскемен — Алтай (Зыряновск)", times: "Регулярные рейсы", duration: "~3 ч 30 мин", note: "Уточнять время в кассе" },
+      { id: "bus-kurchum", order: 6, route: "Оскемен — Курчум", times: "15:30", duration: "~3 ч 30 мин", note: "Ориентировочно • уточнять в кассе" },
+      { id: "bus-katon", order: 7, route: "Оскемен — Катон-Карагай", times: "08:10", duration: "~7 ч", note: "Ориентировочно • уточнять в кассе" },
+      { id: "bus-markakol", order: 8, route: "Оскемен — Маркаколь", times: "По графику", duration: "~8 ч", note: "Через день • уточнять" },
+      { id: "bus-zaisan", order: 9, route: "Оскемен — Зайсан", times: "14:00", duration: "~10 ч 55 мин", note: "Ориентировочно • уточнять в кассе" },
+      { id: "bus-akzhar", order: 10, route: "Оскемен — Акжар", times: "По графику", duration: "~7 ч", note: "Уточнять в кассе" },
+      { id: "bus-semey", order: 11, route: "Оскемен — Семей", times: "08:00, 10:30", duration: "~4 ч", note: "Ориентировочно • уточнять в кассе" },
+      { id: "bus-ayagoz", order: 12, route: "Оскемен — Аягуз", times: "По графику", duration: "~5 ч 30 мин", note: "Уточнять в кассе" },
+      { id: "bus-karaganda", order: 13, route: "Оскемен — Караганда", times: "По графику", duration: "~13 ч", note: "Через день • уточнять" },
+      { id: "bus-astana", order: 14, route: "Оскемен — Астана", times: "16:40", duration: "~14 ч", note: "Уточнять рейс и места" },
+      { id: "bus-almaty", order: 15, route: "Оскемен — Алматы", times: "19:00", duration: "~17 ч", note: "Обязательно уточнять" },
+      { id: "bus-barnaul", order: 16, route: "Оскемен — Барнаул (РФ)", times: "По графику", duration: "~9 ч", note: "Через день • уточнять" },
+      { id: "bus-novosibirsk", order: 17, route: "Оскемен — Новосибирск (РФ)", times: "По графику", duration: "~12 ч", note: "Обязательно уточнять" },
+      { id: "bus-omsk", order: 18, route: "Оскемен — Омск (РФ)", times: "По графику", duration: "~15 ч", note: "Через день • уточнять" }
     ];
 
     const LEGACY_ROAD_IDS = ["samarskoe", "semey", "ayagoz", "katon", "glubokoe"];
@@ -1913,6 +1944,17 @@
     let intercityRoutes = JSON.parse(localStorage.getItem("sat_radar_intercity")) || defaultIntercityRoutes;
     let roadReports = JSON.parse(localStorage.getItem("sat_radar_road_reports")) || [];
     let feed = JSON.parse(localStorage.getItem("sat_radar_feed")) || [];
+
+    function sortBusRoutes(arr) {
+      return [...arr].sort((a, b) => {
+        const oa = Number.isFinite(Number(a.order)) ? Number(a.order) : 999;
+        const ob = Number.isFinite(Number(b.order)) ? Number(b.order) : 999;
+        if (oa !== ob) return oa - ob;
+        return Number(b.createdAt || 0) - Number(a.createdAt || 0);
+      });
+    }
+
+    intercityRoutes = sortBusRoutes(intercityRoutes);
 
     window.switchRadarTab = function(tabName) {
       activeRadarTab = tabName === "bus" ? "bus" : "roads";
@@ -2147,18 +2189,33 @@
       });
     }
 
+    function normalizeSearchText(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/ё/g, "е")
+        .replace(/[—–-]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
     window.renderBusSchedule = function() {
       const box = document.getElementById("busScheduleList");
       if (!box) return;
       const input = document.getElementById("busSearchInput");
-      const q = (input ? input.value : "").trim().toLowerCase();
+      const clearBtn = document.getElementById("busSearchClear");
+      const rawVal = input ? input.value : "";
+      if (clearBtn) {
+        clearBtn.classList.toggle("show", rawVal.trim().length > 0);
+      }
+
+      const q = normalizeSearchText(rawVal);
+      const sorted = sortBusRoutes(intercityRoutes);
       const list = q
-        ? intercityRoutes.filter(item =>
-            (item.route || "").toLowerCase().includes(q) ||
-            (item.note || "").toLowerCase().includes(q) ||
-            (item.times || "").toLowerCase().includes(q)
-          )
-        : intercityRoutes;
+        ? sorted.filter(item => {
+            const hay = normalizeSearchText(`${item.route || ""} ${item.note || ""} ${item.times || ""}`);
+            return hay.includes(q);
+          })
+        : sorted;
 
       box.innerHTML = "";
       if (list.length === 0) {
@@ -2184,6 +2241,21 @@
         box.appendChild(card);
       });
     };
+
+    const busSearchEl = document.getElementById("busSearchInput");
+    const busClearEl = document.getElementById("busSearchClear");
+    if (busSearchEl) {
+      ["input", "keyup", "change", "search"].forEach(evt => {
+        busSearchEl.addEventListener(evt, () => renderBusSchedule());
+      });
+    }
+    if (busClearEl && busSearchEl) {
+      busClearEl.addEventListener("click", () => {
+        busSearchEl.value = "";
+        renderBusSchedule();
+        busSearchEl.focus();
+      });
+    }
 
     window.openBusModal = function() {
       document.getElementById("busEditId").value = "";
@@ -2220,7 +2292,9 @@
       closeModal("busModal");
 
       if (editId) {
-        intercityRoutes = intercityRoutes.map(x => x.id === editId ? { ...x, route, times, duration, note, updatedAt: Date.now() } : x);
+        intercityRoutes = sortBusRoutes(
+          intercityRoutes.map(x => x.id === editId ? { ...x, route, times, duration, note, updatedAt: Date.now() } : x)
+        );
         saveCache();
         renderBusSchedule();
         try {
@@ -2231,13 +2305,13 @@
         }
       } else {
         const newId = "bus-" + Date.now();
-        const obj = { id: newId, order: intercityRoutes.length + 1, route, times, duration, note, createdAt: Date.now(), updatedAt: Date.now() };
-        intercityRoutes.push(obj);
+        const obj = { id: newId, order: 0, route, times, duration, note, createdAt: Date.now(), updatedAt: Date.now() };
+        intercityRoutes = sortBusRoutes([obj, ...intercityRoutes]);
         saveCache();
         renderBusSchedule();
         try {
           await setDoc(doc(db, "radar_intercity", newId), obj);
-          showToast("Рейс добавлен у всех");
+          showToast("Рейс добавлен сверху у всех");
         } catch (e) {
           showToast("Сохранено локально");
         }
@@ -2649,7 +2723,7 @@
           }
         }
         if (!snap.empty) {
-          intercityRoutes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          intercityRoutes = sortBusRoutes(snap.docs.map(d => ({ id: d.id, ...d.data() })));
           saveCache();
           renderBusSchedule();
         }
@@ -3082,7 +3156,7 @@
     }
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=20261128g").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=20261129a").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
       let refreshing = false;
