@@ -15,7 +15,7 @@
   <meta name="twitter:title" content="SÄT · Радар ВКО — Оскемен: трассы и город" />
   <meta name="twitter:description" content="Сводка по погоде, воздуху, дорогам Оскемена и трассам ВКО." />
   <meta name="twitter:image" content="https://k25438623-ship-it.github.io/sat-radar/preview.png" />
-  <link rel="manifest" href="manifest.json?v=20261130a" />
+  <link rel="manifest" href="manifest.json?v=20261130b" />
   <link rel="icon" href="https://k25438623-ship-it.github.io/sat-radar/preview.png" />
   <title>SÄT · Радар ВКО и Оскемен</title>
   <style>
@@ -45,8 +45,7 @@
     .brand-title span { display: block; font-size: 11px; color: var(--muted); }
     .header-right { display: flex; align-items: center; gap: 6px; }
     .live-pill { display: flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--border); padding: 5px 10px; border-radius: 999px; font-size: 11px; color: var(--muted); }
-    .user-pill { display: none; align-items: center; gap: 5px; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); color: var(--accent); padding: 5px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; cursor: pointer; max-width: 115px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .user-pill.show { display: inline-flex; }
+    .user-pill { display: inline-flex; align-items: center; gap: 5px; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); color: var(--accent); padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; max-width: 115px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
     .admin-bulletins-wrap { display: none; flex-direction: column; gap: 10px; margin-bottom: 12px; }
     .admin-bulletins-wrap.has-items { display: flex; }
@@ -229,7 +228,7 @@
         </div>
       </div>
       <div class="header-right">
-        <button class="user-pill" id="userPill" onclick="handleUserPillClick()" title="Аккаунт автора"></button>
+        <button class="user-pill" id="userPill" onclick="handleUserPillClick()" title="Войти через Google">Войти</button>
         <div class="live-pill">
           <span class="dot"></span>
           <span id="clockText">Онлайн</span>
@@ -555,14 +554,17 @@
 
   <div class="modal-backdrop" id="authModal">
     <div class="modal">
-      <h3>Войдите через Google, чтобы продолжить</h3>
-      <p class="modal-desc">Смотреть обстановку можно свободно. Чтобы оставлять отметки или отправить заявку администратору, войдите через Google в один клик — без заполнения анкет и обязательного ввода номера.</p>
+      <h3 id="authModalTitle">Войдите через Google в один клик</h3>
+      <p class="modal-desc" id="authModalDesc">Смотреть обстановку можно свободно. Чтобы оставлять отметки по районам и трассам или отправить заявку администратору, войдите через Google в один клик — без анкет и обязательного ввода номера.</p>
       <button class="btn-google" onclick="loginWithGoogle()">
         <span>G</span>
         <span>Продолжить с Google</span>
       </button>
       <div style="margin-top:10px">
-        <button class="btn-secondary" style="width:100%" onclick="closeModal('authModal')">Отмена</button>
+        <button class="btn-secondary" style="width:100%" onclick="dismissAuthPrompt()">Продолжить просмотр без входа</button>
+      </div>
+      <div style="margin-top:10px;font-size:11px;color:#94a3b8;text-align:center;line-height:1.4">
+        Открыли из WhatsApp или Instagram? Если вход не открывается — нажмите <strong>⋮</strong> сверху и выберите <strong>«Открыть в Chrome»</strong>.
       </div>
     </div>
   </div>
@@ -817,7 +819,7 @@
 
     const ADMIN_PIN = "2026";
     const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
-    const APP_BUILD_VERSION = "2026-11-30-jkh-v9";
+    const APP_BUILD_VERSION = "2026-11-30-final-v10";
 
     if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
       [
@@ -861,6 +863,7 @@
     let activeCalcMode = "light";
     let pendingPhotos = { rr: "", rep: "", bul: "" };
     let currentUser = null;
+    let authStateResolved = false;
     let pendingActionAfterLogin = null;
     let bannedUids = new Set();
     let visitorsList = [];
@@ -1088,13 +1091,33 @@
       } catch (e) {}
     }
 
+    window.dismissAuthPrompt = function() {
+      sessionStorage.setItem("sat_radar_auth_prompt_seen", "1");
+      closeModal("authModal");
+    };
+
+    function scheduleSoftAuthPrompt() {
+      setTimeout(() => {
+        if (!authStateResolved) return;
+        if (currentUser || isAdminMode()) return;
+        if (sessionStorage.getItem("sat_radar_auth_prompt_seen") === "1") return;
+        if (document.querySelector(".modal-backdrop.open")) return;
+
+        sessionStorage.setItem("sat_radar_auth_prompt_seen", "1");
+        document.getElementById("authModalTitle").textContent = "Присоединяйтесь к SÄT · Радар ВКО";
+        document.getElementById("authModalDesc").textContent = "Войдите через Google в один клик без анкет — чтобы делиться обстановкой на трассах и в районах Оскемена. Уже входили раньше? Система узнает вас автоматически.";
+        document.getElementById("authModal").classList.add("open");
+      }, 2500);
+    }
+
     onAuthStateChanged(auth, async (user) => {
+      authStateResolved = true;
       currentUser = user;
       const pill = document.getElementById("userPill");
       if (user) {
         const shortName = (user.displayName || user.email || "Автор").split(" ")[0];
         pill.textContent = `● ${shortName}`;
-        pill.classList.add("show");
+        pill.title = "Профиль автора SÄT";
         try {
           await setDoc(doc(db, "radar_authors", user.uid), {
             uid: user.uid,
@@ -1109,11 +1132,14 @@
           fn();
         }
       } else {
-        pill.classList.remove("show");
+        pill.textContent = "Войти";
+        pill.title = "Войти через Google";
       }
       renderRoadReports();
       renderFeed();
     });
+
+    scheduleSoftAuthPrompt();
 
     window.loginWithGoogle = async function() {
       try {
@@ -1126,7 +1152,12 @@
     };
 
     window.handleUserPillClick = function() {
-      if (!currentUser) return;
+      if (!currentUser) {
+        document.getElementById("authModalTitle").textContent = "Войдите через Google в один клик";
+        document.getElementById("authModalDesc").textContent = "Смотреть обстановку можно свободно. Чтобы оставлять отметки по районам и трассам или отправить заявку администратору, войдите через Google в один клик — без анкет и обязательного ввода номера.";
+        document.getElementById("authModal").classList.add("open");
+        return;
+      }
       document.getElementById("accUserName").textContent = currentUser.displayName || "Автор SÄT";
       document.getElementById("accUserEmail").textContent = currentUser.email || "";
       document.getElementById("accountModal").classList.add("open");
@@ -1149,6 +1180,8 @@
         nextAction();
       } else {
         pendingActionAfterLogin = nextAction;
+        document.getElementById("authModalTitle").textContent = "Войдите через Google, чтобы продолжить";
+        document.getElementById("authModalDesc").textContent = "Чтобы оставлять отметки по районам и трассам или отправить заявку администратору, войдите через Google в один клик — без заполнения анкет и обязательного ввода номера.";
         document.getElementById("authModal").classList.add("open");
       }
     }
@@ -2289,7 +2322,7 @@
     }
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=20261130a").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=20261130b").then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
       let refreshing = false;
