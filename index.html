@@ -36,6 +36,7 @@ header { position: sticky; top: 0; z-index: 30; background: rgba(11, 14, 20, 0.9
 .live-pill { display: flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--border); padding: 5px 10px; border-radius: 999px; font-size: 11px; color: var(--muted); }
 .user-pill { display: inline-flex; align-items: center; gap: 5px; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); color: var(--accent); padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; max-width: 115px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+.rich-link { color: var(--accent); text-decoration: underline; word-break: break-word; }
 .admin-bulletins-wrap { display: none; flex-direction: column; gap: 10px; margin-bottom: 12px; }
 .admin-bulletins-wrap.has-items { display: flex; }
 .bulletin-card { background: linear-gradient(180deg, rgba(56, 189, 248, 0.12) 0%, rgba(19, 24, 34, 0.98) 100%); border: 1px solid rgba(56, 189, 248, 0.45); border-left: 4px solid var(--accent); border-radius: 14px; padding: 12px 14px; }
@@ -70,8 +71,6 @@ header { position: sticky; top: 0; z-index: 30; background: rgba(11, 14, 20, 0.9
 .service-card.vip .btn-call { background: var(--gold); color: #0b0e14; border-color: var(--gold); font-weight: 700; }
 .service-card.promo-slot { min-width: 230px; max-width: 230px; border: 1px dashed rgba(56, 189, 248, 0.45); background: linear-gradient(180deg, rgba(56, 189, 248, 0.07) 0%, var(--card) 100%); text-align: left; }
 .service-card.promo-slot .btn-call { background: var(--accent); color: #0b0e14; border-color: var(--accent); font-weight: 700; }
-
-/* Витрина города: кафе и городские места */
 .vitrine-wrap { display: flex; flex-direction: column; gap: 10px; }
 .vitrine-card { background: linear-gradient(180deg, rgba(56, 189, 248, 0.06) 0%, var(--card) 100%); border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: 16px; padding: 14px; }
 .vitrine-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
@@ -80,7 +79,6 @@ header { position: sticky; top: 0; z-index: 30; background: rgba(11, 14, 20, 0.9
 .vitrine-brand-img { width: 100%; max-height: 240px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 10px; cursor: pointer; background: var(--bg); }
 .vitrine-desc { font-size: 13.5px; color: #e2e8f0; white-space: pre-line; overflow-wrap: anywhere; line-height: 1.55; }
 .vitrine-link-btn { display: inline-flex; align-items: center; justify-content: center; margin-top: 12px; text-decoration: none; background: var(--card-2); border: 1px solid rgba(56, 189, 248, 0.4); color: var(--accent); font-size: 12px; font-weight: 700; padding: 8px 12px; border-radius: 10px; }
-
 .radar-tabs-wrap { display: flex; justify-content: flex-start; align-items: center; gap: 8px; margin: 16px 0 6px; flex-wrap: wrap; }
 .radar-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 13px; background: var(--card); border: 1px solid var(--border); }
 .radar-tab-btn { border: none; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; padding: 7px 13px; border-radius: 9px; cursor: pointer; transition: 0.18s; white-space: nowrap; }
@@ -220,26 +218,16 @@ body.is-admin .admin-only { display: inline-flex; }
 <div class="header-inner">
 <div class="brand" id="brandTap" title="SÄT · Радар ВКО">
 <div class="logo-badge">SÄT</div>
-<div class="brand-title">
-<h1>Радар ВКО</h1>
-<span>Оскемен · Трассы и город</span>
-</div>
+<div class="brand-title"><h1>Радар ВКО</h1><span>Оскемен · Трассы и город</span></div>
 </div>
 <div class="header-right">
 <button class="user-pill" id="userPill" onclick="handleUserPillClick()" title="Войти через Google">Войти</button>
-<div class="live-pill">
-<span class="dot"></span>
-<span id="clockText">Онлайн</span>
-</div>
+<div class="live-pill"><span class="dot"></span><span id="clockText">Онлайн</span></div>
 </div>
 </div>
 </header>
-
 <div class="toast" id="toast"></div>
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-<img id="lightboxImg" src="" alt="Фото обстановки" />
-</div>
-
+<div class="lightbox" id="lightbox" onclick="closeLightbox()"><img id="lightboxImg" src="" alt="Фото обстановки" /></div>
 <main class="container">
 <div class="admin-bar" id="adminBar">
 <span>🔐 Админ SÄT</span>
@@ -257,41 +245,27 @@ body.is-admin .admin-only { display: inline-flex; }
 <button class="mini-btn danger" onclick="exitAdmin()">Выйти</button>
 </div>
 </div>
-
 <div class="admin-bulletins-wrap" id="adminBulletinsList"></div>
 <div class="project-news-wrap" id="projectNewsList"></div>
-
 <div class="section-head">
-<div class="section-head-left">
-<h2>Срочная помощь 24/7</h2>
-</div>
+<div class="section-head-left"><h2>Срочная помощь 24/7</h2></div>
 <button class="btn-inline-gold" onclick="openSupportRequestModal('Размещение службы на витрине')">+ Добавить службу</button>
 </div>
 <div class="services-scroll" id="servicesList"></div>
-
-<!-- Витрина города -->
 <div class="section-head" id="vitrineSectionHead">
-<div class="section-head-left">
-<h2>Витрина города</h2>
-<small>Кафе и городские места Оскемена</small>
-</div>
+<div class="section-head-left"><h2>Витрина города</h2><small>Кафе и городские места Оскемена</small></div>
 <button type="button" class="btn-inline-gold admin-only" onclick="openVitrineModal()">+ Добавить в витрину</button>
 </div>
 <div class="vitrine-wrap" id="vitrineList"></div>
-
 <div class="radar-tabs-wrap">
 <div class="radar-tabs" role="tablist">
 <button type="button" class="radar-tab-btn active" id="tabRoadsBtn" onclick="switchRadarTab('roads')">Трассы</button>
 <button type="button" class="radar-tab-btn" id="tabBusBtn" onclick="switchRadarTab('bus')">Автовокзал</button>
 </div>
 </div>
-
 <div id="radarRoadsPane">
 <div class="section-head" style="margin-top:8px;">
-<div class="section-head-left">
-<h2>Трассы из Оскемена</h2>
-<small id="roadsUpdated">Сводка 1403 / QAJ · Проверяйте перед выездом</small>
-</div>
+<div class="section-head-left"><h2>Трассы из Оскемена</h2><small id="roadsUpdated">Сводка 1403 / QAJ · Проверяйте перед выездом</small></div>
 <div style="display:flex;gap:6px;align-items:center">
 <a class="btn-inline-add" href="https://ru.qaj.kz/maps/" target="_blank" rel="noopener noreferrer">Карта QAJ</a>
 <a class="btn-inline-add" href="tel:1403">1403</a>
@@ -300,13 +274,9 @@ body.is-admin .admin-only { display: inline-flex; }
 <div class="roads-card" id="roadsList"></div>
 <div class="roads-notice">⚠️ Обстановка на трассах ВКО меняется оперативно. Перед выездом обязательно сверяйте статус по номеру <strong>1403</strong> (ҚазАвтоЖол) или <strong>112</strong>.</div>
 </div>
-
 <div id="radarBusPane" style="display:none;">
 <div class="section-head" style="margin-top:8px;">
-<div class="section-head-left">
-<h2>Автовокзал · Межгород</h2>
-<small>пр. Абая, 8 · Справочное расписание SÄT (часть пригорода — с ул. Мызы)</small>
-</div>
+<div class="section-head-left"><h2>Автовокзал · Межгород</h2><small>пр. Абая, 8 · Справочное расписание SÄT (часть пригорода — с ул. Мызы)</small></div>
 <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
 <button type="button" class="btn-inline-gold admin-only" onclick="openBusModal()">+ Рейс</button>
 <a class="btn-inline-add" href="tel:+77232765040">Справка</a>
@@ -320,38 +290,25 @@ body.is-admin .admin-only { display: inline-flex; }
 <div class="bus-list" id="busScheduleList"></div>
 <div class="roads-notice">⚠️ Информация справочная, не является официальной сводкой автовокзала или публичной офертой. Место посадки (пр. Абая, 8 или ул. Мызы), время и наличие рейсов уточняйте по тел. <strong>+7 (7232) 76-50-40</strong>, <strong>+7 (7232) 70-02-25</strong> или <strong>1403</strong>.</div>
 </div>
-
 <div class="section-head">
-<div class="section-head-left">
-<h2>Отмена занятий · Школы, колледжи и вузы</h2>
-<small>Оперативные сводки по официальным каналам ВКО</small>
-</div>
+<div class="section-head-left"><h2>Отмена занятий · Школы, колледжи и вузы</h2><small>Оперативные сводки по официальным каналам ВКО</small></div>
 <button type="button" class="btn-inline-add admin-only" onclick="openClosureModal()">Изменить</button>
 </div>
 <div class="closures-card" id="closuresCard"></div>
-
 <div class="section-head">
-<div class="section-head-left">
-<h2>ЖКХ Оскемена · Свет · Вода · Тепло</h2>
-<small>Диспетчерские, передача показаний и расчёт расхода</small>
-</div>
+<div class="section-head-left"><h2>ЖКХ Оскемена · Свет · Вода · Тепло</h2><small>Диспетчерские, передача показаний и расчёт расхода</small></div>
 <button type="button" class="btn-inline-add admin-only" onclick="openJkhModal()">Настроить</button>
 </div>
 <div class="jkh-card" id="jkhCard">
 <div class="jkh-status-box" id="jkhStatusText">🟢 Крупных отключений света, воды и тепла в городе не объявлено</div>
-<div class="jkh-reminder" id="jkhReminderBox">
-<strong>Чтобы не платить по среднему:</strong> передавайте показания воды и тепла <span class="jkh-deadline">до 25 числа</span>. По свету и при расчётах через управляющую организацию сроки зависят от графика вашего дома.
-</div>
+<div class="jkh-reminder" id="jkhReminderBox"><strong>Чтобы не платить по среднему:</strong> передавайте показания воды и тепла <span class="jkh-deadline">до 25 числа</span>. По свету и при расчётах через управляющую организацию сроки зависят от графика вашего дома.</div>
 <div class="jkh-grid">
 <a class="jkh-call-btn" href="tel:109">iKomek Оскемен <span>109</span></a>
 <a class="jkh-call-btn" id="jkhWaterTelLink" href="tel:+77232250345">Водоканал <span>Дисп.</span></a>
 <a class="jkh-call-btn" id="jkhLightTelLink" href="tel:+77232253944">ОЭСК (Свет) <span>Дисп.</span></a>
 <a class="jkh-call-btn" id="jkhHeatTelLink" href="tel:+77232702101">Шығыс Жылу <span>Дисп.</span></a>
 </div>
-<button type="button" class="jkh-toggle-btn" id="jkhToggleBtn" onclick="toggleJkhDrawer()">
-<span>📊 Передать показания и калькулятор расхода</span>
-<span id="jkhDrawerArrow">▼</span>
-</button>
+<button type="button" class="jkh-toggle-btn" id="jkhToggleBtn" onclick="toggleJkhDrawer()"><span>📊 Передать показания и калькулятор расхода</span><span id="jkhDrawerArrow">▼</span></button>
 <div class="jkh-drawer" id="jkhDrawer">
 <div class="jkh-links-grid">
 <a class="jkh-link-btn" id="jkhLinkLight" href="https://besk.kz/" target="_blank" rel="noopener noreferrer">Свет · ОЭСК<small>Открыть сервис</small></a>
@@ -375,198 +332,110 @@ body.is-admin .admin-only { display: inline-flex; }
 <div class="jkh-note">⚠️ Справочный информационный блок SÄT. Ссылки ведут на открытые ресурсы поставщиков услуг (проверяйте актуальность перед отправкой). Расчёт по формуле точный; итоговая сумма в квитанции может отличаться из-за дифференцированных тарифов, ОДН и перерасчётов поставщика.</div>
 </div>
 </div>
-
 <div class="section-head">
-<div class="section-head-left">
-<h2>Сводка с трасс от водителей</h2>
-</div>
+<div class="section-head-left"><h2>Сводка с трасс от водителей</h2></div>
 <button class="btn-inline-add" onclick="openRoadReportModal()">+ Написать с трассы</button>
 </div>
 <div class="road-reports-scroll" id="roadReportsList"></div>
-
 <div class="section-head">
-<div class="section-head-left">
-<h2>Обстановка по районам</h2>
-<small id="feedCount">Живая лента</small>
-</div>
+<div class="section-head-left"><h2>Обстановка по районам</h2><small id="feedCount">Живая лента</small></div>
 </div>
 <div class="chips" id="districtChips"></div>
 <div class="feed-list" id="feedList"></div>
-
 <div class="disclaimer">
 <strong>SÄT · Радар ВКО</strong> является информационно-справочной площадкой взаимопомощи водителей и жителей. Все сведения публикуются на основе открытых источников и сообщений пользователей в ознакомительных целях. Администрация не несёт ответственности за задержку обновления дорожных сводок и решения о выезде на трассу — перед поездкой обязательно уточняйте официальную информацию по телефонам <strong>1403</strong> и <strong>112</strong>.<br />
 <span class="support-link" onclick="openSupportRequestModal()">Написать в техподдержку / Разместить службу</span>
 <div class="copyright-line">© SÄT · Б.Ш.А. Все права защищены 2026</div>
 </div>
 </main>
-
 <div class="bottom-bar">
 <div class="bottom-inner">
 <button class="btn-primary" onclick="openReportModal()">+ По району города</button>
 <button class="btn-secondary" onclick="shareSummary()">Поделиться сводкой</button>
 </div>
 </div>
-
-<!-- Модальное окно Витрины -->
 <div class="modal-backdrop" id="vitrineModal">
 <div class="modal">
 <h3 id="vitrineModalHeading">Добавить запись в Витрину города</h3>
-<p class="modal-desc">Карточка сразу отображается на экране с фото/логотипом бренда и полным описанием (до 20 000 символов / ~3000 слов).</p>
+<p class="modal-desc">Карточка сразу отображается на экране с фото/логотипом бренда и полным описанием (до 20 000 символов / ~3000 слов). Ссылки https:// и ники @username в описании становятся кликабельными автоматически.</p>
 <input type="hidden" id="vitrineEditId" value="" />
-<div class="field">
-<label>Метка / категория</label>
-<input type="text" id="vitrineBadge" maxlength="60" placeholder="Например: Кофейня или Городское место" />
-</div>
-<div class="field">
-<label>Заголовок (название)</label>
-<input type="text" id="vitrineTitle" maxlength="160" placeholder="Например: MarmeLatte" />
-</div>
+<div class="field"><label>Метка / категория</label><input type="text" id="vitrineBadge" maxlength="60" placeholder="Например: Кофейня или Городское место" /></div>
+<div class="field"><label>Заголовок (название)</label><input type="text" id="vitrineTitle" maxlength="160" placeholder="Например: MarmeLatte" /></div>
 <div class="field">
 <label>Фото или логотип бренда</label>
 <div class="photo-row">
-<label class="mini-btn" style="padding:7px 11px;font-size:12px">
-📷 Загрузить фото / бренд
-<input type="file" id="vitrinePhotoInput" accept="image/*" style="display:none" onchange="handlePhotoSelect(event, 'vitrine')" />
-</label>
+<label class="mini-btn" style="padding:7px 11px;font-size:12px">📷 Загрузить фото / бренд<input type="file" id="vitrinePhotoInput" accept="image/*" style="display:none" onchange="handlePhotoSelect(event, 'vitrine')" /></label>
 <button type="button" class="mini-btn danger" id="vitrinePhotoClearBtn" style="display:none" onclick="clearPhoto('vitrine')">Убрать фото</button>
 </div>
-<div class="photo-preview-wrap" id="vitrinePhotoPreviewWrap">
-<img id="vitrinePhotoPreview" class="photo-preview-img" src="" alt="Предпросмотр бренда" />
+<div class="photo-preview-wrap" id="vitrinePhotoPreviewWrap"><img id="vitrinePhotoPreview" class="photo-preview-img" src="" alt="Предпросмотр бренда" /></div>
 </div>
-</div>
-<div class="field">
-<label>Полное описание (до 20 000 символов / ~3000 слов)</label>
-<textarea id="vitrineDesc" maxlength="20000" style="min-height:180px" placeholder="Подробное описание заведения, адрес, график, особенности или условия..."></textarea>
-</div>
-<div class="field">
-<label>Текст кнопки / ссылки (необязательно)</label>
-<input type="text" id="vitrineLinkLabel" maxlength="60" placeholder="Например: Перейти или Открыть страницу" />
-</div>
-<div class="field">
-<label>Ссылка (https://... — необязательно)</label>
-<input type="url" id="vitrineLinkUrl" maxlength="300" placeholder="https://..." />
-</div>
+<div class="field"><label>Полное описание (до 20 000 символов / ~3000 слов)</label><textarea id="vitrineDesc" maxlength="20000" style="min-height:180px" placeholder="Подробное описание заведения, адрес, график, @instagram или ссылки https://..."></textarea></div>
+<div class="field"><label>Текст кнопки / ссылки (необязательно)</label><input type="text" id="vitrineLinkLabel" maxlength="60" placeholder="Например: Написать в WhatsApp" /></div>
+<div class="field"><label>Ссылка (https://... — необязательно)</label><input type="url" id="vitrineLinkUrl" maxlength="300" placeholder="https://wa.me/77057958181" /></div>
 <div class="modal-actions">
 <button class="btn-secondary" onclick="closeModal('vitrineModal')">Отмена</button>
 <button class="btn-primary" onclick="submitVitrineItem()">Сохранить в витрину</button>
 </div>
 </div>
 </div>
-
-<!-- Остальные модальные окна -->
 <div class="modal-backdrop" id="jkhModal">
 <div class="modal">
 <h3>Настройки блока ЖКХ · Свет · Вода · Тепло · Газ</h3>
 <p class="modal-desc">Поддерживаются подробные сводки по ЖКХ до 20 000 символов (~3000 слов) с переносами строк. Тарифы и ссылки используются для справочного калькулятора и перехода на сайты служб.</p>
-<div class="field">
-<label>Статус / сводка отключений ЖКХ (свет / вода / тепло / газ, до 20 000 символов)</label>
-<textarea id="jkhStatusInput" maxlength="20000" style="min-height:190px" placeholder="🟢 Крупных отключений света, воды и тепла в городе не объявлено"></textarea>
-</div>
-<div class="field">
-<label>Справочный тариф на свет (₸ за 1 кВт·ч)</label>
-<input type="number" step="0.01" id="jkhTariffLightInput" />
-</div>
-<div class="field">
-<label>Справочный тариф на воду (₸ за 1 м³)</label>
-<input type="number" step="0.01" id="jkhTariffWaterInput" />
-</div>
-<div class="field">
-<label>Справочный тариф на газ (₸ за 1 м³)</label>
-<input type="number" step="0.01" id="jkhTariffGasInput" />
-</div>
-<div class="field">
-<label>Ссылка на передачу показаний: Свет (ОЭСК)</label>
-<input type="url" id="jkhUrlLightInput" />
-</div>
-<div class="field">
-<label>Ссылка на передачу показаний: Вода (Водоканал)</label>
-<input type="url" id="jkhUrlWaterInput" />
-</div>
-<div class="field">
-<label>Ссылка на передачу показаний: Тепло (Шығыс Жылу)</label>
-<input type="url" id="jkhUrlHeatInput" />
-</div>
-<div class="field">
-<label>Ссылка на сервис передачи показаний: Газ</label>
-<input type="url" id="jkhUrlGasInput" />
-</div>
+<div class="field"><label>Статус / сводка отключений ЖКХ (свет / вода / тепло / газ, до 20 000 символов)</label><textarea id="jkhStatusInput" maxlength="20000" style="min-height:190px" placeholder="🟢 Крупных отключений света, воды и тепла в городе не объявлено"></textarea></div>
+<div class="field"><label>Справочный тариф на свет (₸ за 1 кВт·ч)</label><input type="number" step="0.01" id="jkhTariffLightInput" /></div>
+<div class="field"><label>Справочный тариф на воду (₸ за 1 м³)</label><input type="number" step="0.01" id="jkhTariffWaterInput" /></div>
+<div class="field"><label>Справочный тариф на газ (₸ за 1 м³)</label><input type="number" step="0.01" id="jkhTariffGasInput" /></div>
+<div class="field"><label>Ссылка на передачу показаний: Свет (ОЭСК)</label><input type="url" id="jkhUrlLightInput" /></div>
+<div class="field"><label>Ссылка на передачу показаний: Вода (Водоканал)</label><input type="url" id="jkhUrlWaterInput" /></div>
+<div class="field"><label>Ссылка на передачу показаний: Тепло (Шығыс Жылу)</label><input type="url" id="jkhUrlHeatInput" /></div>
+<div class="field"><label>Ссылка на сервис передачи показаний: Газ</label><input type="url" id="jkhUrlGasInput" /></div>
 <div class="modal-actions">
 <button class="btn-secondary" onclick="closeModal('jkhModal')">Отмена</button>
 <button class="btn-primary" onclick="submitJkhSettings()">Сохранить</button>
 </div>
 </div>
 </div>
-
 <div class="modal-backdrop" id="closureModal">
 <div class="modal">
 <h3>Статус занятий: школы, колледжи и вузы</h3>
 <p class="modal-desc">Обновляйте по официальным сообщениям Отдела образования Оскемена, Управления образования ВКО и вузов.</p>
-<div class="field">
-<label>Школы (1–11 классы)</label>
-<input type="text" id="closureSchoolsInput" maxlength="160" placeholder="🟢 Школы (1–11 классы): занятия в штатном режиме" />
-</div>
-<div class="field">
-<label>Колледжи и университеты (вузы)</label>
-<input type="text" id="closureCollegesUniInput" maxlength="180" placeholder="🟢 Колледжи и вузы: занятия по расписанию" />
-</div>
-<div class="field">
-<label>Время / дата обновления (необязательно)</label>
-<input type="text" id="closureUpdatedLabelInput" maxlength="80" placeholder="Например: 30 ноября 2026, 06:35" />
-</div>
+<div class="field"><label>Школы (1–11 классы)</label><input type="text" id="closureSchoolsInput" maxlength="160" placeholder="🟢 Школы (1–11 классы): занятия в штатном режиме" /></div>
+<div class="field"><label>Колледжи и университеты (вузы)</label><input type="text" id="closureCollegesUniInput" maxlength="180" placeholder="🟢 Колледжи и вузы: занятия по расписанию" /></div>
+<div class="field"><label>Время / дата обновления (необязательно)</label><input type="text" id="closureUpdatedLabelInput" maxlength="80" placeholder="Например: 30 ноября 2026, 06:35" /></div>
 <div class="modal-actions">
 <button class="btn-secondary" onclick="closeModal('closureModal')">Отмена</button>
 <button class="btn-primary" onclick="submitClosureStatus()">Сохранить статус</button>
 </div>
 </div>
 </div>
-
 <div class="modal-backdrop" id="busModal">
 <div class="modal">
 <h3 id="busModalHeading">Добавить рейс автовокзала</h3>
 <input type="hidden" id="busEditId" value="" />
-<div class="field">
-<label>Направление (маршрут)</label>
-<input type="text" id="busRoute" maxlength="120" placeholder="Например: Оскемен — Белоусовка" />
-</div>
-<div class="field">
-<label>Время отправления</label>
-<input type="text" id="busTimes" maxlength="160" placeholder="Например: 06:30, 08:10, 09:15..." />
-</div>
-<div class="field">
-<label>Примерное время в пути</label>
-<input type="text" id="busDuration" maxlength="60" placeholder="Например: ~50 мин" />
-</div>
-<div class="field">
-<label>Примечание / статус рейса</label>
-<input type="text" id="busNote" maxlength="180" placeholder="Например: Уточнять в кассе / Задержка по погоде" />
-</div>
+<div class="field"><label>Направление (маршрут)</label><input type="text" id="busRoute" maxlength="120" placeholder="Например: Оскемен — Белоусовка" /></div>
+<div class="field"><label>Время отправления</label><input type="text" id="busTimes" maxlength="160" placeholder="Например: 06:30, 08:10, 09:15..." /></div>
+<div class="field"><label>Примерное время в пути</label><input type="text" id="busDuration" maxlength="60" placeholder="Например: ~50 мин" /></div>
+<div class="field"><label>Примечание / статус рейса</label><input type="text" id="busNote" maxlength="180" placeholder="Например: Уточнять в кассе / Задержка по погоде" /></div>
 <div class="modal-actions">
 <button class="btn-secondary" onclick="closeModal('busModal')">Отмена</button>
 <button class="btn-primary" onclick="submitBusRoute()">Сохранить</button>
 </div>
 </div>
 </div>
-
 <div class="modal-backdrop" id="newsModal">
 <div class="modal">
 <h3 id="newsModalHeading">Новость / Планы развития SÄT</h3>
 <p class="modal-desc">Можно написать развёрнутый текст с абзацами и списками — длинные сообщения поддерживаются.</p>
 <input type="hidden" id="newsEditId" value="" />
-<div class="field">
-<label>Заголовок новости или плана</label>
-<input type="text" id="newsTitle" maxlength="160" placeholder="Например: Отмена занятий в школах при морозах и непогоде" />
-</div>
-<div class="field">
-<label>Подробный текст новости / планов (до 20 000 символов)</label>
-<textarea id="newsBody" maxlength="20000" style="min-height:170px"></textarea>
-</div>
+<div class="field"><label>Заголовок новости или плана</label><input type="text" id="newsTitle" maxlength="160" placeholder="Например: Отмена занятий в школах при морозах и непогоде" /></div>
+<div class="field"><label>Подробный текст новости / планов (до 20 000 символов)</label><textarea id="newsBody" maxlength="20000" style="min-height:170px"></textarea></div>
 <div class="modal-actions">
 <button class="btn-secondary" onclick="closeModal('newsModal')">Отмена</button>
 <button class="btn-primary" onclick="submitNews()">Опубликовать новость</button>
 </div>
 </div>
 </div>
-
 <div class="modal-backdrop" id="bulletinModal">
 <div class="modal">
 <h3 id="bulletinModalHeading">Новая официальная сводка от Админа SÄT</h3>
@@ -579,26 +448,15 @@ body.is-admin .admin-only { display: inline-flex; }
 <option value="normal">📢 Информационная сводка SÄT (Синяя)</option>
 </select>
 </div>
-<div class="field">
-<label>Заголовок сводки</label>
-<input type="text" id="bulTitle" maxlength="160" />
-</div>
-<div class="field">
-<label>Полный текст сводки (до 20 000 символов)</label>
-<textarea id="bulBody" maxlength="20000" style="min-height:190px"></textarea>
-</div>
+<div class="field"><label>Заголовок сводки</label><input type="text" id="bulTitle" maxlength="160" /></div>
+<div class="field"><label>Полный текст сводки (до 20 000 символов)</label><textarea id="bulBody" maxlength="20000" style="min-height:190px"></textarea></div>
 <div class="field">
 <label>Фото или схема (необязательно)</label>
 <div class="photo-row">
-<label class="mini-btn" style="padding:7px 11px;font-size:12px">
-📷 Прикрепить фото
-<input type="file" id="bulPhotoInput" accept="image/*" style="display:none" onchange="handlePhotoSelect(event, 'bul')" />
-</label>
+<label class="mini-btn" style="padding:7px 11px;font-size:12px">📷 Прикрепить фото<input type="file" id="bulPhotoInput" accept="image/*" style="display:none" onchange="handlePhotoSelect(event, 'bul')" /></label>
 <button type="button" class="mini-btn danger" id="bulPhotoClearBtn" style="display:none" onclick="clearPhoto('bul')">Убрать фото</button>
 </div>
-<div class="photo-preview-wrap" id="bulPhotoPreviewWrap">
-<img id="bulPhotoPreview" class="photo-preview-img" src="" alt="Предпросмотр" />
-</div>
+<div class="photo-preview-wrap" id="bulPhotoPreviewWrap"><img id="bulPhotoPreview" class="photo-preview-img" src="" alt="Предпросмотр" /></div>
 </div>
 <div class="modal-actions">
 <button class="btn-secondary" onclick="closeModal('bulletinModal')">Отмена</button>
@@ -606,29 +464,19 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 </div>
 </div>
-
 <div class="modal-backdrop" id="authModal">
 <div class="modal">
 <h3 id="authModalTitle">Войдите через Google в один клик</h3>
 <p class="modal-desc" id="authModalDesc">Смотреть обстановку можно свободно. Чтобы оставлять отметки по районам и трассам или отправить заявку администратору, войдите через Google в один клик — без анкет и обязательного ввода номера.</p>
-<button class="btn-google" onclick="loginWithGoogle()">
-<span>G</span>
-<span>Продолжить с Google</span>
-</button>
-<div style="margin-top:10px">
-<button class="btn-secondary" style="width:100%" onclick="dismissAuthPrompt()">Продолжить просмотр без входа</button>
-</div>
+<button class="btn-google" onclick="loginWithGoogle()"><span>G</span><span>Продолжить с Google</span></button>
+<div style="margin-top:10px"><button class="btn-secondary" style="width:100%" onclick="dismissAuthPrompt()">Продолжить просмотр без входа</button></div>
 <div style="margin-top:10px;font-size:11px;color:#94a3b8;text-align:center;line-height:1.4">Открыли из WhatsApp или Instagram? Если вход не открывается — нажмите <strong>⋮</strong> сверху и выберите <strong>«Открыть в Chrome»</strong>.</div>
 </div>
 </div>
-
 <div class="modal-backdrop" id="accountModal">
 <div class="modal">
 <h3>Хотите выйти из аккаунта?</h3>
-<div class="account-box">
-<strong id="accUserName">Пользователь</strong>
-<span id="accUserEmail">example@gmail.com</span>
-</div>
+<div class="account-box"><strong id="accUserName">Пользователь</strong><span id="accUserEmail">example@gmail.com</span></div>
 <p class="modal-desc">Если вы выйдете, лента и статусы трасс останутся доступны, а для новых публикаций нужно будет войти снова.</p>
 <div class="modal-actions">
 <button class="btn-secondary" onclick="closeModal('accountModal')">Остаться</button>
@@ -636,14 +484,10 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 </div>
 </div>
-
 <div class="modal-backdrop" id="supportRequestModal">
 <div class="modal">
 <h3>Заявка и техподдержка SÄT</h3>
-<div class="account-box" id="supGoogleBox">
-<strong id="supGoogleName">Аккаунт Google</strong>
-<span id="supGoogleEmail">email@gmail.com · Данные подтянутся автоматически</span>
-</div>
+<div class="account-box" id="supGoogleBox"><strong id="supGoogleName">Аккаунт Google</strong><span id="supGoogleEmail">email@gmail.com · Данные подтянутся автоматически</span></div>
 <div class="field">
 <label>Тема обращения</label>
 <select id="supTopic">
@@ -652,68 +496,39 @@ body.is-admin .admin-only { display: inline-flex; }
 <option value="Жалоба на неточную отметку">Жалоба на неточную отметку</option>
 </select>
 </div>
-<div class="field">
-<label>Описание услуги или подробный вопрос (до 20 000 символов)</label>
-<textarea id="supMessage" maxlength="20000" placeholder="Напишите, какую службу хотите добавить (название, график, рабочий телефон для карточки) или ваш вопрос..."></textarea>
-</div>
-<div class="field">
-<label>Телефон / WhatsApp для быстрой связи (необязательно)</label>
-<input type="tel" id="supContact" maxlength="40" placeholder="Можно оставить пустым — связь через ваш Google Email" />
-</div>
+<div class="field"><label>Описание услуги или подробный вопрос (до 20 000 символов)</label><textarea id="supMessage" maxlength="20000" placeholder="Напишите, какую службу хотите добавить (название, график, рабочий телефон для карточки) или ваш вопрос..."></textarea></div>
+<div class="field"><label>Телефон / WhatsApp для быстрой связи (необязательно)</label><input type="tel" id="supContact" maxlength="40" placeholder="Можно оставить пустым — связь через ваш Google Email" /></div>
 <div class="modal-actions">
 <button class="btn-secondary" onclick="closeModal('supportRequestModal')">Отмена</button>
 <button class="btn-primary" onclick="submitSupportRequest()">Отправить заявку</button>
 </div>
 </div>
 </div>
-
 <div class="modal-backdrop" id="adminSupportModal">
 <div class="modal">
 <h3>Входящие заявки и техподдержка</h3>
 <div class="author-list" id="adminSupportList"></div>
-<div style="margin-top:12px">
-<button class="btn-secondary" style="width:100%" onclick="closeModal('adminSupportModal')">Закрыть</button>
+<div style="margin-top:12px"><button class="btn-secondary" style="width:100%" onclick="closeModal('adminSupportModal')">Закрыть</button></div>
 </div>
 </div>
-</div>
-
 <div class="modal-backdrop" id="statsModal">
 <div class="modal">
 <h3>Посещаемость и авторы SÄT</h3>
 <div class="stats-grid">
-<div class="stat-card">
-<div class="stat-num gold" id="statNewToday">0</div>
-<div class="stat-lbl">Новых за сегодня</div>
-</div>
-<div class="stat-card">
-<div class="stat-num" id="statActive24h">0</div>
-<div class="stat-lbl">Заходили за 24 ч</div>
-</div>
-<div class="stat-card">
-<div class="stat-num" id="statUniqueTotal">0</div>
-<div class="stat-lbl">Уник. всего</div>
-</div>
-<div class="stat-card">
-<div class="stat-num" id="statTotalOpens">0</div>
-<div class="stat-lbl">Открытий</div>
-</div>
+<div class="stat-card"><div class="stat-num gold" id="statNewToday">0</div><div class="stat-lbl">Новых за сегодня</div></div>
+<div class="stat-card"><div class="stat-num" id="statActive24h">0</div><div class="stat-lbl">Заходили за 24 ч</div></div>
+<div class="stat-card"><div class="stat-num" id="statUniqueTotal">0</div><div class="stat-lbl">Уник. всего</div></div>
+<div class="stat-card"><div class="stat-num" id="statTotalOpens">0</div><div class="stat-lbl">Открытий</div></div>
 </div>
 <div class="stats-note" id="statsAuthorsSummary">Вошли через Google для публикаций: 0 чел.</div>
-<div class="field">
-<label id="authorsCountLabel">Кто писал в радар (0 авторов)</label>
-<div class="author-list" id="authorsList"></div>
-</div>
+<div class="field"><label id="authorsCountLabel">Кто писал в радар (0 авторов)</label><div class="author-list" id="authorsList"></div></div>
 <button class="btn-secondary" style="width:100%" onclick="closeModal('statsModal')">Закрыть</button>
 </div>
 </div>
-
 <div class="modal-backdrop" id="roadReportModal">
 <div class="modal">
 <h3>Как прошла поездка по трассе?</h3>
-<div class="field">
-<label>Направление трассы</label>
-<select id="rrRoute"></select>
-</div>
+<div class="field"><label>Направление трассы</label><select id="rrRoute"></select></div>
 <div class="field">
 <label>Обстановка на дороге</label>
 <select id="rrCondition" onchange="toggleCustomRoadCondition()">
@@ -724,26 +539,16 @@ body.is-admin .admin-only { display: inline-flex; }
 <option value="✅ Дорога чистая / Проезд свободный">✅ Дорога чистая / Проезд свободный</option>
 <option value="__custom__">✏️ Другое (своя причина)</option>
 </select>
-<div class="extra-box" id="rrCustomCondBox">
-<input type="text" id="rrCustomCond" maxlength="100" />
+<div class="extra-box" id="rrCustomCondBox"><input type="text" id="rrCustomCond" maxlength="100" /></div>
 </div>
-</div>
-<div class="field">
-<label>Комментарий водителям (до 20 000 символов)</label>
-<textarea id="rrNote" maxlength="20000"></textarea>
-</div>
+<div class="field"><label>Комментарий водителям (до 20 000 символов)</label><textarea id="rrNote" maxlength="20000"></textarea></div>
 <div class="field">
 <label>Фото с дороги (необязательно)</label>
 <div class="photo-row">
-<label class="mini-btn" style="padding:7px 11px;font-size:12px">
-📷 Прикрепить фото
-<input type="file" id="rrPhotoInput" accept="image/*" style="display:none" onchange="handlePhotoSelect(event, 'rr')" />
-</label>
+<label class="mini-btn" style="padding:7px 11px;font-size:12px">📷 Прикрепить фото<input type="file" id="rrPhotoInput" accept="image/*" style="display:none" onchange="handlePhotoSelect(event, 'rr')" /></label>
 <button type="button" class="mini-btn danger" id="rrPhotoClearBtn" style="display:none" onclick="clearPhoto('rr')">Убрать фото</button>
 </div>
-<div class="photo-preview-wrap" id="rrPhotoPreviewWrap">
-<img id="rrPhotoPreview" class="photo-preview-img" src="" alt="Предпросмотр" />
-</div>
+<div class="photo-preview-wrap" id="rrPhotoPreviewWrap"><img id="rrPhotoPreview" class="photo-preview-img" src="" alt="Предпросмотр" /></div>
 </div>
 <div class="modal-actions">
 <button class="btn-secondary" onclick="closeModal('roadReportModal')">Отмена</button>
@@ -751,7 +556,6 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 </div>
 </div>
-
 <div class="modal-backdrop" id="reportModal">
 <div class="modal">
 <h3>Сообщить обстановку в районе</h3>
@@ -767,9 +571,7 @@ body.is-admin .admin-only { display: inline-flex; }
 <option value="Меновное">Меновное</option>
 <option value="__custom__">➕ Другой район / место (вписать свой)</option>
 </select>
-<div class="extra-box" id="repCustomDistrictBox">
-<input type="text" id="repCustomDistrict" maxlength="80" />
-</div>
+<div class="extra-box" id="repCustomDistrictBox"><input type="text" id="repCustomDistrict" maxlength="80" /></div>
 </div>
 <div class="field">
 <label>Что происходит?</label>
@@ -782,26 +584,16 @@ body.is-admin .admin-only { display: inline-flex; }
 <option value="✅ Всё спокойно / Чисто">✅ Всё спокойно / Чисто</option>
 <option value="__custom__">✏️ Другое (своя причина)</option>
 </select>
-<div class="extra-box" id="repCustomTypeBox">
-<input type="text" id="repCustomType" maxlength="100" />
+<div class="extra-box" id="repCustomTypeBox"><input type="text" id="repCustomType" maxlength="100" /></div>
 </div>
-</div>
-<div class="field">
-<label>Подробное сообщение по району (до 20 000 символов)</label>
-<textarea id="repNote" maxlength="20000"></textarea>
-</div>
+<div class="field"><label>Подробное сообщение по району (до 20 000 символов)</label><textarea id="repNote" maxlength="20000"></textarea></div>
 <div class="field">
 <label>Фото с места (ремонтные работы, гололёд и т.д.)</label>
 <div class="photo-row">
-<label class="mini-btn" style="padding:7px 11px;font-size:12px">
-📷 Прикрепить фото
-<input type="file" id="repPhotoInput" accept="image/*" style="display:none" onchange="handlePhotoSelect(event, 'rep')" />
-</label>
+<label class="mini-btn" style="padding:7px 11px;font-size:12px">📷 Прикрепить фото<input type="file" id="repPhotoInput" accept="image/*" style="display:none" onchange="handlePhotoSelect(event, 'rep')" /></label>
 <button type="button" class="mini-btn danger" id="repPhotoClearBtn" style="display:none" onclick="clearPhoto('rep')">Убрать фото</button>
 </div>
-<div class="photo-preview-wrap" id="repPhotoPreviewWrap">
-<img id="repPhotoPreview" class="photo-preview-img" src="" alt="Предпросмотр" />
-</div>
+<div class="photo-preview-wrap" id="repPhotoPreviewWrap"><img id="repPhotoPreview" class="photo-preview-img" src="" alt="Предпросмотр" /></div>
 </div>
 <div class="modal-actions">
 <button class="btn-secondary" onclick="closeModal('reportModal')">Отмена</button>
@@ -809,22 +601,12 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 </div>
 </div>
-
 <div class="modal-backdrop" id="serviceModal">
 <div class="modal">
 <h3>Добавить карточку службы (Витрина)</h3>
-<div class="field">
-<label>Название услуги</label>
-<input type="text" id="srvTitle" maxlength="100" />
-</div>
-<div class="field">
-<label>Описание услуги (до 20 000 символов)</label>
-<textarea id="srvDesc" maxlength="20000" style="min-height:80px"></textarea>
-</div>
-<div class="field">
-<label>Телефон (формат +77... или 112)</label>
-<input type="tel" id="srvPhone" maxlength="30" />
-</div>
+<div class="field"><label>Название услуги</label><input type="text" id="srvTitle" maxlength="100" /></div>
+<div class="field"><label>Описание услуги (до 20 000 символов)</label><textarea id="srvDesc" maxlength="20000" style="min-height:80px"></textarea></div>
+<div class="field"><label>Телефон (формат +77... или 112)</label><input type="tel" id="srvPhone" maxlength="30" /></div>
 <div class="field">
 <label>Выделение VIP (золотая карточка)</label>
 <select id="srvVip">
@@ -838,14 +620,10 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 </div>
 </div>
-
 <div class="modal-backdrop" id="roadModal">
 <div class="modal">
 <h3>Добавить направление трассы</h3>
-<div class="field">
-<label>Маршрут</label>
-<input type="text" id="roadName" maxlength="120" />
-</div>
+<div class="field"><label>Маршрут</label><input type="text" id="roadName" maxlength="120" /></div>
 <div class="field">
 <label>Статус</label>
 <select id="roadStatus">
@@ -854,31 +632,24 @@ body.is-admin .admin-only { display: inline-flex; }
 <option value="closed">Закрыто</option>
 </select>
 </div>
-<div class="field">
-<label>Комментарий по трассе (до 20 000 символов)</label>
-<textarea id="roadNote" maxlength="20000" style="min-height:85px"></textarea>
-</div>
+<div class="field"><label>Комментарий по трассе (до 20 000 символов)</label><textarea id="roadNote" maxlength="20000" style="min-height:85px"></textarea></div>
 <div class="modal-actions">
 <button class="btn-secondary" onclick="closeModal('roadModal')">Отмена</button>
 <button class="btn-primary" onclick="addRoad()">Добавить</button>
 </div>
 </div>
 </div>
-
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy, limit, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-
 const ADMIN_PIN = "202620272028";
 const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
-const APP_BUILD_VERSION = "2026-11-30-vitrine-v16";
-
+const APP_BUILD_VERSION = "2026-11-30-vitrine-v18";
 if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
   ["sat_radar_bulletins", "sat_radar_news", "sat_radar_services_v2", "sat_radar_roads_v2", "sat_radar_intercity", "sat_radar_road_reports", "sat_radar_feed", "sat_radar_vitrine"].forEach(k => localStorage.removeItem(k));
   localStorage.setItem("sat_radar_build_ver", APP_BUILD_VERSION);
 }
-
 const firebaseConfig = {
   apiKey: "AIzaSyBMunbPJA6-ahngY2vLSKL9DZOLhacNIcE",
   authDomain: "sat-radar-vko.firebaseapp.com",
@@ -888,13 +659,11 @@ const firebaseConfig = {
   appId: "1:1039940228125:web:183c553be8de89c5e9e2f4",
   measurementId: "G-M217G7H1RB"
 };
-
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
 provider.setCustomParameters({ prompt: "select_account" });
 const db = getFirestore(app);
-
 const bulletinsCol = collection(db, "radar_bulletins");
 const newsCol = collection(db, "radar_news");
 const servicesCol = collection(db, "radar_services");
@@ -907,7 +676,6 @@ const authorsCol = collection(db, "radar_authors");
 const bannedCol = collection(db, "radar_banned");
 const supportCol = collection(db, "radar_support");
 const intercityCol = collection(db, "radar_intercity");
-
 const BASE_DISTRICTS = ["Все", "КШТ", "Центр", "Защита", "Согра", "Пристань / Стрелка", "Аблакетка", "Меновное"];
 let selectedDistrict = "Все";
 let activeRadarTab = "roads";
@@ -922,17 +690,12 @@ let authorsList = [];
 let supportRequests = [];
 let roadsLastUpdatedTs = Number(localStorage.getItem("sat_radar_roads_ts") || Date.now());
 let myPostIds = new Set(JSON.parse(localStorage.getItem("sat_radar_my_posts") || "[]"));
-
 const defaultClosureStatus = { schools: "🟢 Школы (1–11 классы): занятия в штатном режиме", collegesUni: "🟢 Колледжи и вузы: занятия по расписанию", updatedLabel: "30 ноября 2026", updatedAt: Date.now() };
 let closureStatus = JSON.parse(localStorage.getItem("sat_radar_closures")) || { ...defaultClosureStatus };
-
 const defaultJkhData = { status: "🟢 Крупных отключений света, воды и тепла в городе не объявлено", tariffLight: 22.0, tariffWater: 140.0, tariffGas: 45.0, urlLight: "https://besk.kz/", urlWater: "https://ukg-vodokanal.kz/", urlHeat: "https://ukteplo.kz/", urlGas: "https://www.aimaq.kz/" };
 let jkhData = JSON.parse(localStorage.getItem("sat_radar_jkh")) || { ...defaultJkhData };
 
-function withAdminKey(payload) {
-  return { ...payload, _key: ADMIN_PIN };
-}
-
+function withAdminKey(payload) { return { ...payload, _key: ADMIN_PIN }; }
 function isSafeUrl(url) {
   if (!url) return false;
   try {
@@ -942,7 +705,6 @@ function isSafeUrl(url) {
     return false;
   }
 }
-
 function renderJkhBlock() {
   const statusEl = document.getElementById("jkhStatusText");
   if (statusEl) statusEl.textContent = jkhData.status || defaultJkhData.status;
@@ -956,7 +718,6 @@ function renderJkhBlock() {
   if (gBtn) gBtn.href = jkhData.urlGas || defaultJkhData.urlGas;
   runJkhCalc();
 }
-
 window.toggleJkhDrawer = function() {
   const drawer = document.getElementById("jkhDrawer");
   const arrow = document.getElementById("jkhDrawerArrow");
@@ -964,7 +725,6 @@ window.toggleJkhDrawer = function() {
   const isOpen = drawer.classList.toggle("open");
   if (arrow) arrow.textContent = isOpen ? "▲" : "▼";
 };
-
 window.switchCalcMode = function(mode) {
   activeCalcMode = (mode === "water" || mode === "gas") ? mode : "light";
   document.getElementById("calcTabLight").classList.toggle("active", activeCalcMode === "light");
@@ -972,39 +732,23 @@ window.switchCalcMode = function(mode) {
   document.getElementById("calcTabGas").classList.toggle("active", activeCalcMode === "gas");
   runJkhCalc();
 };
-
 window.runJkhCalc = function() {
   const prevVal = parseFloat(document.getElementById("calcPrevInput")?.value);
   const currVal = parseFloat(document.getElementById("calcCurrInput")?.value);
   const resEl = document.getElementById("calcResultText");
   if (!resEl) return;
-  if (Number.isNaN(prevVal) || Number.isNaN(currVal)) {
-    resEl.textContent = "Введите показания «Было» и «Стало»";
-    return;
-  }
-  if (prevVal < 0 || currVal < 0) {
-    resEl.textContent = "Показания не могут быть отрицательными";
-    return;
-  }
-  if (currVal < prevVal) {
-    resEl.textContent = "Проверьте цифры: текущее показание меньше предыдущего";
-    return;
-  }
+  if (Number.isNaN(prevVal) || Number.isNaN(currVal)) { resEl.textContent = "Введите показания «Было» и «Стало»"; return; }
+  if (prevVal < 0 || currVal < 0) { resEl.textContent = "Показания не могут быть отрицательными"; return; }
+  if (currVal < prevVal) { resEl.textContent = "Проверьте цифры: текущее показание меньше предыдущего"; return; }
   const diff = Math.round((currVal - prevVal) * 100) / 100;
   let rate = Number(jkhData.tariffLight) || defaultJkhData.tariffLight;
   let unit = "кВт·ч";
-  if (activeCalcMode === "water") {
-    rate = Number(jkhData.tariffWater) || defaultJkhData.tariffWater;
-    unit = "м³";
-  } else if (activeCalcMode === "gas") {
-    rate = Number(jkhData.tariffGas) || defaultJkhData.tariffGas;
-    unit = "м³";
-  }
+  if (activeCalcMode === "water") { rate = Number(jkhData.tariffWater) || defaultJkhData.tariffWater; unit = "м³"; }
+  else if (activeCalcMode === "gas") { rate = Number(jkhData.tariffGas) || defaultJkhData.tariffGas; unit = "м³"; }
   const rawTotal = Math.round(diff * rate * 100) / 100;
   const formattedTotal = Number.isInteger(rawTotal) ? rawTotal.toLocaleString("ru-RU") : rawTotal.toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   resEl.textContent = `Расход: ${diff} ${unit} · ≈ ${formattedTotal} ₸ (тариф ${rate} ₸)`;
 };
-
 window.openJkhModal = function() {
   document.getElementById("jkhStatusInput").value = jkhData.status || defaultJkhData.status;
   document.getElementById("jkhTariffLightInput").value = jkhData.tariffLight ?? defaultJkhData.tariffLight;
@@ -1016,7 +760,6 @@ window.openJkhModal = function() {
   document.getElementById("jkhUrlGasInput").value = jkhData.urlGas || defaultJkhData.urlGas;
   document.getElementById("jkhModal").classList.add("open");
 };
-
 window.submitJkhSettings = async function() {
   const next = {
     status: document.getElementById("jkhStatusInput").value.trim() || defaultJkhData.status,
@@ -1040,52 +783,40 @@ window.submitJkhSettings = async function() {
     showToast("Сохранено локально");
   }
 };
-
 function rememberMyPost(docId) {
   if (!docId) return;
   myPostIds.add(docId);
   localStorage.setItem("sat_radar_my_posts", JSON.stringify([...myPostIds].slice(-100)));
 }
-
 function isMyPost(item) {
   if (isAdminMode()) return true;
   if (currentUser && item.uid && item.uid === currentUser.uid) return true;
   return myPostIds.has(item.id);
 }
-
-function isAdminMode() {
-  return document.body.classList.contains("is-admin");
-}
-
+function isAdminMode() { return document.body.classList.contains("is-admin"); }
 function getTodayKey() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
-
 function formatClockTime(ts) {
   if (!ts) return "";
   const d = new Date(Number(ts));
   if (Number.isNaN(d.getTime())) return "";
   return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 }
-
 function renderRoadsUpdatedLabel() {
   const el = document.getElementById("roadsUpdated");
   if (!el) return;
   const t = formatClockTime(roadsLastUpdatedTs);
   el.textContent = t ? `Сводка от ${t} · Сверка по 1403 / QAJ` : "Сводка 1403 / QAJ · Проверяйте перед выездом";
 }
-
 async function markRoadsUpdated() {
   const nowTs = Date.now();
   roadsLastUpdatedTs = nowTs;
   localStorage.setItem("sat_radar_roads_ts", String(nowTs));
   renderRoadsUpdatedLabel();
-  try {
-    await setDoc(doc(db, "radar_meta", "roads_status"), withAdminKey({ updatedAt: nowTs }), { merge: true });
-  } catch (e) {}
+  try { await setDoc(doc(db, "radar_meta", "roads_status"), withAdminKey({ updatedAt: nowTs }), { merge: true }); } catch (e) {}
 }
-
 function renderClosures() {
   const box = document.getElementById("closuresCard");
   if (!box) return;
@@ -1093,27 +824,14 @@ function renderClosures() {
   const collegesUniText = closureStatus.collegesUni || defaultClosureStatus.collegesUni;
   const timeClock = formatClockTime(closureStatus.updatedAt);
   const updatedText = closureStatus.updatedLabel ? `Обновлено: ${closureStatus.updatedLabel}${timeClock ? ` · ${timeClock}` : ""}` : (timeClock ? `Обновлено в ${timeClock}` : "Справочно по официальным каналам");
-  box.innerHTML = `
-    <div class="closure-status-box">
-      <div class="closure-line">${escapeHtml(schoolsText)}</div>
-      <div class="closure-line">${escapeHtml(collegesUniText)}</div>
-      <div class="closure-meta">${escapeHtml(updatedText)}</div>
-    </div>
-    <ul class="closure-notes">
-      <li><strong>Школы (1–11 кл.) и колледжи (1–2 курсы):</strong> сводки публикуют Управление образования ВКО и Отдел образования г. Усть-Каменогорска (1 смена — в 06:15–06:45, 2 смена — в 11:15–11:45).</li>
-      <li><strong>Старшие курсы колледжей и вузы (ВКТУ, ВКУ, КАСУ и др.):</strong> решение принимает администрация каждого учебного заведения самостоятельно — сверяйтесь с деканатом и официальными каналами вуза.</li>
-    </ul>
-    <div class="closure-soft-note">Здесь собраны оперативные сводки из открытых официальных источников, чтобы не искать всё по разным страницам. Данные могут приходить с задержкой, а окончательное решение остаётся за управлением образования, вузами, администрацией и родителями.</div>
-  `;
+  box.innerHTML = `<div class="closure-status-box"><div class="closure-line">${formatRichText(schoolsText)}</div><div class="closure-line">${formatRichText(collegesUniText)}</div><div class="closure-meta">${escapeHtml(updatedText)}</div></div><ul class="closure-notes"><li><strong>Школы (1–11 кл.) и колледжи (1–2 курсы):</strong> сводки публикуют Управление образования ВКО и Отдел образования г. Усть-Каменогорска (1 смена — в 06:15–06:45, 2 смена — в 11:15–11:45).</li><li><strong>Старшие курсы колледжей и вузы (ВКТУ, ВКУ, КАСУ и др.):</strong> решение принимает администрация каждого учебного заведения самостоятельно — сверяйтесь с деканатом и официальными каналами вуза.</li></ul><div class="closure-soft-note">Здесь собраны оперативные сводки из открытых официальных источников, чтобы не искать всё по разным страницам. Данные могут приходить с задержкой, а окончательное решение остаётся за управлением образования, вузами, администрацией и родителями.</div>`;
 }
-
 window.openClosureModal = function() {
   document.getElementById("closureSchoolsInput").value = closureStatus.schools || defaultClosureStatus.schools;
   document.getElementById("closureCollegesUniInput").value = closureStatus.collegesUni || defaultClosureStatus.collegesUni;
   document.getElementById("closureUpdatedLabelInput").value = closureStatus.updatedLabel || "";
   document.getElementById("closureModal").classList.add("open");
 };
-
 window.submitClosureStatus = async function() {
   const schools = document.getElementById("closureSchoolsInput").value.trim() || defaultClosureStatus.schools;
   const collegesUni = document.getElementById("closureCollegesUniInput").value.trim() || defaultClosureStatus.collegesUni;
@@ -1131,7 +849,6 @@ window.submitClosureStatus = async function() {
     showToast("Сохранено локально");
   }
 };
-
 async function trackVisit() {
   let visitorId = localStorage.getItem("sat_radar_vid");
   let firstVisitDate = localStorage.getItem("sat_radar_first_date");
@@ -1156,12 +873,10 @@ async function trackVisit() {
     }, { merge: true });
   } catch (e) {}
 }
-
 window.dismissAuthPrompt = function() {
   sessionStorage.setItem("sat_radar_auth_prompt_seen", "1");
   closeModal("authModal");
 };
-
 function scheduleSoftAuthPrompt() {
   setTimeout(() => {
     if (!authStateResolved) return;
@@ -1174,7 +889,6 @@ function scheduleSoftAuthPrompt() {
     document.getElementById("authModal").classList.add("open");
   }, 2500);
 }
-
 onAuthStateChanged(auth, async (user) => {
   authStateResolved = true;
   currentUser = user;
@@ -1191,11 +905,7 @@ onAuthStateChanged(auth, async (user) => {
         lastActive: Date.now()
       }, { merge: true });
     } catch (e) {}
-    if (pendingActionAfterLogin) {
-      const fn = pendingActionAfterLogin;
-      pendingActionAfterLogin = null;
-      fn();
-    }
+    if (pendingActionAfterLogin) { const fn = pendingActionAfterLogin; pendingActionAfterLogin = null; fn(); }
   } else {
     pill.textContent = "Войти";
     pill.title = "Войти через Google";
@@ -1203,9 +913,7 @@ onAuthStateChanged(auth, async (user) => {
   renderRoadReports();
   renderFeed();
 });
-
 scheduleSoftAuthPrompt();
-
 window.loginWithGoogle = async function() {
   try {
     await signInWithPopup(auth, provider);
@@ -1215,7 +923,6 @@ window.loginWithGoogle = async function() {
     showToast("Не удалось войти через Google. Откройте в Chrome");
   }
 };
-
 window.handleUserPillClick = function() {
   if (!currentUser) {
     document.getElementById("authModalTitle").textContent = "Войдите через Google в один клик";
@@ -1227,21 +934,16 @@ window.handleUserPillClick = function() {
   document.getElementById("accUserEmail").textContent = currentUser.email || "";
   document.getElementById("accountModal").classList.add("open");
 };
-
 window.confirmSignOut = async function() {
   closeModal("accountModal");
   if (!currentUser) return;
   await signOut(auth);
   showToast("Вы вышли из аккаунта");
 };
-
 function requireGoogleAuth(nextAction) {
   if (isAdminMode()) { nextAction(); return; }
   if (currentUser) {
-    if (bannedUids.has(currentUser.uid)) {
-      showToast("Действие для этого аккаунта ограничено");
-      return;
-    }
+    if (bannedUids.has(currentUser.uid)) { showToast("Действие для этого аккаунта ограничено"); return; }
     nextAction();
   } else {
     pendingActionAfterLogin = nextAction;
@@ -1250,16 +952,13 @@ function requireGoogleAuth(nextAction) {
     document.getElementById("authModal").classList.add("open");
   }
 }
-
 const defaultBulletins = [
   { id: "bul-2026-11-28-evening", priority: "urgent", title: "Официальные данные РГП «Казгидромет» · г. Оскемен (28 ноября, вечер)", body: "• Погода: облачно, осадки (дождь, снег), гололёд, низовая метель.\n• Температура воздуха: понижение с 0…+2 °C до -5…-7 °C, на дорогах гололедица.\n• Ветер (штормовое предупреждение): юго-западный с порывами 15–20 м/с (днём временами 23–28 м/с).\n• Воздух (НМУ): предупреждения о неблагоприятных метеоусловиях (НМУ) по г. Оскемен не объявлено.", photo: "", createdAt: Date.now(), updatedAt: Date.now() }
 ];
-
 const defaultServices = [
   { id: "srv-112", title: "112 · Служба спасения", desc: "Экстренная помощь на трассах ВКО и в городе (бесплатно)", phone: "112", vip: false, order: 1 },
   { id: "srv-109", title: "109 · iKomek Оскемен", desc: "Единый контакт-центр: свет, вода, дороги, ЖКХ города", phone: "109", vip: false, order: 2 }
 ];
-
 const defaultRoads = [
   { id: "ridder", order: 1, name: "Оскемен — Риддер", status: "open", note: "Движение по трассе открыто для всех видов транспорта (утреннее ограничение для грузовых и автобусов на участке Белоусовка — Риддер снято). Местами сохраняются снежный накат и гололёд — соблюдайте дистанцию." },
   { id: "altai", order: 2, name: "Оскемен — Алтай / Бухтарма", status: "open", note: "Проезд по направлению открыт для всех видов транспорта. На Осиновском перевале сохраняются снежный накат, низовая метель и гололёд — будьте внимательны на подъёмах и спусках." },
@@ -1270,7 +969,6 @@ const defaultRoads = [
   { id: "astana", order: 7, name: "Оскемен — Семей — Павлодар — Астана", status: "open", note: "Магистраль открыта для всех видов транспорта. Местами скользко и порывистый ветер." },
   { id: "almaty", order: 8, name: "Оскемен — Калбатау — Аягоз — Алматы", status: "open", note: "Проезд по направлению открыт для всех видов транспорта. Местами гололёд и сильный боковой ветер." }
 ];
-
 const defaultIntercityRoutes = [
   { id: "bus-belousovka", order: 1, route: "Оскемен — Белоусовка", times: "06:30, 08:10, 09:15, 10:40, 12:20, 14:05, 15:00, 16:15, 17:20, 18:20, 20:30", duration: "~50 мин", note: "Справочно по autovokzal.kz • уточнять в кассе / ул. Мызы" },
   { id: "bus-ridder", order: 2, route: "Оскемен — Риддер", times: "07:30, 10:30, 13:00, 15:00, 16:30, 18:00", duration: "~3 ч", note: "Справочно по autovokzal.kz • уточнять в кассе" },
@@ -1291,9 +989,7 @@ const defaultIntercityRoutes = [
   { id: "bus-novosibirsk", order: 17, route: "Оскемен — Новосибирск (ч/з Змеиногорск)", times: "16:00, 18:30", duration: "~16 ч", note: "Справочно по autovokzal.kz • уточнять в кассе" },
   { id: "bus-omsk", order: 18, route: "Оскемен — Омск", times: "09:45", duration: "~20 ч 15 мин", note: "Сб, пн • справочно по autovokzal.kz" }
 ];
-
 const LEGACY_ROAD_IDS = ["samarskoe", "semey", "ayagoz", "katon", "glubokoe"];
-
 let bulletins = JSON.parse(localStorage.getItem("sat_radar_bulletins")) || defaultBulletins;
 let projectNews = JSON.parse(localStorage.getItem("sat_radar_news")) || [];
 let services = JSON.parse(localStorage.getItem("sat_radar_services_v2")) || defaultServices;
@@ -1311,7 +1007,6 @@ function sortBusRoutes(arr) {
     return Number(b.createdAt || 0) - Number(a.createdAt || 0);
   });
 }
-
 intercityRoutes = sortBusRoutes(intercityRoutes);
 
 window.switchRadarTab = function(tabName) {
@@ -1323,17 +1018,13 @@ window.switchRadarTab = function(tabName) {
   document.getElementById("radarBusPane").style.display = isBus ? "block" : "none";
   if (isBus) renderBusSchedule();
 };
-
 function getAllDistricts() {
   const extra = [];
   feed.forEach(item => {
-    if (item.district && !BASE_DISTRICTS.includes(item.district) && !extra.includes(item.district)) {
-      extra.push(item.district);
-    }
+    if (item.district && !BASE_DISTRICTS.includes(item.district) && !extra.includes(item.district)) extra.push(item.district);
   });
   return [...BASE_DISTRICTS, ...extra];
 }
-
 function saveCache() {
   try {
     localStorage.setItem("sat_radar_bulletins", JSON.stringify(bulletins.slice(0, 10)));
@@ -1346,14 +1037,12 @@ function saveCache() {
     localStorage.setItem("sat_radar_feed", JSON.stringify(feed.slice(0, 20)));
   } catch (e) {}
 }
-
 function showToast(msg) {
   const t = document.getElementById("toast");
   t.textContent = msg;
   t.style.display = "block";
   setTimeout(() => { t.style.display = "none"; }, 2500);
 }
-
 function formatRelativeTime(ts) {
   if (!ts) return "Только что";
   const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
@@ -1364,7 +1053,6 @@ function formatRelativeTime(ts) {
   if (hours < 24) return `${hours} ч назад`;
   return "Сегодня";
 }
-
 function compressImage(file, maxWidth = 800, quality = 0.65) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -1386,16 +1074,12 @@ function compressImage(file, maxWidth = 800, quality = 0.65) {
     reader.readAsDataURL(file);
   });
 }
-
 window.handlePhotoSelect = async function(event, prefix) {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
   try {
     const dataUrl = await compressImage(file);
-    if (dataUrl.length > 750000) {
-      showToast("Фото слишком большое, выберите другое");
-      return;
-    }
+    if (dataUrl.length > 750000) { showToast("Фото слишком большое, выберите другое"); return; }
     pendingPhotos[prefix] = dataUrl;
     document.getElementById(`${prefix}PhotoPreview`).src = dataUrl;
     document.getElementById(`${prefix}PhotoPreviewWrap`).classList.add("show");
@@ -1404,7 +1088,6 @@ window.handlePhotoSelect = async function(event, prefix) {
     showToast("Не удалось обработать фото");
   }
 };
-
 window.clearPhoto = function(prefix) {
   pendingPhotos[prefix] = "";
   const input = document.getElementById(`${prefix}PhotoInput`);
@@ -1413,16 +1096,12 @@ window.clearPhoto = function(prefix) {
   document.getElementById(`${prefix}PhotoPreviewWrap`).classList.remove("show");
   document.getElementById(`${prefix}PhotoClearBtn`).style.display = "none";
 };
-
 window.openLightbox = function(src) {
   if (!src) return;
   document.getElementById("lightboxImg").src = src;
   document.getElementById("lightbox").classList.add("open");
 };
-
-window.closeLightbox = function() {
-  document.getElementById("lightbox").classList.remove("open");
-};
+window.closeLightbox = function() { document.getElementById("lightbox").classList.remove("open"); };
 
 function renderVitrine() {
   const head = document.getElementById("vitrineSectionHead");
@@ -1432,33 +1111,17 @@ function renderVitrine() {
   const hasItems = Array.isArray(vitrineItems) && vitrineItems.length > 0;
   head.style.display = (hasItems || isAdminMode()) ? "flex" : "none";
   if (!hasItems) return;
-
   vitrineItems.forEach(item => {
     const timeStr = formatClockTime(item.updatedAt || item.createdAt);
     const photoHtml = item.photo ? `<img class="vitrine-brand-img" src="${item.photo}" alt="${escapeHtml(item.title || "Бренд")}" onclick="openLightbox(this.src)" />` : "";
     const safeUrl = isSafeUrl(item.linkUrl) ? item.linkUrl.trim() : "";
     const linkBtnHtml = safeUrl ? `<a class="vitrine-link-btn" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.linkLabel || "Открыть")} ↗</a>` : "";
-
     const card = document.createElement("div");
     card.className = "vitrine-card";
-    card.innerHTML = `
-      <div class="vitrine-head">
-        <span class="vitrine-badge">${escapeHtml(item.badge || "Городское место")}</span>
-        <span class="bulletin-time">${timeStr ? `Обновлено в ${timeStr}` : formatRelativeTime(item.createdAt)}</span>
-      </div>
-      ${item.title ? `<div class="vitrine-title">${escapeHtml(item.title)}</div>` : ""}
-      ${photoHtml}
-      <div class="vitrine-desc">${escapeHtml(item.description || "")}</div>
-      ${linkBtnHtml}
-      <div class="item-actions admin-only">
-        <button class="mini-btn" onclick="editVitrineItem('${item.id}')">Изменить</button>
-        <button class="mini-btn danger" onclick="deleteVitrineItem('${item.id}')">Удалить</button>
-      </div>
-    `;
+    card.innerHTML = `<div class="vitrine-head"><span class="vitrine-badge">${escapeHtml(item.badge || "Городское место")}</span><span class="bulletin-time">${timeStr ? `Обновлено в ${timeStr}` : formatRelativeTime(item.createdAt)}</span></div>${item.title ? `<div class="vitrine-title">${escapeHtml(item.title)}</div>` : ""}${photoHtml}<div class="vitrine-desc">${formatRichText(item.description || "")}</div>${linkBtnHtml}<div class="item-actions admin-only"><button class="mini-btn" onclick="editVitrineItem('${item.id}')">Изменить</button><button class="mini-btn danger" onclick="deleteVitrineItem('${item.id}')">Удалить</button></div>`;
     box.appendChild(card);
   });
 }
-
 window.openVitrineModal = function() {
   document.getElementById("vitrineEditId").value = "";
   document.getElementById("vitrineModalHeading").textContent = "Добавить запись в Витрину города";
@@ -1470,7 +1133,6 @@ window.openVitrineModal = function() {
   clearPhoto("vitrine");
   document.getElementById("vitrineModal").classList.add("open");
 };
-
 window.editVitrineItem = function(id) {
   const item = vitrineItems.find(x => x.id === id);
   if (!item) return;
@@ -1490,7 +1152,6 @@ window.editVitrineItem = function(id) {
   }
   document.getElementById("vitrineModal").classList.add("open");
 };
-
 window.submitVitrineItem = async function() {
   const editId = document.getElementById("vitrineEditId").value;
   const badge = document.getElementById("vitrineBadge").value.trim() || "Городское место";
@@ -1499,59 +1160,36 @@ window.submitVitrineItem = async function() {
   const linkLabel = document.getElementById("vitrineLinkLabel").value.trim();
   const linkUrl = document.getElementById("vitrineLinkUrl").value.trim();
   const photo = pendingPhotos.vitrine || "";
-
-  if (!title && !description && !photo) {
-    showToast("Заполните название, описание или загрузите фото бренда");
-    return;
-  }
-
+  if (!title && !description && !photo) { showToast("Заполните название, описание или загрузите фото бренда"); return; }
   const nowTs = Date.now();
   closeModal("vitrineModal");
   clearPhoto("vitrine");
-
   if (editId) {
     const patch = { badge, title, description, linkLabel, linkUrl, photo, updatedAt: nowTs };
     vitrineItems = vitrineItems.map(x => x.id === editId ? { ...x, ...patch } : x);
     saveCache();
     renderVitrine();
-    try {
-      await setDoc(doc(db, "radar_vitrine", editId), withAdminKey(patch), { merge: true });
-      showToast("Карточка витрины обновлена");
-    } catch (e) {
-      showToast("Сохранено локально");
-    }
+    try { await setDoc(doc(db, "radar_vitrine", editId), withAdminKey(patch), { merge: true }); showToast("Карточка витрины обновлена"); } catch (e) { showToast("Сохранено локально"); }
   } else {
     const newId = "vit-" + Date.now();
     const obj = { id: newId, badge, title, description, linkLabel, linkUrl, photo, createdAt: nowTs, updatedAt: nowTs };
     vitrineItems = [obj, ...vitrineItems];
     saveCache();
     renderVitrine();
-    try {
-      await setDoc(doc(db, "radar_vitrine", newId), withAdminKey(obj));
-      showToast("Добавлено в Витрину города");
-    } catch (e) {
-      showToast("Сохранено локально");
-    }
+    try { await setDoc(doc(db, "radar_vitrine", newId), withAdminKey(obj)); showToast("Добавлено в Витрину города"); } catch (e) { showToast("Сохранено локально"); }
   }
 };
-
 window.deleteVitrineItem = async function(id) {
   vitrineItems = vitrineItems.filter(x => x.id !== id);
   saveCache();
   renderVitrine();
-  try {
-    await deleteDoc(doc(db, "radar_vitrine", id));
-    showToast("Карточка удалена из витрины");
-  } catch (e) {}
+  try { await deleteDoc(doc(db, "radar_vitrine", id)); showToast("Карточка удалена из витрины"); } catch (e) {}
 };
 
 function renderBulletins() {
   const box = document.getElementById("adminBulletinsList");
   box.innerHTML = "";
-  if (!bulletins || bulletins.length === 0) {
-    box.classList.remove("has-items");
-    return;
-  }
+  if (!bulletins || bulletins.length === 0) { box.classList.remove("has-items"); return; }
   box.classList.add("has-items");
   bulletins.forEach(b => {
     const isUrgent = b.priority === "urgent";
@@ -1559,123 +1197,54 @@ function renderBulletins() {
     const photoHtml = b.photo ? `<img class="post-photo" src="${b.photo}" alt="Фото сводки" onclick="openLightbox(this.src)" />` : "";
     const card = document.createElement("div");
     card.className = "bulletin-card" + (isUrgent ? " urgent" : "");
-    card.innerHTML = `
-      <div class="bulletin-head">
-        <span class="bulletin-badge">${isUrgent ? "⚠️ Сводка · Админ SÄT" : "📢 Сводка · Админ SÄT"}</span>
-        <span class="bulletin-time">${timeStr ? `Обновлено в ${timeStr}` : formatRelativeTime(b.createdAt)}</span>
-      </div>
-      ${b.title ? `<div class="bulletin-title">${escapeHtml(b.title)}</div>` : ""}
-      <div class="bulletin-body">${escapeHtml(b.body || "")}</div>
-      ${photoHtml}
-      <div class="item-actions admin-only">
-        <button class="mini-btn" onclick="editBulletin('${b.id}')">Изменить</button>
-        <button class="mini-btn danger" onclick="deleteBulletin('${b.id}')">Удалить сводку</button>
-      </div>
-    `;
+    card.innerHTML = `<div class="bulletin-head"><span class="bulletin-badge">${isUrgent ? "⚠️ Сводка · Админ SÄT" : "📢 Сводка · Админ SÄT"}</span><span class="bulletin-time">${timeStr ? `Обновлено в ${timeStr}` : formatRelativeTime(b.createdAt)}</span></div>${b.title ? `<div class="bulletin-title">${escapeHtml(b.title)}</div>` : ""}<div class="bulletin-body">${formatRichText(b.body || "")}</div>${photoHtml}<div class="item-actions admin-only"><button class="mini-btn" onclick="editBulletin('${b.id}')">Изменить</button><button class="mini-btn danger" onclick="deleteBulletin('${b.id}')">Удалить сводку</button></div>`;
     box.appendChild(card);
   });
 }
-
 function renderProjectNews() {
   const box = document.getElementById("projectNewsList");
   box.innerHTML = "";
-  if (!projectNews || projectNews.length === 0) {
-    box.classList.remove("has-items");
-    return;
-  }
+  if (!projectNews || projectNews.length === 0) { box.classList.remove("has-items"); return; }
   box.classList.add("has-items");
   projectNews.forEach(n => {
     const timeStr = formatClockTime(n.updatedAt || n.createdAt);
     const card = document.createElement("div");
     card.className = "news-card";
-    card.innerHTML = `
-      <div class="news-head">
-        <span class="news-badge">🚀 Новости SÄT · Планы</span>
-        <span class="bulletin-time">${timeStr ? `Обновлено в ${timeStr}` : formatRelativeTime(n.createdAt)}</span>
-      </div>
-      ${n.title ? `<div class="news-title">${escapeHtml(n.title)}</div>` : ""}
-      <div class="news-body">${escapeHtml(n.body || "")}</div>
-      <div class="item-actions admin-only">
-        <button class="mini-btn" onclick="editNews('${n.id}')">Изменить</button>
-        <button class="mini-btn danger" onclick="deleteNews('${n.id}')">Удалить новость</button>
-      </div>
-    `;
+    card.innerHTML = `<div class="news-head"><span class="news-badge">🚀 Новости SÄT · Планы</span><span class="bulletin-time">${timeStr ? `Обновлено в ${timeStr}` : formatRelativeTime(n.createdAt)}</span></div>${n.title ? `<div class="news-title">${escapeHtml(n.title)}</div>` : ""}<div class="news-body">${formatRichText(n.body || "")}</div><div class="item-actions admin-only"><button class="mini-btn" onclick="editNews('${n.id}')">Изменить</button><button class="mini-btn danger" onclick="deleteNews('${n.id}')">Удалить новость</button></div>`;
     box.appendChild(card);
   });
 }
-
 function renderServices() {
   const box = document.getElementById("servicesList");
   box.innerHTML = "";
   const promo = document.createElement("div");
   promo.className = "service-card promo-slot";
-  promo.innerHTML = `
-    <div>
-      <span class="service-tag" style="color:var(--accent)">Для бизнеса ВКО</span>
-      <h3>Разместите свою службу</h3>
-      <p>Отогрев авто, эвакуатор, шиномонтаж, СТО или доставка — ваш номер увидят водители и жители города.</p>
-    </div>
-    <button class="btn-call" onclick="openSupportRequestModal('Размещение службы на витрине')">+ Подать заявку</button>
-  `;
+  promo.innerHTML = `<div><span class="service-tag" style="color:var(--accent)">Для бизнеса ВКО</span><h3>Разместите свою службу</h3><p>Отогрев авто, эвакуатор, шиномонтаж, СТО или доставка — ваш номер увидят водители и жители города.</p></div><button class="btn-call" onclick="openSupportRequestModal('Размещение службы на витрине')">+ Подать заявку</button>`;
   box.appendChild(promo);
-
   services.forEach(s => {
     const el = document.createElement("div");
     el.className = "service-card" + (s.vip ? " vip" : "");
     const tagHtml = s.vip ? '<span class="service-tag">★ Партнёр SÄT</span>' : '<span class="service-tag" style="color:#34d399">Служба 24/7</span>';
-    el.innerHTML = `
-      <div>
-        ${tagHtml}
-        <h3>${escapeHtml(s.title)}</h3>
-        <p>${escapeHtml(s.desc)}</p>
-      </div>
-      <div>
-        <a class="btn-call" href="tel:${escapeHtml(s.phone)}">📞 Позвонить (${escapeHtml(s.phone)})</a>
-        <button class="mini-btn danger admin-only" style="margin-top:6px;width:100%;justify-content:center" onclick="deleteService('${s.id}')">Удалить</button>
-      </div>
-    `;
+    el.innerHTML = `<div>${tagHtml}<h3>${escapeHtml(s.title)}</h3><p>${formatRichText(s.desc)}</p></div><div><a class="btn-call" href="tel:${escapeHtml(s.phone)}">📞 Позвонить (${escapeHtml(s.phone)})</a><button class="mini-btn danger admin-only" style="margin-top:6px;width:100%;justify-content:center" onclick="deleteService('${s.id}')">Удалить</button></div>`;
     box.appendChild(el);
   });
 }
-
 function renderRoads() {
   const box = document.getElementById("roadsList");
   box.innerHTML = "";
   renderRoadsUpdatedLabel();
-  const map = {
-    open: { cls: "st-open", label: "Открыто" },
-    warn: { cls: "st-warn", label: "Ограничение" },
-    closed: { cls: "st-closed", label: "Закрыто" }
-  };
+  const map = { open: { cls: "st-open", label: "Открыто" }, warn: { cls: "st-warn", label: "Ограничение" }, closed: { cls: "st-closed", label: "Закрыто" } };
   roads.forEach(r => {
     const st = map[r.status] || map.open;
     const row = document.createElement("div");
     row.className = "road-item";
-    row.innerHTML = `
-      <div class="road-info">
-        <h4>${escapeHtml(r.name)}</h4>
-        <p>${escapeHtml(r.note)}</p>
-        <div class="admin-only" style="margin-top:6px;flex-wrap:wrap;gap:4px">
-          <button class="mini-btn" onclick="cycleRoad('${r.id}')">Статус</button>
-          <button class="mini-btn" onclick="editRoadNote('${r.id}')">Текст</button>
-          <button class="mini-btn danger" onclick="deleteRoad('${r.id}')">Удалить</button>
-        </div>
-      </div>
-      <span class="status-badge ${st.cls}">${st.label}</span>
-    `;
+    row.innerHTML = `<div class="road-info"><h4>${escapeHtml(r.name)}</h4><p>${formatRichText(r.note)}</p><div class="admin-only" style="margin-top:6px;flex-wrap:wrap;gap:4px"><button class="mini-btn" onclick="cycleRoad('${r.id}')">Статус</button><button class="mini-btn" onclick="editRoadNote('${r.id}')">Текст</button><button class="mini-btn danger" onclick="deleteRoad('${r.id}')">Удалить</button></div></div><span class="status-badge ${st.cls}">${st.label}</span>`;
     box.appendChild(row);
   });
 }
-
 function normalizeSearchText(str) {
-  return String(str || "")
-    .toLowerCase()
-    .replace(/ё/g, "е")
-    .replace(/[—–-]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+  return String(str || "").toLowerCase().replace(/ё/g, "е").replace(/[—–-]/g, " ").replace(/\s+/g, " ").trim();
 }
-
 window.renderBusSchedule = function() {
   const box = document.getElementById("busScheduleList");
   if (!box) return;
@@ -1685,10 +1254,7 @@ window.renderBusSchedule = function() {
   if (clearBtn) clearBtn.classList.toggle("show", rawVal.trim().length > 0);
   const q = normalizeSearchText(rawVal);
   const sorted = sortBusRoutes(intercityRoutes);
-  const list = q ? sorted.filter(item => {
-    const hay = normalizeSearchText(`${item.route || ""} ${item.note || ""} ${item.times || ""}`);
-    return hay.includes(q);
-  }) : sorted;
+  const list = q ? sorted.filter(item => normalizeSearchText(`${item.route || ""} ${item.note || ""} ${item.times || ""}`).includes(q)) : sorted;
   box.innerHTML = "";
   if (list.length === 0) {
     box.innerHTML = `<div class="bus-card"><div class="bus-note">Направление не найдено — уточните в справочной автовокзала (+7 7232 76-50-40).</div></div>`;
@@ -1697,37 +1263,18 @@ window.renderBusSchedule = function() {
   list.forEach(item => {
     const card = document.createElement("div");
     card.className = "bus-card";
-    card.innerHTML = `
-      <div class="bus-card-top">
-        <div class="bus-route-title">${escapeHtml(item.route)}</div>
-        ${item.duration ? `<span class="bus-duration">${escapeHtml(item.duration)}</span>` : ""}
-      </div>
-      <div class="bus-times">Отправление: ${escapeHtml(item.times || "Уточнять")}</div>
-      ${item.note ? `<div class="bus-note">${escapeHtml(item.note)}</div>` : ""}
-      <div class="item-actions admin-only">
-        <button class="mini-btn" onclick="editBusRoute('${item.id}')">Изменить рейс</button>
-        <button class="mini-btn danger" onclick="deleteBusRoute('${item.id}')">Удалить</button>
-      </div>
-    `;
+    card.innerHTML = `<div class="bus-card-top"><div class="bus-route-title">${escapeHtml(item.route)}</div>${item.duration ? `<span class="bus-duration">${escapeHtml(item.duration)}</span>` : ""}</div><div class="bus-times">Отправление: ${escapeHtml(item.times || "Уточнять")}</div>${item.note ? `<div class="bus-note">${escapeHtml(item.note)}</div>` : ""}<div class="item-actions admin-only"><button class="mini-btn" onclick="editBusRoute('${item.id}')">Изменить рейс</button><button class="mini-btn danger" onclick="deleteBusRoute('${item.id}')">Удалить</button></div>`;
     box.appendChild(card);
   });
 };
-
 const busSearchEl = document.getElementById("busSearchInput");
 const busClearEl = document.getElementById("busSearchClear");
 if (busSearchEl) {
-  ["input", "keyup", "change", "search"].forEach(evt => {
-    busSearchEl.addEventListener(evt, () => renderBusSchedule());
-  });
+  ["input", "keyup", "change", "search"].forEach(evt => busSearchEl.addEventListener(evt, () => renderBusSchedule()));
 }
 if (busClearEl && busSearchEl) {
-  busClearEl.addEventListener("click", () => {
-    busSearchEl.value = "";
-    renderBusSchedule();
-    busSearchEl.focus();
-  });
+  busClearEl.addEventListener("click", () => { busSearchEl.value = ""; renderBusSchedule(); busSearchEl.focus(); });
 }
-
 window.openBusModal = function() {
   document.getElementById("busEditId").value = "";
   document.getElementById("busModalHeading").textContent = "Добавить рейс автовокзала";
@@ -1737,7 +1284,6 @@ window.openBusModal = function() {
   document.getElementById("busNote").value = "Справочно • уточнять в кассе";
   document.getElementById("busModal").classList.add("open");
 };
-
 window.editBusRoute = function(id) {
   const item = intercityRoutes.find(x => x.id === id);
   if (!item) return;
@@ -1749,7 +1295,6 @@ window.editBusRoute = function(id) {
   document.getElementById("busNote").value = item.note || "";
   document.getElementById("busModal").classList.add("open");
 };
-
 window.submitBusRoute = async function() {
   const editId = document.getElementById("busEditId").value;
   const route = document.getElementById("busRoute").value.trim();
@@ -1762,23 +1307,16 @@ window.submitBusRoute = async function() {
     intercityRoutes = sortBusRoutes(intercityRoutes.map(x => x.id === editId ? { ...x, route, times, duration, note, updatedAt: Date.now() } : x));
     saveCache();
     renderBusSchedule();
-    try {
-      await setDoc(doc(db, "radar_intercity", editId), withAdminKey({ route, times, duration, note, updatedAt: Date.now() }), { merge: true });
-      showToast("Рейс обновлён у всех");
-    } catch (e) { showToast("Сохранено локально"); }
+    try { await setDoc(doc(db, "radar_intercity", editId), withAdminKey({ route, times, duration, note, updatedAt: Date.now() }), { merge: true }); showToast("Рейс обновлён у всех"); } catch (e) { showToast("Сохранено локально"); }
   } else {
     const newId = "bus-" + Date.now();
     const obj = { id: newId, order: 0, route, times, duration, note, createdAt: Date.now(), updatedAt: Date.now() };
     intercityRoutes = sortBusRoutes([obj, ...intercityRoutes]);
     saveCache();
     renderBusSchedule();
-    try {
-      await setDoc(doc(db, "radar_intercity", newId), withAdminKey(obj));
-      showToast("Рейс добавлен сверху у всех");
-    } catch (e) { showToast("Сохранено локально"); }
+    try { await setDoc(doc(db, "radar_intercity", newId), withAdminKey(obj)); showToast("Рейс добавлен сверху у всех"); } catch (e) { showToast("Сохранено локально"); }
   }
 };
-
 window.deleteBusRoute = async function(id) {
   intercityRoutes = intercityRoutes.filter(x => x.id !== id);
   saveCache();
@@ -1799,22 +1337,10 @@ function renderRoadReports() {
     const photoHtml = item.photo ? `<img class="card-photo" src="${item.photo}" alt="Фото с трассы" onclick="openLightbox(this.src)" />` : "";
     const el = document.createElement("div");
     el.className = "road-report-card" + ownerClass;
-    el.innerHTML = `
-      <div>
-        <div class="rr-route">${escapeHtml(item.route)}</div>
-        <div class="rr-cond">${escapeHtml(item.condition)}</div>
-        <p class="rr-text">${escapeHtml(item.note || "Без дополнительного комментария")}</p>
-        ${photoHtml}
-      </div>
-      <div class="rr-foot">
-        <span>${escapeHtml(author)} · ${escapeHtml(formatRelativeTime(item.createdAt))}</span>
-        <button class="mini-btn danger owner-only" onclick="deleteRoadReport('${item.id}')">Удалить</button>
-      </div>
-    `;
+    el.innerHTML = `<div><div class="rr-route">${escapeHtml(item.route)}</div><div class="rr-cond">${escapeHtml(item.condition)}</div><p class="rr-text">${formatRichText(item.note || "Без дополнительного комментария")}</p>${photoHtml}</div><div class="rr-foot"><span>${escapeHtml(author)} · ${escapeHtml(formatRelativeTime(item.createdAt))}</span><button class="mini-btn danger owner-only" onclick="deleteRoadReport('${item.id}')">Удалить</button></div>`;
     box.appendChild(el);
   });
 }
-
 function renderChips() {
   const box = document.getElementById("districtChips");
   box.innerHTML = "";
@@ -1828,7 +1354,6 @@ function renderChips() {
     box.appendChild(btn);
   });
 }
-
 function renderFeed() {
   const box = document.getElementById("feedList");
   box.innerHTML = "";
@@ -1845,22 +1370,10 @@ function renderFeed() {
     const photoHtml = item.photo ? `<img class="post-photo" src="${item.photo}" alt="Фото обстановки" onclick="openLightbox(this.src)" />` : "";
     const el = document.createElement("div");
     el.className = "feed-item" + ownerClass;
-    el.innerHTML = `
-      <div class="feed-top">
-        <span class="feed-tag">${escapeHtml(item.type)}</span>
-        <span class="feed-meta">${escapeHtml(item.district)} · ${escapeHtml(timeLabel)}</span>
-      </div>
-      ${author}
-      <p class="feed-text">${escapeHtml(item.note || "Без дополнительного комментария")}</p>
-      ${photoHtml}
-      <div class="item-actions">
-        <button class="mini-btn danger owner-only" onclick="deleteFeed('${item.id}')">Удалить свою отметку</button>
-      </div>
-    `;
+    el.innerHTML = `<div class="feed-top"><span class="feed-tag">${escapeHtml(item.type)}</span><span class="feed-meta">${escapeHtml(item.district)} · ${escapeHtml(timeLabel)}</span></div>${author}<p class="feed-text">${formatRichText(item.note || "Без дополнительного комментария")}</p>${photoHtml}<div class="item-actions"><button class="mini-btn danger owner-only" onclick="deleteFeed('${item.id}')">Удалить свою отметку</button></div>`;
     box.appendChild(el);
   });
 }
-
 function renderStatsModal() {
   const today = getTodayKey();
   const dayAgo = Date.now() - 24 * 60 * 60 * 1000;
@@ -1885,19 +1398,10 @@ function renderStatsModal() {
     const isBanned = bannedUids.has(a.uid);
     const row = document.createElement("div");
     row.className = "author-row";
-    row.innerHTML = `
-      <div class="author-info">
-        <strong>${escapeHtml(a.name || "Без имени")} ${isBanned ? "🚫" : ""}</strong>
-        <span>${escapeHtml(a.email || a.uid)} · Постов: ${postsCount}</span>
-      </div>
-      <button class="mini-btn ${isBanned ? "" : "danger"}" onclick="toggleBanAuthor('${a.uid}')">
-        ${isBanned ? "Разблокировать" : "Блок"}
-      </button>
-    `;
+    row.innerHTML = `<div class="author-info"><strong>${escapeHtml(a.name || "Без имени")} ${isBanned ? "🚫" : ""}</strong><span>${escapeHtml(a.email || a.uid)} · Постов: ${postsCount}</span></div><button class="mini-btn ${isBanned ? "" : "danger"}" onclick="toggleBanAuthor('${a.uid}')">${isBanned ? "Разблокировать" : "Блок"}</button>`;
     box.appendChild(row);
   });
 }
-
 function renderAdminSupportModal() {
   const btn = document.getElementById("adminSupportBtn");
   if (btn) btn.textContent = `Заявки (${supportRequests.length})`;
@@ -1912,22 +1416,10 @@ function renderAdminSupportModal() {
     const contactInfo = [req.email, req.contact].filter(Boolean).join(" · ") || "через Google";
     const row = document.createElement("div");
     row.className = "author-row";
-    row.innerHTML = `
-      <div class="author-info">
-        <strong>${escapeHtml(req.topic || "Обращение")} · ${escapeHtml(formatRelativeTime(req.createdAt))}</strong>
-        <span>От: ${escapeHtml(req.name || "Пользователь Google")} (${escapeHtml(contactInfo)})</span>
-        <span style="color:#f1f5f9;margin-top:4px;white-space:pre-line;overflow-wrap:anywhere">${escapeHtml(req.message || "")}</span>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:5px">
-        ${req.contact ? `<a class="mini-btn" href="tel:${escapeHtml(req.contact)}">Позвонить</a>` : ""}
-        ${req.email ? `<a class="mini-btn accent" href="mailto:${escapeHtml(req.email)}">Email</a>` : ""}
-        <button class="mini-btn danger" onclick="deleteSupportRequest('${req.id}')">Удалить</button>
-      </div>
-    `;
+    row.innerHTML = `<div class="author-info"><strong>${escapeHtml(req.topic || "Обращение")} · ${escapeHtml(formatRelativeTime(req.createdAt))}</strong><span>От: ${escapeHtml(req.name || "Пользователь Google")} (${escapeHtml(contactInfo)})</span><span style="color:#f1f5f9;margin-top:4px;white-space:pre-line;overflow-wrap:anywhere">${formatRichText(req.message || "")}</span></div><div style="display:flex;flex-direction:column;gap:5px">${req.contact ? `<a class="mini-btn" href="tel:${escapeHtml(req.contact)}">Позвонить</a>` : ""}${req.email ? `<a class="mini-btn accent" href="mailto:${escapeHtml(req.email)}">Email</a>` : ""}<button class="mini-btn danger" onclick="deleteSupportRequest('${req.id}')">Удалить</button></div>`;
     box.appendChild(row);
   });
 }
-
 window.openNewsModal = function() {
   document.getElementById("newsEditId").value = "";
   document.getElementById("newsModalHeading").textContent = "Новость / Планы развития SÄT";
@@ -1935,7 +1427,6 @@ window.openNewsModal = function() {
   document.getElementById("newsBody").value = "";
   document.getElementById("newsModal").classList.add("open");
 };
-
 window.editNews = function(id) {
   const n = projectNews.find(x => x.id === id);
   if (!n) return;
@@ -1945,7 +1436,6 @@ window.editNews = function(id) {
   document.getElementById("newsBody").value = n.body || "";
   document.getElementById("newsModal").classList.add("open");
 };
-
 window.submitNews = async function() {
   const editId = document.getElementById("newsEditId").value;
   const title = document.getElementById("newsTitle").value.trim();
@@ -1961,16 +1451,16 @@ window.submitNews = async function() {
       await addDoc(newsCol, withAdminKey({ title, body, createdAt: nowTs, updatedAt: nowTs }));
       showToast("Новость / планы опубликованы");
     }
-  } catch (e) { showToast("Ошибка сохранения новости в базу"); }
+  } catch (e) {
+    showToast("Ошибка сохранения новости в базу");
+  }
 };
-
 window.deleteNews = async function(id) {
   projectNews = projectNews.filter(n => n.id !== id);
   saveCache();
   renderProjectNews();
   try { await deleteDoc(doc(db, "radar_news", id)); showToast("Новость удалена"); } catch (e) {}
 };
-
 window.openBulletinModal = function() {
   document.getElementById("bulEditId").value = "";
   document.getElementById("bulletinModalHeading").textContent = "Новая официальная сводка от Админа SÄT";
@@ -1980,7 +1470,6 @@ window.openBulletinModal = function() {
   clearPhoto("bul");
   document.getElementById("bulletinModal").classList.add("open");
 };
-
 window.editBulletin = function(id) {
   const b = bulletins.find(x => x.id === id);
   if (!b) return;
@@ -1998,7 +1487,6 @@ window.editBulletin = function(id) {
   }
   document.getElementById("bulletinModal").classList.add("open");
 };
-
 window.submitBulletin = async function() {
   const editId = document.getElementById("bulEditId").value;
   const priority = document.getElementById("bulPriority").value;
@@ -2017,16 +1505,16 @@ window.submitBulletin = async function() {
       await addDoc(bulletinsCol, withAdminKey({ priority, title, body, photo, createdAt: nowTs, updatedAt: nowTs }));
       showToast("Официальная сводка закреплена сверху");
     }
-  } catch (e) { showToast("Ошибка сохранения сводки в базу"); }
+  } catch (e) {
+    showToast("Ошибка сохранения сводки в базу");
+  }
 };
-
 window.deleteBulletin = async function(id) {
   bulletins = bulletins.filter(b => b.id !== id);
   saveCache();
   renderBulletins();
   try { await deleteDoc(doc(db, "radar_bulletins", id)); showToast("Сводка удалена"); } catch (e) {}
 };
-
 window.openSupportRequestModal = function(presetTopic) {
   requireGoogleAuth(() => {
     if (presetTopic) document.getElementById("supTopic").value = presetTopic;
@@ -2035,7 +1523,6 @@ window.openSupportRequestModal = function(presetTopic) {
     document.getElementById("supportRequestModal").classList.add("open");
   });
 };
-
 window.submitSupportRequest = async function() {
   if (!currentUser && !isAdminMode()) { openSupportRequestModal(); return; }
   const topic = document.getElementById("supTopic").value;
@@ -2054,21 +1541,15 @@ window.submitSupportRequest = async function() {
   document.getElementById("supMessage").value = "";
   document.getElementById("supContact").value = "";
   closeModal("supportRequestModal");
-  try {
-    await addDoc(supportCol, item);
-    showToast("Заявка отправлена администратору SÄT");
-  } catch (e) { showToast("Ошибка отправки (проверьте правила Firestore)"); }
+  try { await addDoc(supportCol, item); showToast("Заявка отправлена администратору SÄT"); } catch (e) { showToast("Ошибка отправки (проверьте правила Firestore)"); }
 };
-
 window.deleteSupportRequest = async function(id) {
   try { await deleteDoc(doc(db, "radar_support", id)); showToast("Заявка удалена"); } catch (e) {}
 };
-
 window.openAdminSupportModal = function() {
   renderAdminSupportModal();
   document.getElementById("adminSupportModal").classList.add("open");
 };
-
 window.toggleBanAuthor = async function(uid) {
   if (!uid) return;
   try {
@@ -2079,143 +1560,48 @@ window.toggleBanAuthor = async function(uid) {
       await setDoc(doc(db, "radar_banned", uid), withAdminKey({ bannedAt: Date.now() }));
       showToast("Пользователь заблокирован");
     }
-  } catch (e) { showToast("Ошибка изменения статуса"); }
+  } catch (e) {
+    showToast("Ошибка изменения статуса");
+  }
 };
-
 const LEGACY_SERVICE_IDS = ["srv-1", "srv-2", "srv-3"];
-
 function startRealtimeSync() {
   onSnapshot(query(bulletinsCol, orderBy("createdAt", "desc"), limit(10)), (snap) => {
-    if (!snap.empty) {
-      bulletins = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      saveCache();
-      renderBulletins();
-    } else if (bulletins.length > 0) {
-      renderBulletins();
-    }
+    if (!snap.empty) { bulletins = snap.docs.map(d => ({ id: d.id, ...d.data() })); saveCache(); renderBulletins(); }
+    else if (bulletins.length > 0) { renderBulletins(); }
   }, () => {});
-
-  onSnapshot(query(newsCol, orderBy("createdAt", "desc"), limit(10)), (snap) => {
-    projectNews = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    saveCache();
-    renderProjectNews();
-  }, () => {});
-
-  onSnapshot(query(vitrineCol, orderBy("createdAt", "desc"), limit(20)), (snap) => {
-    vitrineItems = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    saveCache();
-    renderVitrine();
-  }, () => {});
-
-  onSnapshot(doc(db, "radar_meta", "roads_status"), (snap) => {
-    if (snap.exists() && snap.data().updatedAt) {
-      roadsLastUpdatedTs = Number(snap.data().updatedAt);
-      localStorage.setItem("sat_radar_roads_ts", String(roadsLastUpdatedTs));
-      renderRoadsUpdatedLabel();
-    }
-  }, () => {});
-
-  onSnapshot(doc(db, "radar_meta", "school_closures"), (snap) => {
-    if (snap.exists()) {
-      closureStatus = { ...defaultClosureStatus, ...snap.data() };
-      try { localStorage.setItem("sat_radar_closures", JSON.stringify(closureStatus)); } catch (e) {}
-      renderClosures();
-    }
-  }, () => {});
-
-  onSnapshot(doc(db, "radar_meta", "jkh_status"), (snap) => {
-    if (snap.exists()) {
-      jkhData = { ...defaultJkhData, ...snap.data() };
-      try { localStorage.setItem("sat_radar_jkh", JSON.stringify(jkhData)); } catch (e) {}
-      renderJkhBlock();
-    }
-  }, () => {});
-
-  onSnapshot(query(roadsCol, orderBy("order", "asc")), (snap) => {
-    if (!snap.empty) {
-      roads = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => !LEGACY_ROAD_IDS.includes(r.id));
-      saveCache();
-      renderRoads();
-    }
-  }, () => {});
-
-  onSnapshot(query(intercityCol, orderBy("order", "asc")), (snap) => {
-    if (!snap.empty) {
-      intercityRoutes = sortBusRoutes(snap.docs.map(d => ({ id: d.id, ...d.data() })));
-      saveCache();
-      renderBusSchedule();
-    }
-  }, () => {});
-
-  onSnapshot(query(roadReportsCol, orderBy("createdAt", "desc"), limit(30)), (snap) => {
-    roadReports = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    saveCache();
-    renderRoadReports();
-    renderStatsModal();
-  }, () => {});
-
-  onSnapshot(query(servicesCol, orderBy("order", "asc")), (snap) => {
-    if (!snap.empty) {
-      services = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(s => !LEGACY_SERVICE_IDS.includes(s.id));
-      saveCache();
-      renderServices();
-    }
-  }, () => {});
-
-  onSnapshot(query(feedCol, orderBy("createdAt", "desc"), limit(50)), (snap) => {
-    feed = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    saveCache();
-    renderChips();
-    renderFeed();
-    renderStatsModal();
-  }, () => {});
-
-  onSnapshot(visitorsCol, (snap) => {
-    visitorsList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    renderStatsModal();
-  }, () => {});
-
-  onSnapshot(query(authorsCol, orderBy("lastActive", "desc")), (snap) => {
-    authorsList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    renderStatsModal();
-  }, () => {});
-
-  onSnapshot(bannedCol, (snap) => {
-    bannedUids = new Set(snap.docs.map(d => d.id));
-    renderStatsModal();
-  }, () => {});
-
-  onSnapshot(query(supportCol, orderBy("createdAt", "desc"), limit(30)), (snap) => {
-    supportRequests = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    renderAdminSupportModal();
-  }, () => {});
+  onSnapshot(query(newsCol, orderBy("createdAt", "desc"), limit(10)), (snap) => { projectNews = snap.docs.map(d => ({ id: d.id, ...d.data() })); saveCache(); renderProjectNews(); }, () => {});
+  onSnapshot(query(vitrineCol, orderBy("createdAt", "desc"), limit(20)), (snap) => { vitrineItems = snap.docs.map(d => ({ id: d.id, ...d.data() })); saveCache(); renderVitrine(); }, () => {});
+  onSnapshot(doc(db, "radar_meta", "roads_status"), (snap) => { if (snap.exists() && snap.data().updatedAt) { roadsLastUpdatedTs = Number(snap.data().updatedAt); localStorage.setItem("sat_radar_roads_ts", String(roadsLastUpdatedTs)); renderRoadsUpdatedLabel(); } }, () => {});
+  onSnapshot(doc(db, "radar_meta", "school_closures"), (snap) => { if (snap.exists()) { closureStatus = { ...defaultClosureStatus, ...snap.data() }; try { localStorage.setItem("sat_radar_closures", JSON.stringify(closureStatus)); } catch (e) {} renderClosures(); } }, () => {});
+  onSnapshot(doc(db, "radar_meta", "jkh_status"), (snap) => { if (snap.exists()) { jkhData = { ...defaultJkhData, ...snap.data() }; try { localStorage.setItem("sat_radar_jkh", JSON.stringify(jkhData)); } catch (e) {} renderJkhBlock(); } }, () => {});
+  onSnapshot(query(roadsCol, orderBy("order", "asc")), (snap) => { if (!snap.empty) { roads = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => !LEGACY_ROAD_IDS.includes(r.id)); saveCache(); renderRoads(); } }, () => {});
+  onSnapshot(query(intercityCol, orderBy("order", "asc")), (snap) => { if (!snap.empty) { intercityRoutes = sortBusRoutes(snap.docs.map(d => ({ id: d.id, ...d.data() }))); saveCache(); renderBusSchedule(); } }, () => {});
+  onSnapshot(query(roadReportsCol, orderBy("createdAt", "desc"), limit(30)), (snap) => { roadReports = snap.docs.map(d => ({ id: d.id, ...d.data() })); saveCache(); renderRoadReports(); renderStatsModal(); }, () => {});
+  onSnapshot(query(servicesCol, orderBy("order", "asc")), (snap) => { if (!snap.empty) { services = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(s => !LEGACY_SERVICE_IDS.includes(s.id)); saveCache(); renderServices(); } }, () => {});
+  onSnapshot(query(feedCol, orderBy("createdAt", "desc"), limit(50)), (snap) => { feed = snap.docs.map(d => ({ id: d.id, ...d.data() })); saveCache(); renderChips(); renderFeed(); renderStatsModal(); }, () => {});
+  onSnapshot(visitorsCol, (snap) => { visitorsList = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderStatsModal(); }, () => {});
+  onSnapshot(query(authorsCol, orderBy("lastActive", "desc")), (snap) => { authorsList = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderStatsModal(); }, () => {});
+  onSnapshot(bannedCol, (snap) => { bannedUids = new Set(snap.docs.map(d => d.id)); renderStatsModal(); }, () => {});
+  onSnapshot(query(supportCol, orderBy("createdAt", "desc"), limit(30)), (snap) => { supportRequests = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderAdminSupportModal(); }, () => {});
 }
-
 window.toggleCustomRoadCondition = function() {
   const val = document.getElementById("rrCondition").value;
   document.getElementById("rrCustomCondBox").classList.toggle("show", val === "__custom__");
 };
-
 window.toggleCustomDistrict = function() {
   const val = document.getElementById("repDistrict").value;
   document.getElementById("repCustomDistrictBox").classList.toggle("show", val === "__custom__");
 };
-
 window.toggleCustomType = function() {
   const val = document.getElementById("repType").value;
   document.getElementById("repCustomTypeBox").classList.toggle("show", val === "__custom__");
 };
-
 window.openRoadReportModal = function() {
   requireGoogleAuth(() => {
     const sel = document.getElementById("rrRoute");
     sel.innerHTML = "";
-    roads.forEach(r => {
-      const opt = document.createElement("option");
-      opt.value = r.name;
-      opt.textContent = r.name;
-      sel.appendChild(opt);
-    });
+    roads.forEach(r => { const opt = document.createElement("option"); opt.value = r.name; opt.textContent = r.name; sel.appendChild(opt); });
     document.getElementById("rrCondition").value = "❄️ Гололёд / Накат";
     document.getElementById("rrCustomCond").value = "";
     clearPhoto("rr");
@@ -2223,7 +1609,6 @@ window.openRoadReportModal = function() {
     document.getElementById("roadReportModal").classList.add("open");
   });
 };
-
 window.submitRoadReport = async function() {
   if (!currentUser && !isAdminMode()) { openRoadReportModal(); return; }
   const route = document.getElementById("rrRoute").value;
@@ -2232,30 +1617,15 @@ window.submitRoadReport = async function() {
   const note = document.getElementById("rrNote").value.trim();
   const photo = pendingPhotos.rr || "";
   let condition = condSel;
-  if (condSel === "__custom__") {
-    if (!customCond) { showToast("Укажите свою причину"); return; }
-    condition = `✏️ ${customCond}`;
-  }
+  if (condSel === "__custom__") { if (!customCond) { showToast("Укажите свою причину"); return; } condition = `✏️ ${customCond}`; }
   if (!note && !photo) { showToast("Напишите подробнее о дороге или прикрепите фото"); return; }
-  const item = {
-    route, condition, note, photo,
-    uid: currentUser ? currentUser.uid : "admin_sat",
-    authorName: isAdminMode() ? "Админ SÄT" : (currentUser.displayName || currentUser.email || "Водитель"),
-    authorEmail: currentUser ? (currentUser.email || "") : "",
-    createdAt: Date.now()
-  };
+  const item = { route, condition, note, photo, uid: currentUser ? currentUser.uid : "admin_sat", authorName: isAdminMode() ? "Админ SÄT" : (currentUser.displayName || currentUser.email || "Водитель"), authorEmail: currentUser ? (currentUser.email || "") : "", createdAt: Date.now() };
   document.getElementById("rrNote").value = "";
   document.getElementById("rrCustomCond").value = "";
   clearPhoto("rr");
   closeModal("roadReportModal");
-  try {
-    const ref = await addDoc(roadReportsCol, item);
-    rememberMyPost(ref.id);
-    renderRoadReports();
-    showToast("Сообщение с трассы опубликовано");
-  } catch (e) { showToast("Ошибка публикации (проверьте правила Firestore)"); }
+  try { const ref = await addDoc(roadReportsCol, item); rememberMyPost(ref.id); renderRoadReports(); showToast("Сообщение с трассы опубликовано"); } catch (e) { showToast("Ошибка публикации (проверьте правила Firestore)"); }
 };
-
 window.openReportModal = function() {
   requireGoogleAuth(() => {
     const repDistrictEl = document.getElementById("repDistrict");
@@ -2270,12 +1640,10 @@ window.openReportModal = function() {
     document.getElementById("reportModal").classList.add("open");
   });
 };
-
 window.openStatsModal = function() { renderStatsModal(); document.getElementById("statsModal").classList.add("open"); };
 window.openServiceModal = function() { document.getElementById("serviceModal").classList.add("open"); };
 window.openRoadModal = function() { document.getElementById("roadModal").classList.add("open"); };
 window.closeModal = function(id) { document.getElementById(id).classList.remove("open"); };
-
 window.submitReport = async function() {
   if (!currentUser && !isAdminMode()) { openReportModal(); return; }
   const distSel = document.getElementById("repDistrict").value;
@@ -2285,63 +1653,24 @@ window.submitReport = async function() {
   const note = document.getElementById("repNote").value.trim();
   const photo = pendingPhotos.rep || "";
   let district = distSel;
-  if (distSel === "__custom__") {
-    if (!customDist) { showToast("Введите название района или места"); return; }
-    district = customDist;
-  }
+  if (distSel === "__custom__") { if (!customDist) { showToast("Введите название района или места"); return; } district = customDist; }
   let type = typeSel;
-  if (typeSel === "__custom__") {
-    if (!customType) { showToast("Укажите свою причину"); return; }
-    type = `✏️ ${customType}`;
-  }
-  const item = {
-    district, type, note, photo,
-    uid: currentUser ? currentUser.uid : "admin_sat",
-    authorName: isAdminMode() ? "Админ SÄT" : (currentUser.displayName || currentUser.email || "Житель"),
-    authorEmail: currentUser ? (currentUser.email || "") : "",
-    timeText: "Только что",
-    createdAt: Date.now()
-  };
+  if (typeSel === "__custom__") { if (!customType) { showToast("Укажите свою причину"); return; } type = `✏️ ${customType}`; }
+  const item = { district, type, note, photo, uid: currentUser ? currentUser.uid : "admin_sat", authorName: isAdminMode() ? "Админ SÄT" : (currentUser.displayName || currentUser.email || "Житель"), authorEmail: currentUser ? (currentUser.email || "") : "", timeText: "Только что", createdAt: Date.now() };
   document.getElementById("repNote").value = "";
   document.getElementById("repCustomDistrict").value = "";
   document.getElementById("repCustomType").value = "";
   clearPhoto("rep");
   closeModal("reportModal");
-  try {
-    const ref = await addDoc(feedCol, item);
-    rememberMyPost(ref.id);
-    renderFeed();
-    showToast("Отметка опубликована для всех");
-  } catch (e) { showToast("Ошибка публикации (проверьте правила Firestore)"); }
+  try { const ref = await addDoc(feedCol, item); rememberMyPost(ref.id); renderFeed(); showToast("Отметка опубликована для всех"); } catch (e) { showToast("Ошибка публикации (проверьте правила Firestore)"); }
 };
-
 window.shareSummary = function() {
   const statusText = { open: "🟢 Открыто", warn: "🟡 Ограничение", closed: "🔴 Закрыто" };
   const lines = roads.map(r => `• ${r.name}: ${statusText[r.status] || "🟢 Открыто"}`).join("\n");
-  const text = [
-    "SÄT · Радар ВКО — сводка по Оскемену и трассам",
-    "",
-    "Занятия:",
-    `• ${closureStatus.schools || defaultClosureStatus.schools}`,
-    `• ${closureStatus.collegesUni || defaultClosureStatus.collegesUni}`,
-    "",
-    "ЖКХ (свет / вода / тепло):",
-    `• ${jkhData.status || defaultJkhData.status}`,
-    "",
-    "Трассы из Оскемена:",
-    lines,
-    "",
-    "Открывается в браузере без обязательной регистрации. Сверка трасс — 1403 / 112:",
-    SHARE_URL
-  ].join("\n");
-  if (navigator.share) {
-    navigator.share({ title: "SÄT · Радар ВКО — Оскемен и трассы", text }).catch(() => {});
-  } else if (navigator.clipboard) {
-    navigator.clipboard.writeText(text);
-    showToast("Сообщение со ссылкой скопировано");
-  }
+  const text = ["SÄT · Радар ВКО — сводка по Оскемену и трассам", "", "Занятия:", `• ${closureStatus.schools || defaultClosureStatus.schools}`, `• ${closureStatus.collegesUni || defaultClosureStatus.collegesUni}`, "", "ЖКХ (свет / вода / тепло):", `• ${jkhData.status || defaultJkhData.status}`, "", "Трассы из Оскемена:", lines, "", "Открывается в браузере без обязательной регистрации. Сверка трасс — 1403 / 112:", SHARE_URL].join("\n");
+  if (navigator.share) { navigator.share({ title: "SÄT · Радар ВКО — Оскемен и трассы", text }).catch(() => {}); }
+  else if (navigator.clipboard) { navigator.clipboard.writeText(text); showToast("Сообщение со ссылкой скопировано"); }
 };
-
 let tapCount = 0;
 let tapTimer = null;
 document.getElementById("brandTap").addEventListener("click", () => {
@@ -2353,30 +1682,18 @@ document.getElementById("brandTap").addEventListener("click", () => {
     const pin = prompt("Введите PIN администратора SÄT:");
     if (pin !== null && pin.trim() === ADMIN_PIN) {
       document.body.classList.add("is-admin");
-      renderVitrine();
-      renderBulletins();
-      renderProjectNews();
-      renderBusSchedule();
-      renderRoadReports();
-      renderFeed();
+      renderVitrine(); renderBulletins(); renderProjectNews(); renderBusSchedule(); renderRoadReports(); renderFeed();
       showToast("Режим администратора включён");
     } else if (pin !== null) {
       showToast("Неверный PIN");
     }
   }
 });
-
 window.exitAdmin = function() {
   document.body.classList.remove("is-admin");
-  renderVitrine();
-  renderBulletins();
-  renderProjectNews();
-  renderBusSchedule();
-  renderRoadReports();
-  renderFeed();
+  renderVitrine(); renderBulletins(); renderProjectNews(); renderBusSchedule(); renderRoadReports(); renderFeed();
   showToast("Выход из режима админа");
 };
-
 window.cycleRoad = async function(id) {
   const order = ["open", "warn", "closed"];
   const r = roads.find(x => x.id === id);
@@ -2386,12 +1703,8 @@ window.cycleRoad = async function(id) {
   saveCache();
   renderRoads();
   await markRoadsUpdated();
-  try {
-    await setDoc(doc(db, "radar_roads", id), withAdminKey({ status: nextStatus }), { merge: true });
-    showToast("Статус трассы обновлён у всех");
-  } catch (e) { showToast("Ошибка сохранения в базу"); }
+  try { await setDoc(doc(db, "radar_roads", id), withAdminKey({ status: nextStatus }), { merge: true }); showToast("Статус трассы обновлён у всех"); } catch (e) { showToast("Ошибка сохранения в базу"); }
 };
-
 window.editRoadNote = async function(id) {
   const r = roads.find(x => x.id === id);
   if (!r) return;
@@ -2402,13 +1715,9 @@ window.editRoadNote = async function(id) {
     saveCache();
     renderRoads();
     await markRoadsUpdated();
-    try {
-      await setDoc(doc(db, "radar_roads", id), withAdminKey({ note: cleanNote }), { merge: true });
-      showToast("Комментарий обновлён");
-    } catch (e) { showToast("Ошибка сохранения в базу"); }
+    try { await setDoc(doc(db, "radar_roads", id), withAdminKey({ note: cleanNote }), { merge: true }); showToast("Комментарий обновлён"); } catch (e) { showToast("Ошибка сохранения в базу"); }
   }
 };
-
 window.addRoad = async function() {
   const name = document.getElementById("roadName").value.trim();
   const status = document.getElementById("roadStatus").value;
@@ -2419,27 +1728,20 @@ window.addRoad = async function() {
   document.getElementById("roadName").value = "";
   document.getElementById("roadNote").value = "";
   closeModal("roadModal");
-  try {
-    await setDoc(doc(db, "radar_roads", id), withAdminKey(roadObj));
-    await markRoadsUpdated();
-    showToast("Трасса добавлена");
-  } catch (e) { roads.push(roadObj); saveCache(); renderRoads(); showToast("Сохранено локально"); }
+  try { await setDoc(doc(db, "radar_roads", id), withAdminKey(roadObj)); await markRoadsUpdated(); showToast("Трасса добавлена"); } catch (e) { roads.push(roadObj); saveCache(); renderRoads(); showToast("Сохранено локально"); }
 };
-
 window.deleteRoad = async function(id) {
   roads = roads.filter(r => r.id !== id);
   saveCache();
   renderRoads();
   try { await deleteDoc(doc(db, "radar_roads", id)); showToast("Трасса удалена"); } catch (e) {}
 };
-
 window.deleteRoadReport = async function(id) {
   roadReports = roadReports.filter(r => r.id !== id);
   saveCache();
   renderRoadReports();
   try { await deleteDoc(doc(db, "radar_road_reports", id)); showToast("Сообщение с трассы удалено"); } catch (e) {}
 };
-
 window.addService = async function() {
   const title = document.getElementById("srvTitle").value.trim();
   const desc = document.getElementById("srvDesc").value.trim();
@@ -2451,19 +1753,14 @@ window.addService = async function() {
   document.getElementById("srvDesc").value = "";
   document.getElementById("srvPhone").value = "";
   closeModal("serviceModal");
-  try {
-    await addDoc(servicesCol, withAdminKey(srv));
-    showToast("Служба добавлена на витрину");
-  } catch (e) { services.unshift({ id: String(Date.now()), ...srv }); saveCache(); renderServices(); showToast("Сохранено локально"); }
+  try { await addDoc(servicesCol, withAdminKey(srv)); showToast("Служба добавлена на витрину"); } catch (e) { services.unshift({ id: String(Date.now()), ...srv }); saveCache(); renderServices(); showToast("Сохранено локально"); }
 };
-
 window.deleteService = async function(id) {
   services = services.filter(s => s.id !== id);
   saveCache();
   renderServices();
   try { await deleteDoc(doc(db, "radar_services", id)); showToast("Служба удалена"); } catch (e) {}
 };
-
 window.deleteFeed = async function(id) {
   feed = feed.filter(f => f.id !== id);
   saveCache();
@@ -2479,23 +1776,44 @@ function escapeHtml(str) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 }
+function formatRichText(rawText) {
+  const escaped = escapeHtml(rawText || "");
+  const placeholders = [];
+  const withUrls = escaped.replace(/(https?:\/\/[^\s<]+)/g, (match) => {
+    const cleanUrl = match.replace(/[.,!?;:)\]]+$/, "");
+    const trailing = match.slice(cleanUrl.length);
+    if (!isSafeUrl(cleanUrl)) return match;
+    const token = `@@RICHTOKEN${placeholders.length}@@`;
+    placeholders.push(`<a class="rich-link" href="${cleanUrl}" target="_blank" rel="noopener noreferrer">${cleanUrl}</a>${trailing}`);
+    return token;
+  });
+  const withInstagram = withUrls.replace(
+    /(^|[\s(>])@([a-zA-Z0-9._-]{2,30})(?=$|[\s).,!?;:<\]])/g,
+    (full, prefix, handle) => {
+      if (prefix !== "@" && full.includes("@@RICHTOKEN")) return full;
+      const cleanHandle = handle.replace(/[._-]+$/, "");
+      if (!cleanHandle) return full;
+      const trailing = handle.slice(cleanHandle.length);
+      const token = `@@RICHTOKEN${placeholders.length}@@`;
+      placeholders.push(`${prefix}<a class="rich-link" href="https://instagram.com/${cleanHandle}" target="_blank" rel="noopener noreferrer">@${cleanHandle}</a>${trailing}`);
+      return token;
+    }
+  );
+  return withInstagram.replace(/@@RICHTOKEN(\d+)@@/g, (_, idx) => placeholders[Number(idx)] || "");
+}
 
 function updateClock() {
   const now = new Date();
   const hh = String(now.getHours()).padStart(2, "0");
   const mm = String(now.getMinutes()).padStart(2, "0");
   document.getElementById("clockText").textContent = `Оскемен ${hh}:${mm}`;
-  renderBulletins();
-  renderProjectNews();
-  renderRoadReports();
-  renderFeed();
+  renderBulletins(); renderProjectNews(); renderRoadReports(); renderFeed();
 }
-
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js?v=20261130e").then((reg) => {
     reg.update().catch(() => {});
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible") { reg.update().catch(() => {}); }
+      if (document.visibilityState === "visible") reg.update().catch(() => {});
     });
   }).catch(() => {});
   let refreshing = false;
@@ -2506,21 +1824,10 @@ if ("serviceWorker" in navigator) {
     setTimeout(() => { window.location.reload(); }, 260);
   });
 }
-
 updateClock();
 setInterval(updateClock, 30000);
 trackVisit();
-renderVitrine();
-renderBulletins();
-renderProjectNews();
-renderServices();
-renderRoads();
-renderBusSchedule();
-renderClosures();
-renderJkhBlock();
-renderRoadReports();
-renderChips();
-renderFeed();
+renderVitrine(); renderBulletins(); renderProjectNews(); renderServices(); renderRoads(); renderBusSchedule(); renderClosures(); renderJkhBlock(); renderRoadReports(); renderChips(); renderFeed();
 startRealtimeSync();
 </script>
 </body>
