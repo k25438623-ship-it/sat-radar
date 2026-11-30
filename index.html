@@ -15,7 +15,7 @@
   <meta name="twitter:title" content="SÄT · Радар ВКО — Оскемен: трассы и город" />
   <meta name="twitter:description" content="Сводка по погоде, воздуху, дорогам Оскемена и трассам ВКО." />
   <meta name="twitter:image" content="https://k25438623-ship-it.github.io/sat-radar/preview.png" />
-  <link rel="manifest" href="manifest.json?v=20261130c" />
+  <link rel="manifest" href="manifest.json?v=20261130d" />
   <link rel="icon" href="https://k25438623-ship-it.github.io/sat-radar/preview.png" />
   <title>SÄT · Радар ВКО и Оскемен</title>
   <style>
@@ -2057,10 +2057,9 @@
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
     import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy, limit, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-    const ADMIN_PIN = "2026";
-    const ADMIN_SECRET_KEY = "Бакытжан_757576";
+    const ADMIN_PIN = "202620272028";
     const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
-    const APP_BUILD_VERSION = "2026-11-30-gas-v12";
+    const APP_BUILD_VERSION = "2026-11-30-sec-v13";
 
     if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
       [
@@ -2139,7 +2138,7 @@
     let jkhData = JSON.parse(localStorage.getItem("sat_radar_jkh")) || { ...defaultJkhData };
 
     function withAdminKey(payload) {
-      return { ...payload, _key: ADMIN_SECRET_KEY };
+      return { ...payload, _key: ADMIN_PIN };
     }
 
     function renderJkhBlock() {
@@ -3527,7 +3526,7 @@
       if (tapCount >= 5) {
         tapCount = 0;
         const pin = prompt("Введите PIN администратора SÄT:");
-        if (pin === ADMIN_PIN) {
+        if (pin !== null && pin.trim() === ADMIN_PIN) {
           document.body.classList.add("is-admin");
           renderBulletins();
           renderProjectNews();
@@ -3698,7 +3697,7 @@
     }
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js?v=20261130c").then((reg) => {
+      navigator.serviceWorker.register("./sw.js?v=20261130d").then((reg) => {
         reg.update().catch(() => {});
         document.addEventListener("visibilitychange", () => {
           if (document.visibilityState === "visible") {
