@@ -1,8 +1,8 @@
-const CACHE_NAME = "sat-radar-v20261130c";
+const CACHE_NAME = "sat-radar-v20261130e";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
-  "./manifest.json?v=20261130c"
+  "./manifest.json?v=20261130e"
 ];
 
 self.addEventListener("install", (event) => {
