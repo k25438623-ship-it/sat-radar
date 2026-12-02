@@ -412,7 +412,7 @@ body.is-admin .admin-only { display: inline-flex; }
 
 <!-- Блок Аптеки Оскемена и поиск лекарств сразу после ЖКХ -->
 <div class="section-head">
-<div class="section-head-left"><h2>Аптеки Оскемена · Поиск лекарств</h2><small>Наличие в аптеках, поиск по симптомам и круглосуточные точки</small></div>
+<div class="section-head-left"><h2>Аптеки Оскемена · Поиск лекарств</h2><small>Наличие в аптеках, инструкция Видаль и круглосуточные точки</small></div>
 <div style="display:flex;gap:6px;align-items:center">
 <a class="btn-inline-add" href="tel:1406">1406</a>
 <a class="btn-inline-add" href="tel:103">103</a>
@@ -420,7 +420,7 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 <div class="rail-box-card" id="pharmacyBlock" style="margin-top:0;">
 <div class="rail-search-row">
-<input type="text" id="pharmacyQueryInput" class="rail-search-input" placeholder="Лекарство или вопрос (Цитрамон, повышает давление...)" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();searchPharmacySmart();}" />
+<input type="text" id="pharmacyQueryInput" class="rail-search-input" placeholder="Введите лекарство (напр.: Индап, Цитрамон, Нурофен...)" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();searchPharmacySmart();}" />
 <button type="button" class="rail-search-btn" onclick="searchPharmacySmart()">Найти</button>
 </div>
 <div class="rail-chips-row">
@@ -432,9 +432,9 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 <div class="rail-actions-grid">
 <a class="rail-action-link" href="https://2gis.kz/ust-kamenogorsk/search/%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%BE%D1%81%D1%83%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B5%20%D0%B0%D0%BF%D1%82%D0%B5%D0%BA%D0%B8" target="_blank" rel="noopener noreferrer">Аптеки 24/7 рядом</a>
-<button type="button" class="rail-action-link" style="cursor:pointer;" onclick="openDrugInstruction()">Инструкция / Противопоказания</button>
+<button type="button" class="rail-action-link" style="cursor:pointer;" onclick="openDrugInstruction()">Видаль: противопоказания</button>
 </div>
-<div class="roads-notice" style="padding:7px 0 0;margin-top:6px;">⚠️ Справочный поиск. Перед приёмом обязательно читайте раздел <strong>«Противопоказания»</strong> в инструкции. При давлении, диализе, хронических болезнях и детям согласовывайте препарат с врачом, провизором или по тел. <strong>1406</strong> / <strong>103</strong>.</div>
+<div class="roads-notice" style="padding:7px 0 0;margin-top:6px;">⚠️ Справочный поиск. Перед приёмом обязательно читайте раздел <strong>«Противопоказания»</strong> в справочнике Видаль. При давлении, диализе, хронических болезнях и детям согласовывайте препарат с врачом, провизором или по тел. <strong>1406</strong> / <strong>103</strong>.</div>
 </div>
 
 <div class="section-head">
@@ -772,7 +772,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChang
 import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy, limit, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 const ADMIN_PIN = "202620272028";
 const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
-const APP_BUILD_VERSION = "2026-12-03-pharmacy-search-v21";
+const APP_BUILD_VERSION = "2026-12-03-pharmacy-vidal-v22";
 if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
   ["sat_radar_bulletins", "sat_radar_news", "sat_radar_services_v2", "sat_radar_roads_v2", "sat_radar_intercity", "sat_radar_road_reports", "sat_radar_feed", "sat_radar_vitrine"].forEach(k => localStorage.removeItem(k));
   localStorage.setItem("sat_radar_build_ver", APP_BUILD_VERSION);
@@ -871,18 +871,15 @@ window.searchPharmacySmart = function(customQuery) {
   const input = document.getElementById("pharmacyQueryInput");
   const raw = (typeof customQuery === "string" ? customQuery : (input ? input.value : "")).trim();
   if (!raw) {
-    window.open("https://i-teka.kz/ust-kamenogorsk", "_blank", "noopener,noreferrer");
+    window.open("https://www.google.com/search?q=" + encodeURIComponent("аптеки Усть-Каменогорск наличие лекарств"), "_blank", "noopener,noreferrer");
     return;
   }
   const words = raw.split(/\s+/);
   const looksLikeSymptom = words.length >= 2 && /(от|для|при|повыша|понижа|болит|боль|давлен|температур|кашл|горл|живот|аллерг|почк|диализ|сердц)/i.test(raw);
-  if (looksLikeSymptom) {
-    const gUrl = "https://www.google.com/search?q=" + encodeURIComponent(`препараты ${raw} инструкция противопоказания аптеки Усть-Каменогорск`);
-    window.open(gUrl, "_blank", "noopener,noreferrer");
-  } else {
-    const itekaUrl = "https://i-teka.kz/ust-kamenogorsk/search?q=" + encodeURIComponent(raw);
-    window.open(itekaUrl, "_blank", "noopener,noreferrer");
-  }
+  const queryText = looksLikeSymptom
+    ? `препараты ${raw} инструкция противопоказания аптеки Усть-Каменогорск`
+    : `${raw} купить аптека цена i-teka Усть-Каменогорск`;
+  window.open("https://www.google.com/search?q=" + encodeURIComponent(queryText), "_blank", "noopener,noreferrer");
 };
 window.quickPharmacySearch = function(text) {
   const input = document.getElementById("pharmacyQueryInput");
@@ -890,9 +887,14 @@ window.quickPharmacySearch = function(text) {
   window.searchPharmacySmart(text);
 };
 window.openDrugInstruction = function() {
-  const raw = (document.getElementById("pharmacyQueryInput")?.value || "").trim();
-  const q = raw ? `${raw} официальная инструкция противопоказания почки давление` : "справочник лекарств инструкция противопоказания";
-  window.open("https://www.google.com/search?q=" + encodeURIComponent(q), "_blank", "noopener,noreferrer");
+  const input = document.getElementById("pharmacyQueryInput");
+  const raw = (input ? input.value : "").trim();
+  if (!raw) {
+    window.open("https://www.vidal.kz/drugs", "_blank", "noopener,noreferrer");
+    return;
+  }
+  const vidalUrl = "https://www.vidal.kz/search?t=all&q=" + encodeURIComponent(raw);
+  window.open(vidalUrl, "_blank", "noopener,noreferrer");
 };
 
 function renderJkhBlock() {
@@ -2024,7 +2026,7 @@ function updateClock() {
   renderBulletins(); renderProjectNews(); renderRoadReports(); renderFeed();
 }
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js?v=20261203v21").then((reg) => {
+  navigator.serviceWorker.register("./sw.js?v=20261203v22").then((reg) => {
     reg.update().catch(() => {});
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") reg.update().catch(() => {});
