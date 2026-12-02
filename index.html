@@ -132,12 +132,7 @@ header { position: sticky; top: 0; z-index: 30; background: rgba(11, 14, 20, 0.9
 .calc-inputs input { width: 100%; background: var(--card); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 8px 10px; font-size: 13px; }
 .calc-result { margin-top: 8px; font-size: 12px; color: #34d399; font-weight: 700; }
 .jkh-note { margin-top: 8px; font-size: 11px; color: var(--muted); line-height: 1.4; }
-.bus-search-wrap { position: relative; margin-bottom: 10px; }
-.bus-search-input { width: 100%; background: var(--card); border: 1px solid var(--border); color: var(--text); border-radius: 12px; padding: 10px 36px 10px 12px; font-size: 13px; outline: none; }
-.bus-search-input:focus { border-color: var(--accent); }
-.bus-search-clear { display: none; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: var(--card-2); border: 1px solid var(--border); color: var(--muted); width: 24px; height: 24px; border-radius: 999px; font-size: 12px; cursor: pointer; align-items: center; justify-content: center; }
-.bus-search-clear.show { display: inline-flex; }
-.bus-list { display: flex; flex-direction: column; gap: 8px; }
+.bus-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
 .bus-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
 .bus-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .bus-route-title { font-size: 14px; font-weight: 700; color: var(--text); }
@@ -145,8 +140,8 @@ header { position: sticky; top: 0; z-index: 30; background: rgba(11, 14, 20, 0.9
 .bus-times { margin-top: 5px; font-size: 13px; font-weight: 700; color: var(--accent); overflow-wrap: anywhere; }
 .bus-note { margin-top: 3px; font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; }
 
-/* Блок Ж/д вокзалы рядом с автовокзалом */
-.rail-box-card { margin-top: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; }
+/* Блоки поиска Автовокзала и Ж/д вокзалов */
+.rail-box-card { margin-top: 8px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; }
 .rail-box-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 .rail-box-title { font-size: 14px; font-weight: 700; color: var(--text); }
 .rail-box-sub { font-size: 11px; color: var(--muted); }
@@ -306,22 +301,47 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 <div id="radarBusPane" style="display:none;">
 <div class="section-head" style="margin-top:8px;">
-<div class="section-head-left"><h2>Автовокзал · Межгород</h2><small>пр. Абая, 8 · Справочное расписание SÄT (часть пригорода — с ул. Мызы)</small></div>
+<div class="section-head-left"><h2>Автовокзал · Межгород</h2><small>пр. Абая, 8 · Онлайн-поиск рейсов из Оскемена</small></div>
 <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
 <button type="button" class="btn-inline-gold admin-only" onclick="openBusModal()">+ Рейс</button>
 <a class="btn-inline-add" href="tel:+77232765040">Справка</a>
 <a class="btn-inline-add" href="tel:1403">1403</a>
 </div>
 </div>
-<div class="bus-search-wrap">
-<input type="text" id="busSearchInput" class="bus-search-input" placeholder="Поиск направления (Белоусовка, Риддер, Зайсан, Семей...)" autocomplete="off" />
-<button type="button" id="busSearchClear" class="bus-search-clear" title="Очистить поиск">✕</button>
+
+<!-- Живой поиск автобусных рейсов из Оскемена -->
+<div class="rail-box-card" id="busBlock">
+<div class="rail-box-top">
+<div>
+<div class="rail-box-title">🚌 Автовокзал Оскемена</div>
+<div class="rail-box-sub">Проверка наличия рейсов и расписания на сегодня</div>
 </div>
+<a class="btn-inline-add" href="https://autovokzal.kz/schedule" target="_blank" rel="noopener noreferrer">Табло сайта</a>
+</div>
+<div class="rail-search-row">
+<input type="text" id="busDestInput" class="rail-search-input" placeholder="Куда едем из Оскемена? (Риддер, Зайсан, Семей...)" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();searchBusDest();}" />
+<button type="button" class="rail-search-btn" onclick="searchBusDest()">Найти</button>
+</div>
+<div class="rail-chips-row">
+<button type="button" class="rail-chip-btn" onclick="quickBusDest('Риддер')">Риддер</button>
+<button type="button" class="rail-chip-btn" onclick="quickBusDest('Зайсан')">Зайсан</button>
+<button type="button" class="rail-chip-btn" onclick="quickBusDest('Семей')">Семей</button>
+<button type="button" class="rail-chip-btn" onclick="quickBusDest('Шемонаиха')">Шемонаиха</button>
+<button type="button" class="rail-chip-btn" onclick="quickBusDest('Курчум')">Курчум</button>
+<button type="button" class="rail-chip-btn" onclick="quickBusDest('Астана')">Астана</button>
+</div>
+<div class="rail-actions-grid">
+<a class="rail-action-link" href="https://t.rasp.yandex.kz/station/9736723/" target="_blank" rel="noopener noreferrer">Онлайн-табло рейсов</a>
+<a class="rail-action-link" href="https://autovokzal.kz/schedule" target="_blank" rel="noopener noreferrer">График autovokzal.kz</a>
+</div>
+<div class="roads-notice" style="padding:7px 0 0;margin-top:6px;">Поиск сразу открывает актуальное расписание автобусов из Оскемена и наличие рейсов на выбранную дату. Справка: <strong>+7 (7232) 76-50-40</strong>.</div>
+</div>
+
+<!-- Сюда выводятся только спецрейсы/объявления автовокзала, добавленные админом -->
 <div class="bus-list" id="busScheduleList"></div>
-<div class="roads-notice">⚠️ Информация справочная, не является официальной сводкой автовокзала или публичной офертой. Место посадки (пр. Абая, 8 или ул. Мызы), время и наличие рейсов уточняйте по тел. <strong>+7 (7232) 76-50-40</strong>, <strong>+7 (7232) 70-02-25</strong> или <strong>1403</strong>.</div>
 
 <!-- Блок Ж/д вокзалы сразу возле раздела Автовокзал -->
-<div class="rail-box-card" id="railwayBlock">
+<div class="rail-box-card" id="railwayBlock" style="margin-top:12px;">
 <div class="rail-box-top">
 <div>
 <div class="rail-box-title">🚆 Ж/д вокзалы Оскемена</div>
@@ -344,7 +364,7 @@ body.is-admin .admin-only { display: inline-flex; }
 <a class="rail-action-link" href="https://t.rasp.yandex.kz/station/9619142/" target="_blank" rel="noopener noreferrer">Табло · Оскемен-1</a>
 <a class="rail-action-link" href="https://t.rasp.yandex.kz/station/9619282/" target="_blank" rel="noopener noreferrer">Табло · Усть-Каменогорск</a>
 </div>
-<div class="roads-notice" style="padding:7px 0 0;margin-top:6px;">Поиск открывает актуальное расписание рейсов из Оскемена на выбранную дату и направление (Яндекс Расписания / КТЖ).</div>
+<div class="roads-notice" style="padding:7px 0 0;margin-top:6px;">Поиск открывает актуальное расписание поездов из Оскемена на выбранную дату и направление (Яндекс Расписания / КТЖ).</div>
 </div>
 </div>
 <div class="section-head">
@@ -490,12 +510,12 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 <div class="modal-backdrop" id="busModal">
 <div class="modal">
-<h3 id="busModalHeading">Добавить рейс автовокзала</h3>
+<h3 id="busModalHeading">Добавить объявление / спецрейс автовокзала</h3>
 <input type="hidden" id="busEditId" value="" />
-<div class="field"><label>Направление (маршрут)</label><input type="text" id="busRoute" maxlength="120" placeholder="Например: Оскемен — Белоусовка" /></div>
-<div class="field"><label>Время отправления</label><input type="text" id="busTimes" maxlength="160" placeholder="Например: 06:30, 08:10, 09:15..." /></div>
-<div class="field"><label>Примерное время в пути</label><input type="text" id="busDuration" maxlength="60" placeholder="Например: ~50 мин" /></div>
-<div class="field"><label>Примечание / статус рейса</label><input type="text" id="busNote" maxlength="180" placeholder="Например: Уточнять в кассе / Задержка по погоде" /></div>
+<div class="field"><label>Направление (маршрут)</label><input type="text" id="busRoute" maxlength="120" placeholder="Например: Оскемен — Риддер (доп. рейс)" /></div>
+<div class="field"><label>Время отправления</label><input type="text" id="busTimes" maxlength="160" placeholder="Например: 15:00" /></div>
+<div class="field"><label>Примерное время в пути</label><input type="text" id="busDuration" maxlength="60" placeholder="Например: ~3 ч" /></div>
+<div class="field"><label>Примечание / статус рейса</label><input type="text" id="busNote" maxlength="180" placeholder="Например: Информация от диспетчера" /></div>
 <div class="modal-actions">
 <button class="btn-secondary" onclick="closeModal('busModal')">Отмена</button>
 <button class="btn-primary" onclick="submitBusRoute()">Сохранить</button>
@@ -724,7 +744,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChang
 import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy, limit, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 const ADMIN_PIN = "202620272028";
 const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
-const APP_BUILD_VERSION = "2026-12-02-vitrine-v19";
+const APP_BUILD_VERSION = "2026-12-03-transport-search-v20";
 if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
   ["sat_radar_bulletins", "sat_radar_news", "sat_radar_services_v2", "sat_radar_roads_v2", "sat_radar_intercity", "sat_radar_road_reports", "sat_radar_feed", "sat_radar_vitrine"].forEach(k => localStorage.removeItem(k));
   localStorage.setItem("sat_radar_build_ver", APP_BUILD_VERSION);
@@ -784,6 +804,23 @@ function isSafeUrl(url) {
     return false;
   }
 }
+
+window.searchBusDest = function(customCity) {
+  const input = document.getElementById("busDestInput");
+  let raw = (typeof customCity === "string" ? customCity : (input ? input.value : "")).trim();
+  if (!raw) {
+    window.open("https://autovokzal.kz/schedule", "_blank", "noopener,noreferrer");
+    return;
+  }
+  const cleanedTo = raw.replace(/^оскемен\s*[-—–→]\s*/i, "").replace(/^усть[\s-]*каменогорск\s*[-—–→]\s*/i, "").trim() || raw;
+  const targetUrl = "https://t.rasp.yandex.kz/search/bus/?fromName=" + encodeURIComponent("Усть-Каменогорск") + "&toName=" + encodeURIComponent(cleanedTo);
+  window.open(targetUrl, "_blank", "noopener,noreferrer");
+};
+window.quickBusDest = function(city) {
+  const input = document.getElementById("busDestInput");
+  if (input) input.value = city;
+  window.searchBusDest(city);
+};
 
 window.searchRailDest = function(customCity) {
   const input = document.getElementById("railDestInput");
@@ -1066,33 +1103,13 @@ const defaultRoads = [
   { id: "astana", order: 7, name: "Оскемен — Семей — Павлодар — Астана", status: "open", note: "Магистраль открыта для всех видов транспорта. Местами скользко и порывистый ветер." },
   { id: "almaty", order: 8, name: "Оскемен — Калбатау — Аягоз — Алматы", status: "open", note: "Проезд по направлению открыт для всех видов транспорта. Местами гололёд и сильный боковой ветер." }
 ];
-const defaultIntercityRoutes = [
-  { id: "bus-belousovka", order: 1, route: "Оскемен — Белоусовка", times: "06:30, 08:10, 09:15, 10:40, 12:20, 14:05, 15:00, 16:15, 17:20, 18:20, 20:30", duration: "~50 мин", note: "Справочно по autovokzal.kz • уточнять в кассе / ул. Мызы" },
-  { id: "bus-ridder", order: 2, route: "Оскемен — Риддер", times: "07:30, 10:30, 13:00, 15:00, 16:30, 18:00", duration: "~3 ч", note: "Справочно по autovokzal.kz • уточнять в кассе" },
-  { id: "bus-glubokoe", order: 3, route: "Оскемен — Глубокое", times: "Будни: 07:50–17:50 · Вых: 09:00–15:30", duration: "~1 ч 15 мин", note: "Справочно по autovokzal.kz • уточнять в кассе / ул. Мызы" },
-  { id: "bus-shemonaikha", order: 4, route: "Оскемен — Шемонаиха (ч/з Верх-Убу)", times: "10:00, 17:00", duration: "~3 ч 20 мин", note: "Справочно по autovokzal.kz • уточнять в кассе" },
-  { id: "bus-altai", order: 5, route: "Оскемен — Алтайский", times: "09:15, 16:00", duration: "~1 ч 30 мин", note: "Справочно по autovokzal.kz • уточнять в кассе" },
-  { id: "bus-zaisan", order: 6, route: "Оскемен — Зайсан", times: "14:00", duration: "~10 ч 55 мин", note: "Справочно по autovokzal.kz • уточнять в кассе" },
-  { id: "bus-semey", order: 7, route: "Оскемен — Семей", times: "08:00, 10:30", duration: "~4 ч", note: "Справочно по autovokzal.kz • уточнять в кассе" },
-  { id: "bus-astana", order: 8, route: "Оскемен — Астана", times: "16:40", duration: "~14 ч", note: "Справочно по autovokzal.kz • уточнять рейс и места" },
-  { id: "bus-almaty", order: 9, route: "Оскемен — Алматы", times: "19:00", duration: "~17 ч", note: "Справочно по autovokzal.kz • уточнять в кассе" },
-  { id: "bus-kurchum", order: 10, route: "Оскемен — Курчум", times: "15:30", duration: "~3 ч 30 мин", note: "Справочно по autovokzal.kz • уточнять в кассе" },
-  { id: "bus-katon", order: 11, route: "Оскемен — Катон-Карагай", times: "08:10", duration: "~7 ч", note: "Справочно по autovokzal.kz • уточнять в кассе" },
-  { id: "bus-markakol", order: 12, route: "Оскемен — Маркаколь", times: "10:15", duration: "~7 ч", note: "Через день • справочно по autovokzal.kz" },
-  { id: "bus-akzhar", order: 13, route: "Оскемен — Акжар", times: "15:00", duration: "~7 ч 30 мин", note: "Справочно по autovokzal.kz • уточнять в кассе" },
-  { id: "bus-ayagoz", order: 14, route: "Оскемен — Аягуз / Маканчи", times: "18:00", duration: "~7 ч 30 мин", note: "Справочно по autovokzal.kz • уточнять в кассе" },
-  { id: "bus-karaganda", order: 15, route: "Оскемен — Караганда", times: "11:10", duration: "~15 ч", note: "Через день • справочно по autovokzal.kz" },
-  { id: "bus-barnaul", order: 16, route: "Оскемен — Барнаул (ч/з Змеиногорск)", times: "20:00", duration: "~12 ч", note: "Через день • справочно по autovokzal.kz" },
-  { id: "bus-novosibirsk", order: 17, route: "Оскемен — Новосибирск (ч/з Змеиногорск)", times: "16:00, 18:30", duration: "~16 ч", note: "Справочно по autovokzal.kz • уточнять в кассе" },
-  { id: "bus-omsk", order: 18, route: "Оскемен — Омск", times: "09:45", duration: "~20 ч 15 мин", note: "Сб, пн • справочно по autovokzal.kz" }
-];
 const LEGACY_ROAD_IDS = ["samarskoe", "semey", "ayagoz", "katon", "glubokoe"];
 let bulletins = JSON.parse(localStorage.getItem("sat_radar_bulletins")) || defaultBulletins;
 let projectNews = JSON.parse(localStorage.getItem("sat_radar_news")) || [];
 let services = JSON.parse(localStorage.getItem("sat_radar_services_v2")) || defaultServices;
 let vitrineItems = JSON.parse(localStorage.getItem("sat_radar_vitrine")) || [];
 let roads = JSON.parse(localStorage.getItem("sat_radar_roads_v2")) || defaultRoads;
-let intercityRoutes = JSON.parse(localStorage.getItem("sat_radar_intercity")) || defaultIntercityRoutes;
+let intercityRoutes = JSON.parse(localStorage.getItem("sat_radar_intercity")) || [];
 let roadReports = JSON.parse(localStorage.getItem("sat_radar_road_reports")) || [];
 let feed = JSON.parse(localStorage.getItem("sat_radar_feed")) || [];
 
@@ -1403,46 +1420,26 @@ function renderRoads() {
     box.appendChild(row);
   });
 }
-function normalizeSearchText(str) {
-  return String(str || "").toLowerCase().replace(/ё/g, "е").replace(/[—–-]/g, " ").replace(/\s+/g, " ").trim();
-}
 window.renderBusSchedule = function() {
   const box = document.getElementById("busScheduleList");
   if (!box) return;
-  const input = document.getElementById("busSearchInput");
-  const clearBtn = document.getElementById("busSearchClear");
-  const rawVal = input ? input.value : "";
-  if (clearBtn) clearBtn.classList.toggle("show", rawVal.trim().length > 0);
-  const q = normalizeSearchText(rawVal);
-  const sorted = sortBusRoutes(intercityRoutes);
-  const list = q ? sorted.filter(item => normalizeSearchText(`${item.route || ""} ${item.note || ""} ${item.times || ""}`).includes(q)) : sorted;
+  const list = sortBusRoutes(intercityRoutes);
   box.innerHTML = "";
-  if (list.length === 0) {
-    box.innerHTML = `<div class="bus-card"><div class="bus-note">Направление не найдено — уточните в справочной автовокзала (+7 7232 76-50-40).</div></div>`;
-    return;
-  }
+  if (list.length === 0) return;
   list.forEach(item => {
     const card = document.createElement("div");
     card.className = "bus-card";
-    card.innerHTML = `<div class="bus-card-top"><div class="bus-route-title">${escapeHtml(item.route)}</div>${item.duration ? `<span class="bus-duration">${escapeHtml(item.duration)}</span>` : ""}</div><div class="bus-times">Отправление: ${escapeHtml(item.times || "Уточнять")}</div>${item.note ? `<div class="bus-note">${escapeHtml(item.note)}</div>` : ""}<div class="item-actions admin-only"><button class="mini-btn" onclick="editBusRoute('${item.id}')">Изменить рейс</button><button class="mini-btn danger" onclick="deleteBusRoute('${item.id}')">Удалить</button></div>`;
+    card.innerHTML = `<div class="bus-card-top"><div class="bus-route-title">${escapeHtml(item.route)}</div>${item.duration ? `<span class="bus-duration">${escapeHtml(item.duration)}</span>` : ""}</div><div class="bus-times">Отправление: ${escapeHtml(item.times || "Уточнять")}</div>${item.note ? `<div class="bus-note">${escapeHtml(item.note)}</div>` : ""}<div class="item-actions admin-only"><button class="mini-btn" onclick="editBusRoute('${item.id}')">Изменить</button><button class="mini-btn danger" onclick="deleteBusRoute('${item.id}')">Удалить</button></div>`;
     box.appendChild(card);
   });
 };
-const busSearchEl = document.getElementById("busSearchInput");
-const busClearEl = document.getElementById("busSearchClear");
-if (busSearchEl) {
-  ["input", "keyup", "change", "search"].forEach(evt => busSearchEl.addEventListener(evt, () => renderBusSchedule()));
-}
-if (busClearEl && busSearchEl) {
-  busClearEl.addEventListener("click", () => { busSearchEl.value = ""; renderBusSchedule(); busSearchEl.focus(); });
-}
 window.openBusModal = function() {
   document.getElementById("busEditId").value = "";
-  document.getElementById("busModalHeading").textContent = "Добавить рейс автовокзала";
+  document.getElementById("busModalHeading").textContent = "Добавить объявление / спецрейс автовокзала";
   document.getElementById("busRoute").value = "";
   document.getElementById("busTimes").value = "";
   document.getElementById("busDuration").value = "";
-  document.getElementById("busNote").value = "Справочно • уточнять в кассе";
+  document.getElementById("busNote").value = "Информация от диспетчера";
   document.getElementById("busModal").classList.add("open");
 };
 window.editBusRoute = function(id) {
@@ -1475,7 +1472,7 @@ window.submitBusRoute = async function() {
     intercityRoutes = sortBusRoutes([obj, ...intercityRoutes]);
     saveCache();
     renderBusSchedule();
-    try { await setDoc(doc(db, "radar_intercity", newId), withAdminKey(obj)); showToast("Рейс добавлен сверху у всех"); } catch (e) { showToast("Сохранено локально"); }
+    try { await setDoc(doc(db, "radar_intercity", newId), withAdminKey(obj)); showToast("Рейс добавлен у всех"); } catch (e) { showToast("Сохранено локально"); }
   }
 };
 window.deleteBusRoute = async function(id) {
@@ -1737,7 +1734,7 @@ function startRealtimeSync() {
   onSnapshot(doc(db, "radar_meta", "school_closures"), (snap) => { if (snap.exists()) { closureStatus = { ...defaultClosureStatus, ...snap.data() }; try { localStorage.setItem("sat_radar_closures", JSON.stringify(closureStatus)); } catch (e) {} renderClosures(); } }, () => {});
   onSnapshot(doc(db, "radar_meta", "jkh_status"), (snap) => { if (snap.exists()) { jkhData = { ...defaultJkhData, ...snap.data() }; try { localStorage.setItem("sat_radar_jkh", JSON.stringify(jkhData)); } catch (e) {} renderJkhBlock(); } }, () => {});
   onSnapshot(query(roadsCol, orderBy("order", "asc")), (snap) => { if (!snap.empty) { roads = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => !LEGACY_ROAD_IDS.includes(r.id)); saveCache(); renderRoads(); } }, () => {});
-  onSnapshot(query(intercityCol, orderBy("order", "asc")), (snap) => { if (!snap.empty) { intercityRoutes = sortBusRoutes(snap.docs.map(d => ({ id: d.id, ...d.data() }))); saveCache(); renderBusSchedule(); } }, () => {});
+  onSnapshot(query(intercityCol, orderBy("order", "asc")), (snap) => { intercityRoutes = sortBusRoutes(snap.docs.map(d => ({ id: d.id, ...d.data() }))); saveCache(); renderBusSchedule(); }, () => {});
   onSnapshot(query(roadReportsCol, orderBy("createdAt", "desc"), limit(30)), (snap) => { roadReports = snap.docs.map(d => ({ id: d.id, ...d.data() })); saveCache(); renderRoadReports(); renderStatsModal(); }, () => {});
   onSnapshot(query(servicesCol, orderBy("order", "asc")), (snap) => { if (!snap.empty) { services = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(s => !LEGACY_SERVICE_IDS.includes(s.id)); saveCache(); renderServices(); } }, () => {});
   onSnapshot(query(feedCol, orderBy("createdAt", "desc"), limit(50)), (snap) => { feed = snap.docs.map(d => ({ id: d.id, ...d.data() })); saveCache(); renderChips(); renderFeed(); renderStatsModal(); }, () => {});
@@ -1971,7 +1968,7 @@ function updateClock() {
   renderBulletins(); renderProjectNews(); renderRoadReports(); renderFeed();
 }
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js?v=20261202v19").then((reg) => {
+  navigator.serviceWorker.register("./sw.js?v=20261203v20").then((reg) => {
     reg.update().catch(() => {});
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") reg.update().catch(() => {});
