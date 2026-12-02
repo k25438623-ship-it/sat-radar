@@ -71,14 +71,25 @@ header { position: sticky; top: 0; z-index: 30; background: rgba(11, 14, 20, 0.9
 .service-card.vip .btn-call { background: var(--gold); color: #0b0e14; border-color: var(--gold); font-weight: 700; }
 .service-card.promo-slot { min-width: 230px; max-width: 230px; border: 1px dashed rgba(56, 189, 248, 0.45); background: linear-gradient(180deg, rgba(56, 189, 248, 0.07) 0%, var(--card) 100%); text-align: left; }
 .service-card.promo-slot .btn-call { background: var(--accent); color: #0b0e14; border-color: var(--accent); font-weight: 700; }
-.vitrine-wrap { display: flex; flex-direction: column; gap: 10px; }
-.vitrine-card { background: linear-gradient(180deg, rgba(56, 189, 248, 0.06) 0%, var(--card) 100%); border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: 16px; padding: 14px; }
-.vitrine-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-.vitrine-badge { display: inline-flex; align-items: center; font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #fbbf24; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.32); padding: 3px 8px; border-radius: 6px; }
-.vitrine-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 8px; overflow-wrap: anywhere; }
-.vitrine-brand-img { width: 100%; max-height: 240px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 10px; cursor: pointer; background: var(--bg); }
-.vitrine-desc { font-size: 13.5px; color: #e2e8f0; white-space: pre-line; overflow-wrap: anywhere; line-height: 1.55; }
-.vitrine-link-btn { display: inline-flex; align-items: center; justify-content: center; margin-top: 12px; text-decoration: none; background: var(--card-2); border: 1px solid rgba(56, 189, 248, 0.4); color: var(--accent); font-size: 12px; font-weight: 700; padding: 8px 12px; border-radius: 10px; }
+
+/* Компактные карточки Витрины города и окно просмотра */
+.vitrine-wrap { display: flex; flex-direction: column; gap: 8px; }
+.vitrine-compact-card { background: linear-gradient(180deg, rgba(245, 158, 11, 0.06) 0%, var(--card) 100%); border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 14px; padding: 10px 12px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: background 0.18s ease, border-color 0.18s ease; }
+.vitrine-compact-card:active { background: var(--card-2); border-color: rgba(245, 158, 11, 0.55); }
+.vitrine-thumb { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border); background: var(--bg); flex-shrink: 0; }
+.vitrine-thumb-placeholder { width: 48px; height: 48px; border-radius: 10px; border: 1px solid rgba(245, 158, 11, 0.3); background: rgba(245, 158, 11, 0.1); color: #fbbf24; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.vitrine-compact-info { flex: 1; min-width: 0; }
+.vitrine-compact-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 2px; }
+.vitrine-badge { display: inline-flex; align-items: center; font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #fbbf24; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.32); padding: 2px 7px; border-radius: 6px; }
+.vitrine-compact-time { font-size: 10px; color: var(--muted); white-space: nowrap; }
+.vitrine-compact-title { font-size: 14px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vitrine-compact-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+.vitrine-open-arrow { color: #fbbf24; font-size: 18px; font-weight: 700; flex-shrink: 0; padding-left: 2px; }
+
+.vitrine-detail-brand-img { width: 100%; max-height: 250px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); margin: 8px 0 12px; cursor: pointer; background: var(--bg); }
+.vitrine-detail-desc { font-size: 14px; color: #e2e8f0; white-space: pre-line; overflow-wrap: anywhere; line-height: 1.55; }
+.vitrine-link-btn { display: inline-flex; align-items: center; justify-content: center; margin-top: 14px; text-decoration: none; background: var(--card-2); border: 1px solid rgba(56, 189, 248, 0.45); color: var(--accent); font-size: 13px; font-weight: 700; padding: 10px 14px; border-radius: 11px; width: 100%; }
+
 .radar-tabs-wrap { display: flex; justify-content: flex-start; align-items: center; gap: 8px; margin: 16px 0 6px; flex-wrap: wrap; }
 .radar-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 13px; background: var(--card); border: 1px solid var(--border); }
 .radar-tab-btn { border: none; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; padding: 7px 13px; border-radius: 9px; cursor: pointer; transition: 0.18s; white-space: nowrap; }
@@ -252,11 +263,14 @@ body.is-admin .admin-only { display: inline-flex; }
 <button class="btn-inline-gold" onclick="openSupportRequestModal('Размещение службы на витрине')">+ Добавить службу</button>
 </div>
 <div class="services-scroll" id="servicesList"></div>
+
+<!-- Витрина города: компактные карточки, раскрываются при нажатии -->
 <div class="section-head" id="vitrineSectionHead">
-<div class="section-head-left"><h2>Витрина города</h2><small>Кафе и городские места Оскемена</small></div>
+<div class="section-head-left"><h2>Витрина города</h2><small>Нажмите на карточку, чтобы открыть описание</small></div>
 <button type="button" class="btn-inline-gold admin-only" onclick="openVitrineModal()">+ Добавить в витрину</button>
 </div>
 <div class="vitrine-wrap" id="vitrineList"></div>
+
 <div class="radar-tabs-wrap">
 <div class="radar-tabs" role="tablist">
 <button type="button" class="radar-tab-btn active" id="tabRoadsBtn" onclick="switchRadarTab('roads')">Трассы</button>
@@ -354,10 +368,32 @@ body.is-admin .admin-only { display: inline-flex; }
 <button class="btn-secondary" onclick="shareSummary()">Поделиться сводкой</button>
 </div>
 </div>
+
+<!-- Модальное окно просмотра карточки Витрины города -->
+<div class="modal-backdrop" id="vitrineDetailModal" onclick="closeModalOnBackdrop(event, 'vitrineDetailModal')">
+<div class="modal">
+<div class="bulletin-head" style="margin-bottom:8px;">
+<span class="vitrine-badge" id="vitrineDetailBadge">Городское место</span>
+<span class="bulletin-time" id="vitrineDetailTime"></span>
+</div>
+<h3 id="vitrineDetailTitle" style="font-size:18px;margin-bottom:4px;"></h3>
+<img id="vitrineDetailImg" class="vitrine-detail-brand-img" src="" alt="" style="display:none;" onclick="openLightbox(this.src)" />
+<div id="vitrineDetailDesc" class="vitrine-detail-desc"></div>
+<a id="vitrineDetailLink" class="vitrine-link-btn" href="#" target="_blank" rel="noopener noreferrer" style="display:none;"></a>
+<div class="item-actions admin-only" id="vitrineDetailAdminActions" style="margin-top:12px;">
+<button type="button" class="mini-btn" id="vitrineDetailEditBtn">Изменить</button>
+<button type="button" class="mini-btn danger" id="vitrineDetailDeleteBtn">Удалить</button>
+</div>
+<div style="margin-top:14px;">
+<button type="button" class="btn-secondary" style="width:100%" onclick="closeModal('vitrineDetailModal')">Закрыть</button>
+</div>
+</div>
+</div>
+
 <div class="modal-backdrop" id="vitrineModal">
 <div class="modal">
 <h3 id="vitrineModalHeading">Добавить запись в Витрину города</h3>
-<p class="modal-desc">Карточка сразу отображается на экране с фото/логотипом бренда и полным описанием (до 20 000 символов / ~3000 слов). Ссылки https:// и ники @username в описании становятся кликабельными автоматически.</p>
+<p class="modal-desc">В списке Витрины карточка встанет компактной строкой, а по нажатию откроется полностью с фото/логотипом и описанием (до 20 000 символов). Ссылки https:// и ники @username становятся кликабельными автоматически.</p>
 <input type="hidden" id="vitrineEditId" value="" />
 <div class="field"><label>Метка / категория</label><input type="text" id="vitrineBadge" maxlength="60" placeholder="Например: Кофейня или Городское место" /></div>
 <div class="field"><label>Заголовок (название)</label><input type="text" id="vitrineTitle" maxlength="160" placeholder="Например: MarmeLatte" /></div>
@@ -645,7 +681,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChang
 import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy, limit, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 const ADMIN_PIN = "202620272028";
 const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
-const APP_BUILD_VERSION = "2026-11-30-vitrine-v18";
+const APP_BUILD_VERSION = "2026-11-30-vitrine-v19";
 if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
   ["sat_radar_bulletins", "sat_radar_news", "sat_radar_services_v2", "sat_radar_roads_v2", "sat_radar_intercity", "sat_radar_road_reports", "sat_radar_feed", "sat_radar_vitrine"].forEach(k => localStorage.removeItem(k));
   localStorage.setItem("sat_radar_build_ver", APP_BUILD_VERSION);
@@ -1102,6 +1138,18 @@ window.openLightbox = function(src) {
   document.getElementById("lightbox").classList.add("open");
 };
 window.closeLightbox = function() { document.getElementById("lightbox").classList.remove("open"); };
+window.closeModalOnBackdrop = function(event, modalId) {
+  if (event && event.target && event.target.id === modalId) closeModal(modalId);
+};
+
+function getVitrineShortLine(item) {
+  const firstLine = String(item.description || "")
+    .split("\n")
+    .map(s => s.trim())
+    .find(Boolean) || "";
+  if (firstLine) return firstLine.length > 72 ? firstLine.slice(0, 72) + "…" : firstLine;
+  return "Нажмите, чтобы открыть карточку";
+}
 
 function renderVitrine() {
   const head = document.getElementById("vitrineSectionHead");
@@ -1113,15 +1161,67 @@ function renderVitrine() {
   if (!hasItems) return;
   vitrineItems.forEach(item => {
     const timeStr = formatClockTime(item.updatedAt || item.createdAt);
-    const photoHtml = item.photo ? `<img class="vitrine-brand-img" src="${item.photo}" alt="${escapeHtml(item.title || "Бренд")}" onclick="openLightbox(this.src)" />` : "";
-    const safeUrl = isSafeUrl(item.linkUrl) ? item.linkUrl.trim() : "";
-    const linkBtnHtml = safeUrl ? `<a class="vitrine-link-btn" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.linkLabel || "Открыть")} ↗</a>` : "";
+    const initial = (item.title || item.badge || "S").trim().charAt(0).toUpperCase() || "S";
+    const thumbHtml = item.photo
+      ? `<img class="vitrine-thumb" src="${item.photo}" alt="${escapeHtml(item.title || "Бренд")}" />`
+      : `<div class="vitrine-thumb-placeholder">${escapeHtml(initial)}</div>`;
     const card = document.createElement("div");
-    card.className = "vitrine-card";
-    card.innerHTML = `<div class="vitrine-head"><span class="vitrine-badge">${escapeHtml(item.badge || "Городское место")}</span><span class="bulletin-time">${timeStr ? `Обновлено в ${timeStr}` : formatRelativeTime(item.createdAt)}</span></div>${item.title ? `<div class="vitrine-title">${escapeHtml(item.title)}</div>` : ""}${photoHtml}<div class="vitrine-desc">${formatRichText(item.description || "")}</div>${linkBtnHtml}<div class="item-actions admin-only"><button class="mini-btn" onclick="editVitrineItem('${item.id}')">Изменить</button><button class="mini-btn danger" onclick="deleteVitrineItem('${item.id}')">Удалить</button></div>`;
+    card.className = "vitrine-compact-card";
+    card.onclick = () => openVitrineDetailModal(item.id);
+    card.innerHTML = `${thumbHtml}<div class="vitrine-compact-info"><div class="vitrine-compact-top"><span class="vitrine-badge">${escapeHtml(item.badge || "Городское место")}</span><span class="vitrine-compact-time">${timeStr ? `Обн. ${timeStr}` : formatRelativeTime(item.createdAt)}</span></div><div class="vitrine-compact-title">${escapeHtml(item.title || "Городское место")}</div><div class="vitrine-compact-sub">${escapeHtml(getVitrineShortLine(item))}</div></div><div class="vitrine-open-arrow">›</div>`;
     box.appendChild(card);
   });
 }
+
+window.openVitrineDetailModal = function(id) {
+  const item = vitrineItems.find(x => x.id === id);
+  if (!item) return;
+  const timeStr = formatClockTime(item.updatedAt || item.createdAt);
+  document.getElementById("vitrineDetailBadge").textContent = item.badge || "Городское место";
+  document.getElementById("vitrineDetailTime").textContent = timeStr ? `Обновлено в ${timeStr}` : formatRelativeTime(item.createdAt);
+  document.getElementById("vitrineDetailTitle").textContent = item.title || "Городское место";
+
+  const imgEl = document.getElementById("vitrineDetailImg");
+  if (item.photo) {
+    imgEl.src = item.photo;
+    imgEl.alt = item.title || "Бренд";
+    imgEl.style.display = "block";
+  } else {
+    imgEl.src = "";
+    imgEl.style.display = "none";
+  }
+
+  document.getElementById("vitrineDetailDesc").innerHTML = formatRichText(item.description || "");
+
+  const linkEl = document.getElementById("vitrineDetailLink");
+  const safeUrl = isSafeUrl(item.linkUrl) ? item.linkUrl.trim() : "";
+  if (safeUrl) {
+    linkEl.href = safeUrl;
+    linkEl.textContent = `${item.linkLabel || "Открыть"} ↗`;
+    linkEl.style.display = "inline-flex";
+  } else {
+    linkEl.href = "#";
+    linkEl.style.display = "none";
+  }
+
+  const editBtn = document.getElementById("vitrineDetailEditBtn");
+  const delBtn = document.getElementById("vitrineDetailDeleteBtn");
+  if (editBtn) {
+    editBtn.onclick = () => {
+      closeModal("vitrineDetailModal");
+      editVitrineItem(item.id);
+    };
+  }
+  if (delBtn) {
+    delBtn.onclick = async () => {
+      closeModal("vitrineDetailModal");
+      await deleteVitrineItem(item.id);
+    };
+  }
+
+  document.getElementById("vitrineDetailModal").classList.add("open");
+};
+
 window.openVitrineModal = function() {
   document.getElementById("vitrineEditId").value = "";
   document.getElementById("vitrineModalHeading").textContent = "Добавить запись в Витрину города";
