@@ -1,4 +1,5 @@
-const CACHE_NAME = "sat-radar-v20261130e";
+
+const CACHE_NAME = "sat-radar-v20261202v19";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
