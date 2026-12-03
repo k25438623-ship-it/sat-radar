@@ -154,8 +154,20 @@ header { position: sticky; top: 0; z-index: 30; background: rgba(11, 14, 20, 0.9
 .rail-chip-btn:active { border-color: var(--accent); color: var(--accent); }
 .rail-actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
 .rail-actions-grid-3 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-.rail-action-link { text-decoration: none; text-align: center; background: var(--card-2); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 8px 6px; font-size: 11.5px; font-weight: 700; font-family: inherit; display: flex; align-items: center; justify-content: center; }
+.rail-action-link { text-decoration: none; text-align: center; background: var(--card-2); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 8px 6px; font-size: 11.5px; font-weight: 700; font-family: inherit; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .rail-action-link.span-2 { grid-column: span 2; border-color: rgba(56, 189, 248, 0.38); color: var(--accent); }
+
+/* Панель мгновенных прямых результатов по лекарству */
+.pharm-results-drawer { display: none; background: var(--bg); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 12px; padding: 10px 11px; margin-bottom: 10px; }
+.pharm-results-drawer.open { display: block; }
+.pharm-results-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.pharm-results-title { font-size: 12.5px; font-weight: 700; color: var(--accent); overflow-wrap: anywhere; }
+.pharm-results-hint { font-size: 11px; color: var(--muted); margin-bottom: 8px; line-height: 1.4; }
+.pharm-direct-list { display: flex; flex-direction: column; gap: 6px; }
+.pharm-direct-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-decoration: none; background: var(--card-2); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 9px 10px; font-size: 12px; font-weight: 700; }
+.pharm-direct-btn span { color: var(--accent); font-size: 11px; white-space: nowrap; }
+.pharm-direct-btn.warn-border { border-color: rgba(245, 158, 11, 0.42); }
+.pharm-direct-btn.warn-border span { color: #fbbf24; }
 
 .status-badge { padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; white-space: nowrap; }
 .st-open { background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
@@ -412,9 +424,9 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 </div>
 
-<!-- Гибридный блок Аптеки Оскемена и поиск лекарств сразу после ЖКХ -->
+<!-- Прямой блок Аптеки Оскемена и поиск лекарств без Google -->
 <div class="section-head">
-<div class="section-head-left"><h2>Аптеки Оскемена · Поиск лекарств</h2><small>Поиск препаратов, каталог i-teka Оскемен и аптеки 24/7</small></div>
+<div class="section-head-left"><h2>Аптеки Оскемена · Поиск лекарств</h2><small>Прямой переход в аптеки города, инструкция Видаль и 24/7</small></div>
 <div style="display:flex;gap:6px;align-items:center">
 <a class="btn-inline-add" href="tel:1406">1406</a>
 <a class="btn-inline-add" href="tel:103">103</a>
@@ -422,16 +434,27 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 <div class="rail-box-card" id="pharmacyBlock" style="margin-top:0;">
 <div class="rail-search-row">
-<input type="text" id="pharmacyQueryInput" class="rail-search-input" placeholder="Лекарство или вопрос (Индап, Цитрамон, повышает давление...)" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();searchPharmacySmart();}" />
+<input type="text" id="pharmacyQueryInput" class="rail-search-input" placeholder="Введите лекарство (Индап, Цитрамон, Нурофен...)" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();searchPharmacySmart();}" />
 <button type="button" class="rail-search-btn" onclick="searchPharmacySmart()">Найти</button>
 </div>
 <div class="rail-chips-row">
 <button type="button" class="rail-chip-btn" onclick="quickPharmacySearch('Парацетамол')">Парацетамол</button>
 <button type="button" class="rail-chip-btn" onclick="quickPharmacySearch('Нурофен')">Нурофен</button>
 <button type="button" class="rail-chip-btn" onclick="quickPharmacySearch('Цитрамон')">Цитрамон</button>
+<button type="button" class="rail-chip-btn" onclick="quickPharmacySearch('Индап')">Индап</button>
 <button type="button" class="rail-chip-btn" onclick="quickPharmacySearch('повышает давление')">Повышает давление</button>
-<button type="button" class="rail-chip-btn" onclick="quickPharmacySearch('от боли в горле')">От горла</button>
 </div>
+
+<!-- Мгновенно раскрывающаяся панель прямых кнопок для введённого лекарства -->
+<div class="pharm-results-drawer" id="pharmResultsDrawer">
+<div class="pharm-results-head">
+<div class="pharm-results-title" id="pharmResultsTitle">Варианты для препарата</div>
+<button type="button" class="mini-btn" onclick="closePharmDrawer()">✕</button>
+</div>
+<div class="pharm-results-hint" id="pharmResultsHint">Название скопировано в буфер обмена — выберите аптеку или инструкцию ниже:</div>
+<div class="pharm-direct-list" id="pharmDirectList"></div>
+</div>
+
 <div class="rail-actions-grid-3">
 <a class="rail-action-link" href="https://2gis.kz/ust-kamenogorsk/search/%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%BE%D1%81%D1%83%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B5%20%D0%B0%D0%BF%D1%82%D0%B5%D0%BA%D0%B8" target="_blank" rel="noopener noreferrer">Аптеки 24/7 рядом</a>
 <a class="rail-action-link" href="https://i-teka.kz/ustkamenogorsk" target="_blank" rel="noopener noreferrer">i-teka (Оскемен)</a>
@@ -775,7 +798,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChang
 import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy, limit, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 const ADMIN_PIN = "202620272028";
 const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
-const APP_BUILD_VERSION = "2026-12-03-pharmacy-hybrid-v24";
+const APP_BUILD_VERSION = "2026-12-03-pharmacy-direct-panel-v25";
 if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
   ["sat_radar_bulletins", "sat_radar_news", "sat_radar_services_v2", "sat_radar_roads_v2", "sat_radar_intercity", "sat_radar_road_reports", "sat_radar_feed", "sat_radar_vitrine"].forEach(k => localStorage.removeItem(k));
   localStorage.setItem("sat_radar_build_ver", APP_BUILD_VERSION);
@@ -870,22 +893,53 @@ window.quickRailDest = function(city) {
   window.searchRailDest(city);
 };
 
+function copyToClipboardSilent(text) {
+  if (!text || !navigator.clipboard) return;
+  navigator.clipboard.writeText(text).catch(() => {});
+}
+window.closePharmDrawer = function() {
+  const drawer = document.getElementById("pharmResultsDrawer");
+  if (drawer) drawer.classList.remove("open");
+};
 window.searchPharmacySmart = function(customQuery) {
   const input = document.getElementById("pharmacyQueryInput");
   const raw = (typeof customQuery === "string" ? customQuery : (input ? input.value : "")).trim();
+  const drawer = document.getElementById("pharmResultsDrawer");
+  const titleEl = document.getElementById("pharmResultsTitle");
+  const hintEl = document.getElementById("pharmResultsHint");
+  const listEl = document.getElementById("pharmDirectList");
   if (!raw) {
     window.open("https://i-teka.kz/ustkamenogorsk", "_blank", "noopener,noreferrer");
     return;
   }
+  copyToClipboardSilent(raw);
+  const encoded = encodeURIComponent(raw);
   const words = raw.split(/\s+/);
   const looksLikeSymptom = words.length >= 2 && /(от|для|при|повыша|понижа|болит|боль|давлен|температур|кашл|горл|живот|аллерг|почк|диализ|сердц)/i.test(raw);
-  if (looksLikeSymptom) {
-    const gUrl = "https://www.google.com/search?q=" + encodeURIComponent(`препараты ${raw} противопоказания аптеки Усть-Каменогорск`);
-    window.open(gUrl, "_blank", "noopener,noreferrer");
-  } else {
-    const directPharmacyUrl = "https://daribar.kz/search?q=" + encodeURIComponent(raw);
-    window.open(directPharmacyUrl, "_blank", "noopener,noreferrer");
+  if (titleEl) titleEl.textContent = `Результаты для: «${raw}»`;
+  if (hintEl) {
+    hintEl.textContent = looksLikeSymptom
+      ? "Подобраны прямые справочники по симптомам и аптеки Оскемена:"
+      : "Название скопировано в буфер — откройте нужную аптеку или инструкцию напрямую:";
   }
+  if (listEl) {
+    if (looksLikeSymptom) {
+      listEl.innerHTML = `
+        <a class="pharm-direct-btn" href="https://www.vidal.kz/poisk_preparatov?q=${encoded}" target="_blank" rel="noopener noreferrer">📖 Видаль: подбор и противопоказания <span>Открыть ↗</span></a>
+        <a class="pharm-direct-btn" href="https://oskemen.europharma.kz/search?q=${encoded}" target="_blank" rel="noopener noreferrer">💊 Еврофарма (Оскемен) · Наличие и цены <span>Открыть ↗</span></a>
+        <a class="pharm-direct-btn" href="https://i-teka.kz/ustkamenogorsk" target="_blank" rel="noopener noreferrer">🏥 i-teka (Оскемен) · Все аптеки города <span>Открыть ↗</span></a>
+      `;
+    } else {
+      listEl.innerHTML = `
+        <a class="pharm-direct-btn" href="https://oskemen.europharma.kz/search?q=${encoded}" target="_blank" rel="noopener noreferrer">💊 Еврофарма (Оскемен) · Цены и наличие <span>Открыть ↗</span></a>
+        <a class="pharm-direct-btn" href="https://i-teka.kz/ustkamenogorsk" target="_blank" rel="noopener noreferrer">🏥 i-teka (Оскемен) · Вставить «${escapeHtml(raw)}» <span>Открыть ↗</span></a>
+        <a class="pharm-direct-btn" href="https://2gis.kz/ust-kamenogorsk/search/${encoded}" target="_blank" rel="noopener noreferrer">📍 2ГИС · Аптеки Оскемена с «${escapeHtml(raw)}» <span>На карте ↗</span></a>
+        <a class="pharm-direct-btn warn-border" href="https://www.vidal.kz/poisk_preparatov?q=${encoded}" target="_blank" rel="noopener noreferrer">⚠️ Видаль: инструкция и противопоказания <span>Проверить ↗</span></a>
+      `;
+    }
+  }
+  if (drawer) drawer.classList.add("open");
+  showToast(`Скопировано: ${raw}`);
 };
 window.quickPharmacySearch = function(text) {
   const input = document.getElementById("pharmacyQueryInput");
@@ -2032,7 +2086,7 @@ function updateClock() {
   renderBulletins(); renderProjectNews(); renderRoadReports(); renderFeed();
 }
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js?v=20261203v24").then((reg) => {
+  navigator.serviceWorker.register("./sw.js?v=20261203v25").then((reg) => {
     reg.update().catch(() => {});
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") reg.update().catch(() => {});
