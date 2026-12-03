@@ -424,7 +424,7 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 </div>
 
-<!-- Прямой блок Аптеки Оскемена и поиск лекарств без Google -->
+<!-- Прямой блок Аптеки Оскемена и поиск лекарств -->
 <div class="section-head">
 <div class="section-head-left"><h2>Аптеки Оскемена · Поиск лекарств</h2><small>Прямой переход в аптеки города, инструкция Видаль и 24/7</small></div>
 <div style="display:flex;gap:6px;align-items:center">
@@ -798,7 +798,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChang
 import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy, limit, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 const ADMIN_PIN = "202620272028";
 const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
-const APP_BUILD_VERSION = "2026-12-03-pharmacy-direct-panel-v25";
+const APP_BUILD_VERSION = "2026-12-03-pharmacy-no-2gis-drug-v26";
 if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
   ["sat_radar_bulletins", "sat_radar_news", "sat_radar_services_v2", "sat_radar_roads_v2", "sat_radar_intercity", "sat_radar_road_reports", "sat_radar_feed", "sat_radar_vitrine"].forEach(k => localStorage.removeItem(k));
   localStorage.setItem("sat_radar_build_ver", APP_BUILD_VERSION);
@@ -933,7 +933,6 @@ window.searchPharmacySmart = function(customQuery) {
       listEl.innerHTML = `
         <a class="pharm-direct-btn" href="https://oskemen.europharma.kz/search?q=${encoded}" target="_blank" rel="noopener noreferrer">💊 Еврофарма (Оскемен) · Цены и наличие <span>Открыть ↗</span></a>
         <a class="pharm-direct-btn" href="https://i-teka.kz/ustkamenogorsk" target="_blank" rel="noopener noreferrer">🏥 i-teka (Оскемен) · Вставить «${escapeHtml(raw)}» <span>Открыть ↗</span></a>
-        <a class="pharm-direct-btn" href="https://2gis.kz/ust-kamenogorsk/search/${encoded}" target="_blank" rel="noopener noreferrer">📍 2ГИС · Аптеки Оскемена с «${escapeHtml(raw)}» <span>На карте ↗</span></a>
         <a class="pharm-direct-btn warn-border" href="https://www.vidal.kz/poisk_preparatov?q=${encoded}" target="_blank" rel="noopener noreferrer">⚠️ Видаль: инструкция и противопоказания <span>Проверить ↗</span></a>
       `;
     }
@@ -2086,7 +2085,7 @@ function updateClock() {
   renderBulletins(); renderProjectNews(); renderRoadReports(); renderFeed();
 }
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js?v=20261203v25").then((reg) => {
+  navigator.serviceWorker.register("./sw.js?v=20261203v26").then((reg) => {
     reg.update().catch(() => {});
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") reg.update().catch(() => {});
