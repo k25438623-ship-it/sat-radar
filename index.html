@@ -247,6 +247,23 @@ body.is-admin .admin-only { display: inline-flex; }
 .lightbox.open { display: flex; }
 .lightbox img { max-width: 100%; max-height: 85vh; border-radius: 12px; }
 .toast { position: fixed; top: 66px; left: 50%; transform: translateX(-50%); background: #1e293b; color: #fff; border: 1px solid var(--border); padding: 8px 14px; border-radius: 999px; font-size: 12px; z-index: 60; display: none; }
+
+/* Модальное окно генератора карточек для шеринга (WhatsApp / Stories) */
+.share-card-options { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }
+.share-option-btn { width: 100%; text-align: left; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; color: var(--text); cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; transition: border-color 0.18s ease, background 0.18s ease; }
+.share-option-btn:active { background: var(--card-2); border-color: var(--accent); }
+.share-option-btn.featured { border-color: rgba(56, 189, 248, 0.45); background: linear-gradient(180deg, rgba(56, 189, 248, 0.1) 0%, var(--bg) 100%); }
+.share-option-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.share-option-icon { width: 40px; height: 40px; border-radius: 11px; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.3); color: var(--accent); font-size: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.share-option-btn.gold .share-option-icon { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.32); color: #fbbf24; }
+.share-option-btn.neutral .share-option-icon { background: var(--card-2); border-color: var(--border); color: var(--muted); }
+.share-option-title { font-size: 13.5px; font-weight: 700; color: var(--text); }
+.share-option-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+.share-option-arrow { color: var(--accent); font-size: 18px; font-weight: 700; flex-shrink: 0; }
+.share-preview-box { display: none; margin-top: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 10px; text-align: center; }
+.share-preview-box.show { display: block; }
+.share-preview-box img { width: 100%; max-height: 340px; object-fit: contain; border-radius: 10px; border: 1px solid var(--border); }
+.share-preview-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -792,13 +809,63 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 </div>
 </div>
+
+<!-- Модальное окно выбора карточки для шеринга -->
+<div class="modal-backdrop" id="shareCardsModal" onclick="closeModalOnBackdrop(event, 'shareCardsModal')">
+<div class="modal">
+<h3>Поделиться карточкой SÄT · Радар ВКО</h3>
+<p class="modal-desc">Карточка собирается из актуальных данных радара и отправляется готовой картинкой в WhatsApp, Telegram или Stories вместе со ссылкой на сайт.</p>
+<div class="share-card-options">
+<button type="button" class="share-option-btn featured" onclick="generateAndShareCard('city')">
+<div class="share-option-left">
+<div class="share-option-icon">🌫</div>
+<div>
+<div class="share-option-title">Карточка «Город, НМУ и школы»</div>
+<div class="share-option-sub" id="shareCityOptionSub">Погода, воздух/НМУ, занятия и выбранный район Оскемена</div>
+</div>
+</div>
+<span class="share-option-arrow">›</span>
+</button>
+<button type="button" class="share-option-btn gold" onclick="generateAndShareCard('roads')">
+<div class="share-option-left">
+<div class="share-option-icon">🛣</div>
+<div>
+<div class="share-option-title">Карточка «Трассы ВКО (8 направлений)»</div>
+<div class="share-option-sub">Актуальные статусы выездов из Оскемена для водителей и попутчиков</div>
+</div>
+</div>
+<span class="share-option-arrow">›</span>
+</button>
+<button type="button" class="share-option-btn neutral" onclick="shareSummaryTextOnly()">
+<div class="share-option-left">
+<div class="share-option-icon">📋</div>
+<div>
+<div class="share-option-title">Отправить текстом (без картинки)</div>
+<div class="share-option-sub">Короткая текстовая сводка со ссылкой для быстрого пересыла</div>
+</div>
+</div>
+<span class="share-option-arrow">›</span>
+</button>
+</div>
+<div class="share-preview-box" id="sharePreviewBox">
+<img id="sharePreviewImg" src="" alt="Карточка сводки SÄT" />
+<div class="share-preview-actions">
+<button type="button" class="btn-secondary" id="shareDownloadBtn">Сохранить PNG</button>
+<button type="button" class="btn-primary" id="shareSendAgainBtn">Отправить ещё раз</button>
+</div>
+</div>
+<div style="margin-top:12px;">
+<button type="button" class="btn-secondary" style="width:100%" onclick="closeModal('shareCardsModal')">Закрыть</button>
+</div>
+</div>
+</div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy, limit, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 const ADMIN_PIN = "202620272028";
 const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
-const APP_BUILD_VERSION = "2026-12-03-pharmacy-no-2gis-drug-v26";
+const APP_BUILD_VERSION = "2026-12-06-share-cards-canvas-v27";
 if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
   ["sat_radar_bulletins", "sat_radar_news", "sat_radar_services_v2", "sat_radar_roads_v2", "sat_radar_intercity", "sat_radar_road_reports", "sat_radar_feed", "sat_radar_vitrine"].forEach(k => localStorage.removeItem(k));
   localStorage.setItem("sat_radar_build_ver", APP_BUILD_VERSION);
@@ -843,7 +910,7 @@ let authorsList = [];
 let supportRequests = [];
 let roadsLastUpdatedTs = Number(localStorage.getItem("sat_radar_roads_ts") || Date.now());
 let myPostIds = new Set(JSON.parse(localStorage.getItem("sat_radar_my_posts") || "[]"));
-const defaultClosureStatus = { schools: "🟢 Школы (1–11 классы): занятия в штатном режиме", collegesUni: "🟢 Колледжи и вузы: занятия по расписанию", updatedLabel: "30 ноября 2026", updatedAt: Date.now() };
+const defaultClosureStatus = { schools: "🟢 Школы (1–11 классы): занятия в штатном режиме", collegesUni: "🟢 Колледжи и вузы: занятия по расписанию", updatedLabel: "6 декабря 2026", updatedAt: Date.now() };
 let closureStatus = JSON.parse(localStorage.getItem("sat_radar_closures")) || { ...defaultClosureStatus };
 const defaultJkhData = { status: "🟢 Крупных отключений света, воды и тепла в городе не объявлено", tariffLight: 22.0, tariffWater: 140.0, tariffGas: 45.0, urlLight: "https://besk.kz/", urlWater: "https://ukg-vodokanal.kz/", urlHeat: "https://ukteplo.kz/", urlGas: "https://www.aimaq.kz/" };
 let jkhData = JSON.parse(localStorage.getItem("sat_radar_jkh")) || { ...defaultJkhData };
@@ -1204,21 +1271,21 @@ function requireGoogleAuth(nextAction) {
   }
 }
 const defaultBulletins = [
-  { id: "bul-2026-11-28-evening", priority: "urgent", title: "Официальные данные РГП «Казгидромет» · г. Оскемен (28 ноября, вечер)", body: "• Погода: облачно, осадки (дождь, снег), гололёд, низовая метель.\n• Температура воздуха: понижение с 0…+2 °C до -5…-7 °C, на дорогах гололедица.\n• Ветер (штормовое предупреждение): юго-западный с порывами 15–20 м/с (днём временами 23–28 м/с).\n• Воздух (НМУ): предупреждения о неблагоприятных метеоусловиях (НМУ) по г. Оскемен не объявлено.", photo: "", createdAt: Date.now(), updatedAt: Date.now() }
+  { id: "bul-2026-12-06-day", priority: "urgent", title: "Официальные данные РГП «Казгидромет» · г. Оскемен (6 декабря)", body: "• Погода: переменная облачность, без осадков, ночью и утром по городу туман. После утренних -28…-32 °C днём воздух прогреется до -15…-17 °C.\n• Ветер: спокойный, слабый — 2–7 м/с.\n• Воздух (НМУ): сохраняются неблагоприятные метеоусловия для рассеивания примесей — в низинах ощущается смог, прогулки лучше сократить.", photo: "", createdAt: Date.now(), updatedAt: Date.now() }
 ];
 const defaultServices = [
   { id: "srv-112", title: "112 · Служба спасения", desc: "Экстренная помощь на трассах ВКО и в городе (бесплатно)", phone: "112", vip: false, order: 1 },
   { id: "srv-109", title: "109 · iKomek Оскемен", desc: "Единый контакт-центр: свет, вода, дороги, ЖКХ города", phone: "109", vip: false, order: 2 }
 ];
 const defaultRoads = [
-  { id: "ridder", order: 1, name: "Оскемен — Риддер", status: "open", note: "Движение по трассе открыто для всех видов транспорта (утреннее ограничение для грузовых и автобусов на участке Белоусовка — Риддер снято). Местами сохраняются снежный накат и гололёд — соблюдайте дистанцию." },
-  { id: "altai", order: 2, name: "Оскемен — Алтай / Бухтарма", status: "open", note: "Проезд по направлению открыт для всех видов транспорта. На Осиновском перевале сохраняются снежный накат, низовая метель и гололёд — будьте внимательны на подъёмах и спусках." },
-  { id: "serebryansk", order: 3, name: "Оскемен — Серебрянск", status: "open", note: "Движение по трассе открыто для всех видов транспорта. На подъёмах и поворотах местами гололёд и порывистый ветер." },
-  { id: "kurchum", order: 4, name: "Оскемен — Самарское — Курчум", status: "open", note: "Движение по направлению открыто для всех видов транспорта. На перевальных участках местами гололёд и низовая метель." },
-  { id: "shemonaikha", order: 5, name: "Оскемен — Шемонаиха (граница РФ)", status: "open", note: "Движение по трассе полностью открыто для всех видов транспорта (утреннее ограничение для грузовых и автобусов на участке с. Предгорное — граница РФ снято). Местами сохраняется гололёд и порывистый ветер." },
-  { id: "zaisan", order: 6, name: "Оскемен — Калбатау — Зайсан — Майкапчагай", status: "open", note: "Трасса открыта для всех видов транспорта. По направлению местами гололёд и сильный порывистый ветер." },
-  { id: "astana", order: 7, name: "Оскемен — Семей — Павлодар — Астана", status: "open", note: "Магистраль открыта для всех видов транспорта. Местами скользко и порывистый ветер." },
-  { id: "almaty", order: 8, name: "Оскемен — Калбатау — Аягоз — Алматы", status: "open", note: "Проезд по направлению открыт для всех видов транспорта. Местами гололёд и сильный боковой ветер." }
+  { id: "ridder", order: 1, name: "Оскемен — Риддер", status: "open", note: "Участок «Усть-Каменогорск – Риддер – граница РФ», 15–105 км (от п. Белоусовка до г. Риддер): ночное ограничение для автобусов и дизельных авто снято, движение открыто для всех видов транспорта. На горных поворотах местами гололедица." },
+  { id: "altai", order: 2, name: "Оскемен — Алтай / Бухтарма", status: "open", note: "Участок «Усть-Каменогорск – Алтай – Улкен Нарын – Катон-Карагай – Рахмановские ключи», 7–450 км (от с. Ушановское до Рахмановских ключей): движение возобновлено для всех видов транспорта. На серпантинах и перевалах возможен туман и снежный накат." },
+  { id: "serebryansk", order: 3, name: "Оскемен — Серебрянск", status: "open", note: "Направление открыто в штатном режиме, ограничений со стороны «КазАвтоЖола» нет. Узкая трасса вдоль Иртыша — соблюдайте дистанцию и будьте осторожны на поворотах." },
+  { id: "kurchum", order: 4, name: "Оскемен — Самарское — Курчум", status: "open", note: "Направление открыто для всех видов транспорта, ограничений движения не вводилось. На Таргынском перевале и открытых участках возможен туман и гололедица." },
+  { id: "shemonaikha", order: 5, name: "Оскемен — Шемонаиха (граница РФ)", status: "open", note: "Участок «Алматы – Талдыкорган – Усть-Каменогорск – Шемонаиха – граница РФ», 1104–1212 км (от с. Глубокое до границы РФ): ночной запрет для дизельного и общественного транспорта снят, проезд открыт для всех." },
+  { id: "zaisan", order: 6, name: "Оскемен — Калбатау — Зайсан — Майкапчагай", status: "open", note: "Участок «Граница КНР – Майкапшагай – Зайсан – Калбатау – Семей – Павлодар – граница РФ», 1103–1256 км (от границы области Абай до г. Зайсан): ограничения сняты, движение открыто для всех видов транспорта." },
+  { id: "astana", order: 7, name: "Оскемен — Семей — Павлодар — Астана", status: "open", note: "Участок «Усть-Каменогорск – Семей», 12–198 км (от с. Казачье через с. Таврическое и границу области Абай до г. Семей): движение открыто для всех видов транспорта. В степи местами туман." },
+  { id: "almaty", order: 8, name: "Оскемен — Калбатау — Аягоз — Алматы", status: "open", note: "Участок «Алматы – Талдыкорган – Усть-Каменогорск – Шемонаиха – граница РФ», 971–1062 км (пост «Рубеж» – граница области Абай – с. Калбатау) и далее до Аягоза: движение открыто для всех видов транспорта." }
 ];
 const LEGACY_ROAD_IDS = ["samarskoe", "semey", "ayagoz", "katon", "glubokoe"];
 let bulletins = JSON.parse(localStorage.getItem("sat_radar_bulletins")) || defaultBulletins;
@@ -1939,12 +2006,374 @@ window.submitReport = async function() {
   closeModal("reportModal");
   try { const ref = await addDoc(feedCol, item); rememberMyPost(ref.id); renderFeed(); showToast("Отметка опубликована для всех"); } catch (e) { showToast("Ошибка публикации (проверьте правила Firestore)"); }
 };
-window.shareSummary = function() {
+function drawCanvasRoundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function wrapCanvasLines(ctx, text, x, y, maxWidth, lineHeight, maxLines = 6) {
+  const paragraphs = String(text || "").split("\n");
+  let currentY = y;
+  let linesDrawn = 0;
+  for (let p = 0; p < paragraphs.length; p++) {
+    const words = paragraphs[p].trim().split(/\s+/).filter(Boolean);
+    if (words.length === 0) continue;
+    let line = "";
+    for (let n = 0; n < words.length; n++) {
+      const testLine = line ? (line + " " + words[n]) : words[n];
+      if (ctx.measureText(testLine).width > maxWidth && line) {
+        if (linesDrawn >= maxLines - 1) {
+          ctx.fillText(line + "…", x, currentY);
+          return currentY + lineHeight;
+        }
+        ctx.fillText(line, x, currentY);
+        linesDrawn++;
+        currentY += lineHeight;
+        line = words[n];
+      } else {
+        line = testLine;
+      }
+    }
+    if (line) {
+      if (linesDrawn >= maxLines - 1 && p < paragraphs.length - 1) {
+        ctx.fillText(line + "…", x, currentY);
+        return currentY + lineHeight;
+      }
+      ctx.fillText(line, x, currentY);
+      linesDrawn++;
+      currentY += lineHeight;
+      if (linesDrawn >= maxLines) return currentY;
+    }
+  }
+  return currentY;
+}
+
+function extractLiveCityCardData() {
+  const now = new Date();
+  const dateStr = now.toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
+  const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+  const topBul = (Array.isArray(bulletins) && bulletins.length > 0) ? bulletins[0] : defaultBulletins[0];
+  const bulText = `${topBul?.title || ""}\n${topBul?.body || ""}`;
+
+  // Пытаемся вытащить температуру и ветер из верхней официальной сводки, если они там указаны
+  const tempMatches = bulText.match(/[+-]?\d+(?:…|\.\.|-)\s*[+-]?\d+\s*°C|[+-]?\d+\s*°C/gi);
+  let tempDisplay = "Оскемен · Сегодня";
+  if (tempMatches && tempMatches.length > 0) {
+    tempDisplay = tempMatches[tempMatches.length - 1].replace(/\s+/g, " ").trim();
+  }
+
+  const windMatch = bulText.match(/(\d+(?:–|-|—)\d+\s*м\/с)/i);
+  const windDisplay = windMatch ? `Ветер: ${windMatch[1]}` : "Ветер: спокойный / по сводке";
+
+  // Определяем статус воздуха / НМУ
+  let airStatus = "Воздух / НМУ · См. сводку города";
+  let airColor = "#38bdf8";
+  let airBadgeBg = "rgba(56, 189, 248, 0.16)";
+  const districtPosts = selectedDistrict !== "Все" ? feed.filter(f => f.district === selectedDistrict) : feed;
+  const smogPost = districtPosts.find(f => /смог|нму|дым|запах/i.test(`${f.type} ${f.note}`));
+
+  if (smogPost) {
+    airStatus = `${smogPost.district}: ${smogPost.type.replace(/^[^а-яА-Яa-zA-Z0-9]+/, "").trim()}`;
+    airColor = "#fbbf24";
+    airBadgeBg = "rgba(245, 158, 11, 0.18)";
+  } else if (/не объявлено|чистый|в норме/i.test(bulText)) {
+    airStatus = "НМУ не объявлено · Воздух в пределах нормы";
+    airColor = "#34d399";
+    airBadgeBg = "rgba(16, 185, 129, 0.16)";
+  } else if (/нму|неблагоприятн|смог|примес|загрязнен/i.test(bulText)) {
+    airStatus = "НМУ · Повышенное накопление примесей / смог";
+    airColor = "#fbbf24";
+    airBadgeBg = "rgba(245, 158, 11, 0.18)";
+  }
+
+  // Текст сводки: либо последняя отметка по выбранному району, либо сводка из bulletins
+  let summaryTitle = topBul?.title || "Оперативная сводка по Оскемену";
+  let summaryBody = (topBul?.body || "").replace(/•\s*/g, "").trim();
+  if (selectedDistrict !== "Все" && districtPosts.length > 0) {
+    const latest = districtPosts[0];
+    summaryTitle = `Район ${selectedDistrict} · ${latest.type}`;
+    summaryBody = latest.note || summaryBody;
+  }
+
+  const schoolsClean = (closureStatus.schools || defaultClosureStatus.schools).replace(/^[🟢🟡🔴]\s*/, "");
+  const jkhClean = (jkhData.status || defaultJkhData.status).replace(/^[🟢🟡🔴]\s*/, "");
+
+  return {
+    dateStr,
+    timeStr,
+    districtLabel: selectedDistrict === "Все" ? "Оскемен · Все районы" : `Оскемен · Район: ${selectedDistrict}`,
+    tempDisplay,
+    windDisplay,
+    airStatus,
+    airColor,
+    airBadgeBg,
+    schoolsClean,
+    jkhClean,
+    summaryTitle,
+    summaryBody
+  };
+}
+
+function renderShareCanvas(mode) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1080;
+  canvas.height = 1350;
+  const ctx = canvas.getContext("2d");
+
+  // Глубокий тёмный фон в стиле SÄT · Радар ВКО
+  const bg = ctx.createLinearGradient(0, 0, 0, 1350);
+  bg.addColorStop(0, "#0b0e14");
+  bg.addColorStop(1, "#121824");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, 1080, 1350);
+
+  // Неоново-голубое свечение сверху
+  const glow = ctx.createRadialGradient(180, 110, 20, 180, 110, 520);
+  glow.addColorStop(0, "rgba(56, 189, 248, 0.18)");
+  glow.addColorStop(1, "rgba(56, 189, 248, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, 1080, 620);
+
+  const cityInfo = extractLiveCityCardData();
+
+  // Логотип SÄT
+  const logoGrad = ctx.createLinearGradient(64, 64, 186, 130);
+  logoGrad.addColorStop(0, "#0ea5e9");
+  logoGrad.addColorStop(1, "#2563eb");
+  drawCanvasRoundRect(ctx, 64, 64, 122, 66, 16);
+  ctx.fillStyle = logoGrad;
+  ctx.fill();
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "800 35px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+  ctx.fillText("SÄT", 90, 109);
+
+  ctx.fillStyle = "#f1f5f9";
+  ctx.font = "700 42px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+  ctx.fillText("Радар ВКО", 208, 102);
+
+  ctx.fillStyle = "#94a3b8";
+  ctx.font = "500 26px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+  ctx.fillText(`${cityInfo.districtLabel} · ${cityInfo.dateStr}, ${cityInfo.timeStr}`, 208, 138);
+
+  if (mode === "city") {
+    // Блок 1: Температура и ветер
+    drawCanvasRoundRect(ctx, 64, 178, 952, 205, 26);
+    ctx.fillStyle = "#131822";
+    ctx.fill();
+    ctx.strokeStyle = "#232c3d";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = "800 76px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    ctx.fillText(cityInfo.tempDisplay, 102, 275);
+
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "500 30px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    ctx.fillText(cityInfo.windDisplay, 102, 340);
+
+    // Блок 2: Воздух / НМУ
+    drawCanvasRoundRect(ctx, 64, 405, 952, 165, 26);
+    ctx.fillStyle = "#131822";
+    ctx.fill();
+    ctx.strokeStyle = cityInfo.airColor === "#fbbf24" ? "rgba(245, 158, 11, 0.45)" : "#232c3d";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "700 23px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    ctx.fillText("ВОЗДУХ И МЕТЕОУСЛОВИЯ (НМУ)", 102, 456);
+
+    ctx.fillStyle = cityInfo.airColor;
+    ctx.font = "700 35px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    wrapCanvasLines(ctx, cityInfo.airStatus, 102, 515, 880, 42, 2);
+
+    // Блок 3: Школы и ЖКХ
+    drawCanvasRoundRect(ctx, 64, 592, 952, 168, 26);
+    ctx.fillStyle = "#131822";
+    ctx.fill();
+    ctx.strokeStyle = "#232c3d";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#34d399";
+    ctx.font = "700 28px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    wrapCanvasLines(ctx, `● ${cityInfo.schoolsClean}`, 102, 652, 880, 36, 2);
+
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "500 26px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    wrapCanvasLines(ctx, `● ЖКХ: ${cityInfo.jkhClean}`, 102, 718, 880, 34, 2);
+
+    // Блок 4: Актуальная сводка дня / района
+    drawCanvasRoundRect(ctx, 64, 782, 952, 342, 26);
+    ctx.fillStyle = "#131822";
+    ctx.fill();
+    ctx.strokeStyle = "#232c3d";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = "700 30px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    const nextY = wrapCanvasLines(ctx, cityInfo.summaryTitle, 102, 840, 880, 38, 2);
+
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "400 27px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    wrapCanvasLines(ctx, cityInfo.summaryBody, 102, nextY + 12, 880, 38, 5);
+  } else {
+    // Режим карточки «Трассы ВКО»
+    ctx.fillStyle = "#f1f5f9";
+    ctx.font = "700 34px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    ctx.fillText("Статус трасс из Оскемена (ВКО)", 64, 198);
+
+    const statusBadgeMap = {
+      open: { label: "Открыто", bg: "rgba(16, 185, 129, 0.16)", fg: "#34d399", border: "rgba(16, 185, 129, 0.38)" },
+      warn: { label: "Ограничение", bg: "rgba(234, 179, 8, 0.16)", fg: "#facc15", border: "rgba(234, 179, 8, 0.38)" },
+      closed: { label: "Закрыто", bg: "rgba(239, 68, 68, 0.16)", fg: "#f87171", border: "rgba(239, 68, 68, 0.38)" }
+    };
+
+    const visibleRoads = roads.slice(0, 8);
+    let y = 224;
+    const rowH = 104;
+    const gap = 11;
+
+    visibleRoads.forEach(r => {
+      const st = statusBadgeMap[r.status] || statusBadgeMap.open;
+      drawCanvasRoundRect(ctx, 64, y, 952, rowH, 20);
+      ctx.fillStyle = "#131822";
+      ctx.fill();
+      ctx.strokeStyle = "#232c3d";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = "#f1f5f9";
+      ctx.font = "700 29px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+      ctx.fillText(r.name, 96, y + 61);
+
+      const badgeW = 216;
+      const badgeX = 1016 - 28 - badgeW;
+      drawCanvasRoundRect(ctx, badgeX, y + 24, badgeW, 56, 14);
+      ctx.fillStyle = st.bg;
+      ctx.fill();
+      ctx.strokeStyle = st.border;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = st.fg;
+      ctx.font = "700 25px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+      const textW = ctx.measureText(st.label).width;
+      ctx.fillText(st.label, badgeX + (badgeW - textW) / 2, y + 60);
+
+      y += rowH + gap;
+    });
+  }
+
+  // Подвал со ссылкой на SÄT · Радар ВКО
+  drawCanvasRoundRect(ctx, 64, 1152, 952, 134, 24);
+  ctx.fillStyle = "rgba(56, 189, 248, 0.11)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(56, 189, 248, 0.38)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = "700 29px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+  ctx.fillText("Онлайн-сводка по городу, НМУ и трассам (1403 / 112):", 98, 1208);
+
+  ctx.fillStyle = "#38bdf8";
+  ctx.font = "700 27px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+  ctx.fillText("k25438623-ship-it.github.io/sat-radar", 98, 1254);
+
+  return canvas;
+}
+
+async function triggerCardFileShare(blob, dataUrl, mode) {
+  const cityInfo = extractLiveCityCardData();
+  const fileName = mode === "roads" ? "sat-radar-trassy-vko.png" : "sat-radar-oskemen.png";
+  const file = new File([blob], fileName, { type: "image/png" });
+  const shareCaption = mode === "roads"
+    ? `SÄT · Радар ВКО — актуальный статус трасс из Оскемена (${cityInfo.dateStr}, ${cityInfo.timeStr}). Онлайн-обновления: ${SHARE_URL}`
+    : `SÄT · Радар ВКО (${cityInfo.districtLabel}, ${cityInfo.dateStr}): ${cityInfo.airStatus}. Живая сводка по городу и трассам: ${SHARE_URL}`;
+
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({
+        files: [file],
+        title: "SÄT · Радар ВКО",
+        text: shareCaption
+      });
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+  }
+
+  // Запасной вариант: автоматическое скачивание PNG + копирование подписи со ссылкой
+  const link = document.createElement("a");
+  link.download = fileName;
+  link.href = dataUrl;
+  link.click();
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(shareCaption).catch(() => {});
+  }
+  showToast("Карточка сохранена в загрузки, ссылка скопирована");
+}
+
+window.generateAndShareCard = function(mode = "city") {
+  const canvas = renderShareCanvas(mode);
+  const dataUrl = canvas.toDataURL("image/png");
+  const previewBox = document.getElementById("sharePreviewBox");
+  const previewImg = document.getElementById("sharePreviewImg");
+  const dlBtn = document.getElementById("shareDownloadBtn");
+  const sendAgainBtn = document.getElementById("shareSendAgainBtn");
+
+  if (previewImg && previewBox) {
+    previewImg.src = dataUrl;
+    previewBox.classList.add("show");
+  }
+
+  canvas.toBlob(async (blob) => {
+    if (!blob) return;
+    if (dlBtn) {
+      dlBtn.onclick = () => {
+        const a = document.createElement("a");
+        a.download = mode === "roads" ? "sat-radar-trassy-vko.png" : "sat-radar-oskemen.png";
+        a.href = dataUrl;
+        a.click();
+        showToast("Карточка сохранена в галерею / загрузки");
+      };
+    }
+    if (sendAgainBtn) {
+      sendAgainBtn.onclick = () => triggerCardFileShare(blob, dataUrl, mode);
+    }
+    await triggerCardFileShare(blob, dataUrl, mode);
+  }, "image/png");
+};
+
+window.shareSummaryTextOnly = function() {
+  closeModal("shareCardsModal");
   const statusText = { open: "🟢 Открыто", warn: "🟡 Ограничение", closed: "🔴 Закрыто" };
   const lines = roads.map(r => `• ${r.name}: ${statusText[r.status] || "🟢 Открыто"}`).join("\n");
   const text = ["SÄT · Радар ВКО — сводка по Оскемену и трассам", "", "Занятия:", `• ${closureStatus.schools || defaultClosureStatus.schools}`, `• ${closureStatus.collegesUni || defaultClosureStatus.collegesUni}`, "", "ЖКХ (свет / вода / тепло):", `• ${jkhData.status || defaultJkhData.status}`, "", "Трассы из Оскемена:", lines, "", "Открывается в браузере без обязательной регистрации. Сверка трасс — 1403 / 112:", SHARE_URL].join("\n");
   if (navigator.share) { navigator.share({ title: "SÄT · Радар ВКО — Оскемен и трассы", text }).catch(() => {}); }
   else if (navigator.clipboard) { navigator.clipboard.writeText(text); showToast("Сообщение со ссылкой скопировано"); }
+};
+
+window.shareSummary = function() {
+  const subEl = document.getElementById("shareCityOptionSub");
+  if (subEl) {
+    subEl.textContent = selectedDistrict !== "Все"
+      ? `Погода, воздух/НМУ, занятия и отметки района «${selectedDistrict}»`
+      : "Погода, воздух/НМУ, занятия и сводка по Оскемену";
+  }
+  const previewBox = document.getElementById("sharePreviewBox");
+  if (previewBox) previewBox.classList.remove("show");
+  document.getElementById("shareCardsModal").classList.add("open");
 };
 let tapCount = 0;
 let tapTimer = null;
@@ -2085,7 +2514,7 @@ function updateClock() {
   renderBulletins(); renderProjectNews(); renderRoadReports(); renderFeed();
 }
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js?v=20261203v26").then((reg) => {
+  navigator.serviceWorker.register("./sw.js?v=20261206v27").then((reg) => {
     reg.update().catch(() => {});
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") reg.update().catch(() => {});
