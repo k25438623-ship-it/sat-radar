@@ -264,6 +264,20 @@ body.is-admin .admin-only { display: inline-flex; }
 .share-preview-box.show { display: block; }
 .share-preview-box img { width: 100%; max-height: 340px; object-fit: contain; border-radius: 10px; border: 1px solid var(--border); }
 .share-preview-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+
+/* Блок установки PWA («На экран домой») */
+.pwa-install-card { display: none; margin-top: 16px; background: linear-gradient(180deg, rgba(56, 189, 248, 0.11) 0%, var(--card) 100%); border: 1px solid rgba(56, 189, 248, 0.36); border-radius: 14px; padding: 12px 14px; align-items: center; justify-content: space-between; gap: 10px; }
+.pwa-install-card.show { display: flex; }
+.pwa-install-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.pwa-install-icon { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; letter-spacing: 0.04em; }
+.pwa-install-text strong { display: block; font-size: 13px; color: var(--text); }
+.pwa-install-text span { display: block; font-size: 11px; color: var(--muted); margin-top: 1px; line-height: 1.35; }
+.pwa-install-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.pwa-install-btn { background: var(--accent); color: #0b0e14; border: none; border-radius: 9px; padding: 7px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.pwa-dismiss-btn { background: transparent; border: 1px solid var(--border); color: var(--muted); border-radius: 8px; width: 28px; height: 28px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.pwa-guide-steps { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+.pwa-step-item { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 13px; color: #e2e8f0; line-height: 1.45; }
+.pwa-step-item strong { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -490,9 +504,22 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 <div class="chips" id="districtChips"></div>
 <div class="feed-list" id="feedList"></div>
+<div class="pwa-install-card" id="pwaInstallCard">
+<div class="pwa-install-left">
+<div class="pwa-install-icon">SÄT</div>
+<div class="pwa-install-text">
+<strong>Установить на экран телефона</strong>
+<span>Открывается в 1 тап как обычное приложение, без поиска ссылки</span>
+</div>
+</div>
+<div class="pwa-install-actions">
+<button type="button" class="pwa-install-btn" id="pwaInstallBtn" onclick="triggerPwaInstall()">Установить</button>
+<button type="button" class="pwa-dismiss-btn" onclick="dismissPwaBanner()" title="Скрыть">✕</button>
+</div>
+</div>
 <div class="disclaimer">
 <strong>SÄT · Радар ВКО</strong> является информационно-справочной площадкой взаимопомощи водителей и жителей. Все сведения публикуются на основе открытых источников и сообщений пользователей в ознакомительных целях. Администрация не несёт ответственности за задержку обновления дорожных сводок и решения о выезде на трассу — перед поездкой обязательно уточняйте официальную информацию по телефонам <strong>1403</strong> и <strong>112</strong>.<br />
-<span class="support-link" onclick="openSupportRequestModal()">Написать в техподдержку / Разместить службу</span>
+<span class="support-link" onclick="openSupportRequestModal()">Написать в техподдержку / Разместить службу</span> · <span class="support-link" id="disclaimerInstallLink" onclick="triggerPwaInstall()">Добавить на экран телефона</span>
 <div class="copyright-line">© SÄT · Б.Ш.А. Все права защищены 2026</div>
 </div>
 </main>
@@ -859,13 +886,23 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 </div>
 </div>
+
+<!-- Модальное окно подсказки установки на экран телефона (iOS / встроенные браузеры) -->
+<div class="modal-backdrop" id="pwaGuideModal" onclick="closeModalOnBackdrop(event, 'pwaGuideModal')">
+<div class="modal">
+<h3>Добавить SÄT · Радар ВКО на экран телефона</h3>
+<p class="modal-desc">Приложение весит меньше 1 МБ, не требует скачивания из магазина и открывается в один тап прямо с рабочего стола:</p>
+<div class="pwa-guide-steps" id="pwaGuideSteps"></div>
+<button type="button" class="btn-primary" style="width:100%" onclick="closeModal('pwaGuideModal')">Понятно</button>
+</div>
+</div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy, limit, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 const ADMIN_PIN = "202620272028";
 const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
-const APP_BUILD_VERSION = "2026-12-06-share-cards-canvas-v27";
+const APP_BUILD_VERSION = "2026-12-06-pwa-install-banner-v28";
 if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
   ["sat_radar_bulletins", "sat_radar_news", "sat_radar_services_v2", "sat_radar_roads_v2", "sat_radar_intercity", "sat_radar_road_reports", "sat_radar_feed", "sat_radar_vitrine"].forEach(k => localStorage.removeItem(k));
   localStorage.setItem("sat_radar_build_ver", APP_BUILD_VERSION);
@@ -2514,7 +2551,7 @@ function updateClock() {
   renderBulletins(); renderProjectNews(); renderRoadReports(); renderFeed();
 }
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js?v=20261206v27").then((reg) => {
+  navigator.serviceWorker.register("./sw.js?v=20261206v28").then((reg) => {
     reg.update().catch(() => {});
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") reg.update().catch(() => {});
@@ -2528,6 +2565,94 @@ if ("serviceWorker" in navigator) {
     setTimeout(() => { window.location.reload(); }, 260);
   });
 }
+
+let deferredInstallPrompt = null;
+
+function isAppStandalone() {
+  return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+}
+
+function initPwaInstallUi() {
+  const card = document.getElementById("pwaInstallCard");
+  const discLink = document.getElementById("disclaimerInstallLink");
+  if (isAppStandalone()) {
+    if (card) card.classList.remove("show");
+    if (discLink) discLink.style.display = "none";
+    return;
+  }
+  if (card && localStorage.getItem("sat_radar_pwa_dismissed") !== "1") {
+    card.classList.add("show");
+  }
+}
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const card = document.getElementById("pwaInstallCard");
+  if (card && !isAppStandalone() && localStorage.getItem("sat_radar_pwa_dismissed") !== "1") {
+    card.classList.add("show");
+  }
+});
+
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  const card = document.getElementById("pwaInstallCard");
+  const discLink = document.getElementById("disclaimerInstallLink");
+  if (card) card.classList.remove("show");
+  if (discLink) discLink.style.display = "none";
+  showToast("SÄT · Радар ВКО добавлен на экран телефона");
+});
+
+window.dismissPwaBanner = function() {
+  localStorage.setItem("sat_radar_pwa_dismissed", "1");
+  const card = document.getElementById("pwaInstallCard");
+  if (card) card.classList.remove("show");
+};
+
+window.triggerPwaInstall = async function() {
+  if (deferredInstallPrompt) {
+    try {
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      if (choice && choice.outcome === "accepted") {
+        const card = document.getElementById("pwaInstallCard");
+        if (card) card.classList.remove("show");
+        return;
+      }
+    } catch (e) {}
+  }
+
+  const ua = navigator.userAgent || "";
+  const isIos = /iPhone|iPad|iPod/i.test(ua);
+  const isInApp = /Instagram|FBAN|FBAV|WhatsApp|Telegram/i.test(ua);
+  const stepsEl = document.getElementById("pwaGuideSteps");
+
+  if (stepsEl) {
+    if (isIos) {
+      stepsEl.innerHTML = `
+        <div class="pwa-step-item"><strong>1.</strong> Откройте сайт в браузере <strong>Safari</strong> (если открыли из WhatsApp или Instagram — нажмите значок компаса/браузера в углу).</div>
+        <div class="pwa-step-item"><strong>2.</strong> Нажмите кнопку <strong>«Поделиться»</strong> (квадрат со стрелкой вверх) на нижней панели Safari.</div>
+        <div class="pwa-step-item"><strong>3.</strong> Выберите пункт <strong>«На экран „Домой“»</strong> и нажмите <strong>«Добавить»</strong>.</div>
+      `;
+    } else if (isInApp) {
+      stepsEl.innerHTML = `
+        <div class="pwa-step-item"><strong>1.</strong> Нажмите меню <strong>⋮</strong> (три точки) в правом верхнем углу экрана.</div>
+        <div class="pwa-step-item"><strong>2.</strong> Выберите <strong>«Открыть в Chrome»</strong> (или в системном браузере).</div>
+        <div class="pwa-step-item"><strong>3.</strong> В Chrome снова нажмите <strong>⋮</strong> → <strong>«Добавить на гл. экран»</strong> / <strong>«Установить приложение»</strong>.</div>
+      `;
+    } else {
+      stepsEl.innerHTML = `
+        <div class="pwa-step-item"><strong>1.</strong> Нажмите меню <strong>⋮</strong> (три точки) в правом верхнем углу браузера Chrome.</div>
+        <div class="pwa-step-item"><strong>2.</strong> Выберите пункт <strong>«Добавить на гл. экран»</strong> или <strong>«Установить приложение»</strong>.</div>
+        <div class="pwa-step-item"><strong>3.</strong> Подтвердите установку — иконка <strong>SÄT · Радар ВКО</strong> появится на рабочем столе телефона.</div>
+      `;
+    }
+  }
+  document.getElementById("pwaGuideModal").classList.add("open");
+};
+
+initPwaInstallUi();
 updateClock();
 setInterval(updateClock, 30000);
 trackVisit();
