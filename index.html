@@ -902,7 +902,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChang
 import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy, limit, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 const ADMIN_PIN = "202620272028";
 const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
-const APP_BUILD_VERSION = "2026-12-06-live-version-check-v29";
+const APP_BUILD_VERSION = "2026-12-06-force-sw-reset-v30";
 if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
   ["sat_radar_bulletins", "sat_radar_news", "sat_radar_services_v2", "sat_radar_roads_v2", "sat_radar_intercity", "sat_radar_road_reports", "sat_radar_feed", "sat_radar_vitrine"].forEach(k => localStorage.removeItem(k));
   localStorage.setItem("sat_radar_build_ver", APP_BUILD_VERSION);
@@ -2551,7 +2551,7 @@ function updateClock() {
   renderBulletins(); renderProjectNews(); renderRoadReports(); renderFeed();
 }
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js?v=20261206v29").then((reg) => {
+  navigator.serviceWorker.register("./sw.js?v=20261206v30", { updateViaCache: "none" }).then((reg) => {
     reg.update().catch(() => {});
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") reg.update().catch(() => {});
@@ -2562,7 +2562,7 @@ if ("serviceWorker" in navigator) {
     if (refreshing) return;
     refreshing = true;
     document.body.classList.add("updating-app");
-    setTimeout(() => { window.location.reload(); }, 260);
+    setTimeout(() => { window.location.reload(); }, 220);
   });
 }
 function checkRemoteAppVersion() {
@@ -2570,7 +2570,7 @@ function checkRemoteAppVersion() {
   const url = `./index.html?_vcheck=${Date.now()}`;
   fetch(url, { cache: "no-store" })
     .then((res) => (res.ok ? res.text() : ""))
-    .then((remoteHtml) => {
+    .then(async (remoteHtml) => {
       if (!remoteHtml) return;
       const match = remoteHtml.match(/const APP_BUILD_VERSION\s*=\s*["']([^"']+)["']/);
       const remoteVer = match ? match[1] : "";
@@ -2578,13 +2578,20 @@ function checkRemoteAppVersion() {
       const guardKey = `sat_radar_reloaded_${remoteVer}`;
       if (sessionStorage.getItem(guardKey) === "1") return;
       sessionStorage.setItem(guardKey, "1");
+      if ("caches" in window) {
+        const keys = await caches.keys().catch(() => []);
+        await Promise.all(keys.map((k) => caches.delete(k))).catch(() => {});
+      }
       if ("serviceWorker" in navigator && navigator.serviceWorker.getRegistrations) {
-        navigator.serviceWorker.getRegistrations().then((regs) => {
-          regs.forEach((r) => r.update().catch(() => {}));
-        }).catch(() => {});
+        const regs = await navigator.serviceWorker.getRegistrations().catch(() => []);
+        await Promise.all(regs.map((r) => r.unregister())).catch(() => {});
       }
       document.body.classList.add("updating-app");
-      setTimeout(() => { window.location.reload(); }, 220);
+      setTimeout(() => {
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set("_v", Date.now().toString(36));
+        window.location.replace(nextUrl.toString());
+      }, 220);
     })
     .catch(() => {});
 }
