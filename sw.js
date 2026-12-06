@@ -1,5 +1,4 @@
-
-const CACHE_NAME = "sat-radar-v20261202v19";
+const CACHE_NAME = "sat-radar-v20261206v29";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -29,12 +28,20 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Проверочные запросы версии всегда идут напрямую в сеть без кэша
+  if (req.url.includes("_vcheck=")) {
+    event.respondWith(fetch(req, { cache: "no-store" }));
+    return;
+  }
+
   if (req.mode === "navigate" || req.destination === "document") {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: "no-cache" })
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy)).catch(() => {});
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy)).catch(() => {});
+          }
           return res;
         })
         .catch(() => caches.match("./index.html"))
@@ -52,3 +59,4 @@ self.addEventListener("fetch", (event) => {
       .catch(() => caches.match(req))
   );
 });
+
