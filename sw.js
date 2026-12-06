@@ -1,7 +1,5 @@
-const CACHE_NAME = "sat-radar-v20261206v29";
+const CACHE_NAME = "sat-radar-v20261206v30";
 const STATIC_ASSETS = [
-  "./",
-  "./index.html",
   "./manifest.json?v=20261130e"
 ];
 
@@ -24,19 +22,29 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
 
-  if (req.url.includes("googleapis.com") || req.url.includes("firebase") || req.url.includes("gstatic.com")) {
+  const url = new URL(req.url);
+
+  if (url.origin !== self.location.origin) {
     return;
   }
 
-  // Проверочные запросы версии всегда идут напрямую в сеть без кэша
-  if (req.url.includes("_vcheck=")) {
+  // Проверочные запросы версии всегда идут напрямую в сеть мимо кэша
+  if (url.searchParams.has("_vcheck") || url.searchParams.has("_v")) {
     event.respondWith(fetch(req, { cache: "no-store" }));
     return;
   }
 
-  if (req.mode === "navigate" || req.destination === "document") {
+  // HTML-страницу всегда берём свежей с сервера (no-store),
+  // и только если пропал интернет — отдаём резервную копию из кэша
+  const isHtmlRequest =
+    req.mode === "navigate" ||
+    req.destination === "document" ||
+    url.pathname.endsWith("/") ||
+    url.pathname.endsWith("/index.html");
+
+  if (isHtmlRequest) {
     event.respondWith(
-      fetch(req, { cache: "no-cache" })
+      fetch(req, { cache: "no-store" })
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
@@ -52,11 +60,12 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     fetch(req)
       .then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+        }
         return res;
       })
       .catch(() => caches.match(req))
   );
 });
-
