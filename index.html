@@ -90,7 +90,14 @@ header { position: sticky; top: 0; z-index: 30; background: rgba(244, 246, 249, 
 .vitrine-detail-desc { font-size: 14px; color: #243042; white-space: pre-line; overflow-wrap: anywhere; line-height: 1.55; }
 .vitrine-link-btn { display: inline-flex; align-items: center; justify-content: center; margin-top: 14px; text-decoration: none; background: var(--card-2); border: 1px solid rgba(56, 189, 248, 0.45); color: var(--accent); font-size: 13px; font-weight: 700; padding: 10px 14px; border-radius: 11px; width: 100%; }
 
-.radar-tabs-wrap { display: flex; justify-content: flex-start; align-items: center; gap: 8px; margin: 16px 0 6px; flex-wrap: wrap; }
+.main-section-nav { position: sticky; top: 61px; z-index: 25; background: rgba(244, 246, 249, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 8px 14px; }
+.main-section-nav-inner { max-width: 540px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 4px; box-shadow: 0 2px 8px rgba(24, 32, 44, 0.04); }
+.main-nav-btn { border: none; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 700; padding: 8px 6px; border-radius: 10px; cursor: pointer; transition: all 0.18s ease; white-space: nowrap; }
+.main-nav-btn.active { background: var(--accent); color: #ffffff; box-shadow: 0 2px 8px rgba(2, 132, 199, 0.22); }
+.section-pane { display: none; }
+.section-pane.active { display: block; animation: fadeSection 0.18s ease; }
+@keyframes fadeSection { from { opacity: 0.5; transform: translateY(2px); } to { opacity: 1; transform: translateY(0); } }
+.radar-tabs-wrap { display: flex; justify-content: flex-start; align-items: center; gap: 8px; margin: 12px 0 6px; flex-wrap: wrap; }
 .radar-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 13px; background: var(--card); border: 1px solid var(--border); }
 .radar-tab-btn { border: none; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; padding: 7px 13px; border-radius: 9px; cursor: pointer; transition: 0.18s; white-space: nowrap; }
 .radar-tab-btn.active { background: var(--accent); color: #ffffff; }
@@ -293,6 +300,13 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 </div>
 </header>
+<nav class="main-section-nav" aria-label="Разделы приложения">
+<div class="main-section-nav-inner" role="tablist">
+<button type="button" class="main-nav-btn active" id="navTabMain" role="tab" aria-selected="true" onclick="switchMainSection('main')">Главное</button>
+<button type="button" class="main-nav-btn" id="navTabRoads" role="tab" aria-selected="false" onclick="switchMainSection('roads')">Дороги</button>
+<button type="button" class="main-nav-btn" id="navTabCity" role="tab" aria-selected="false" onclick="switchMainSection('city')">Город и ЖКХ</button>
+</div>
+</nav>
 <div class="toast" id="toast"></div>
 <div class="lightbox" id="lightbox" onclick="closeLightbox()"><img id="lightboxImg" src="" alt="Фото обстановки" /></div>
 <main class="container">
@@ -312,21 +326,29 @@ body.is-admin .admin-only { display: inline-flex; }
 <button class="mini-btn danger" onclick="exitAdmin()">Выйти</button>
 </div>
 </div>
+<div class="section-pane active" id="paneMain">
 <div class="admin-bulletins-wrap" id="adminBulletinsList"></div>
 <div class="project-news-wrap" id="projectNewsList"></div>
+
+<div class="section-head">
+<div class="section-head-left"><h2>Отмена занятий · Школы, колледжи и вузы</h2><small>Оперативные сводки по официальным каналам ВКО</small></div>
+<button type="button" class="btn-inline-add admin-only" onclick="openClosureModal()">Изменить</button>
+</div>
+<div class="closures-card" id="closuresCard"></div>
+
 <div class="section-head">
 <div class="section-head-left"><h2>Срочная помощь 24/7</h2></div>
 <button class="btn-inline-gold" onclick="openSupportRequestModal('Размещение службы на витрине')">+ Добавить службу</button>
 </div>
 <div class="services-scroll" id="servicesList"></div>
 
-<!-- Витрина города: компактные карточки, раскрываются при нажатии -->
 <div class="section-head" id="vitrineSectionHead">
 <div class="section-head-left"><h2>Витрина города</h2><small>Нажмите на карточку, чтобы открыть описание</small></div>
 <button type="button" class="btn-inline-gold admin-only" onclick="openVitrineModal()">+ Добавить в витрину</button>
 </div>
 <div class="vitrine-wrap" id="vitrineList"></div>
-
+</div>
+<div class="section-pane" id="paneRoads">
 <div class="radar-tabs-wrap">
 <div class="radar-tabs" role="tablist">
 <button type="button" class="radar-tab-btn active" id="tabRoadsBtn" onclick="switchRadarTab('roads')">Трассы</button>
@@ -354,7 +376,6 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 </div>
 
-<!-- Живой поиск автобусных рейсов из Оскемена -->
 <div class="rail-box-card" id="busBlock">
 <div class="rail-box-top">
 <div>
@@ -382,10 +403,8 @@ body.is-admin .admin-only { display: inline-flex; }
 <div class="roads-notice" style="padding:7px 0 0;margin-top:6px;">Поиск сразу открывает актуальное расписание автобусов из Оскемена и наличие рейсов на выбранную дату. Справка: <strong>+7 (7232) 76-50-40</strong>.</div>
 </div>
 
-<!-- Сюда выводятся спецрейсы/объявления автовокзала, добавленные админом -->
 <div class="bus-list" id="busScheduleList"></div>
 
-<!-- Блок Ж/д вокзалы сразу возле раздела Автовокзал -->
 <div class="rail-box-card" id="railwayBlock" style="margin-top:12px;">
 <div class="rail-box-top">
 <div>
@@ -412,11 +431,19 @@ body.is-admin .admin-only { display: inline-flex; }
 <div class="roads-notice" style="padding:7px 0 0;margin-top:6px;">Поиск открывает актуальное расписание поездов из Оскемена на выбранную дату и направление (Яндекс Расписания / КТЖ).</div>
 </div>
 </div>
+
 <div class="section-head">
-<div class="section-head-left"><h2>Отмена занятий · Школы, колледжи и вузы</h2><small>Оперативные сводки по официальным каналам ВКО</small></div>
-<button type="button" class="btn-inline-add admin-only" onclick="openClosureModal()">Изменить</button>
+<div class="section-head-left"><h2>Сводка с трасс от водителей</h2></div>
+<button class="btn-inline-add" onclick="openRoadReportModal()">+ Написать с трассы</button>
 </div>
-<div class="closures-card" id="closuresCard"></div>
+<div class="road-reports-scroll" id="roadReportsList"></div>
+<div class="section-head">
+<div class="section-head-left"><h2>Обстановка по районам</h2><small id="feedCount">Живая лента</small></div>
+</div>
+<div class="chips" id="districtChips"></div>
+<div class="feed-list" id="feedList"></div>
+</div>
+<div class="section-pane" id="paneCity">
 <div class="section-head">
 <div class="section-head-left"><h2>ЖКХ Оскемена · Свет · Вода · Тепло</h2><small>Диспетчерские, передача показаний и расчёт расхода</small></div>
 <button type="button" class="btn-inline-add admin-only" onclick="openJkhModal()">Настроить</button>
@@ -455,7 +482,6 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 </div>
 
-<!-- Прямой блок Аптеки Оскемена и поиск лекарств -->
 <div class="section-head">
 <div class="section-head-left"><h2>Аптеки Оскемена · Поиск лекарств</h2><small>Прямой переход в аптеки города, инструкция Видаль и 24/7</small></div>
 <div style="display:flex;gap:6px;align-items:center">
@@ -476,7 +502,6 @@ body.is-admin .admin-only { display: inline-flex; }
 <button type="button" class="rail-chip-btn" onclick="quickPharmacySearch('повышает давление')">Повышает давление</button>
 </div>
 
-<!-- Мгновенно раскрывающаяся панель прямых кнопок для введённого лекарства -->
 <div class="pharm-results-drawer" id="pharmResultsDrawer">
 <div class="pharm-results-head">
 <div class="pharm-results-title" id="pharmResultsTitle">Варианты для препарата</div>
@@ -493,17 +518,7 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 <div class="roads-notice" style="padding:7px 0 0;margin-top:6px;">⚠️ Справочный поиск. Перед приёмом обязательно читайте раздел <strong>«Противопоказания»</strong> в инструкции. При давлении, диализе, хронических болезнях и детям согласовывайте препарат с врачом, провизором или по тел. <strong>1406</strong> / <strong>103</strong>.</div>
 </div>
-
-<div class="section-head">
-<div class="section-head-left"><h2>Сводка с трасс от водителей</h2></div>
-<button class="btn-inline-add" onclick="openRoadReportModal()">+ Написать с трассы</button>
 </div>
-<div class="road-reports-scroll" id="roadReportsList"></div>
-<div class="section-head">
-<div class="section-head-left"><h2>Обстановка по районам</h2><small id="feedCount">Живая лента</small></div>
-</div>
-<div class="chips" id="districtChips"></div>
-<div class="feed-list" id="feedList"></div>
 <div class="pwa-install-card" id="pwaInstallCard">
 <div class="pwa-install-left">
 <div class="pwa-install-icon">SÄT</div>
@@ -902,7 +917,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChang
 import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy, limit, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 const ADMIN_PIN = "202620272028";
 const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
-const APP_BUILD_VERSION = "2026-12-11-warm-ui-v31";
+const APP_BUILD_VERSION = "2026-12-11-modern-sections-v32";
 if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
   ["sat_radar_bulletins", "sat_radar_news", "sat_radar_services_v2", "sat_radar_roads_v2", "sat_radar_intercity", "sat_radar_road_reports", "sat_radar_feed", "sat_radar_vitrine"].forEach(k => localStorage.removeItem(k));
   localStorage.setItem("sat_radar_build_ver", APP_BUILD_VERSION);
@@ -1343,6 +1358,24 @@ function sortBusRoutes(arr) {
   });
 }
 intercityRoutes = sortBusRoutes(intercityRoutes);
+
+window.switchMainSection = function(sectionKey) {
+  const valid = (sectionKey === "roads" || sectionKey === "city") ? sectionKey : "main";
+  document.getElementById("paneMain")?.classList.toggle("active", valid === "main");
+  document.getElementById("paneRoads")?.classList.toggle("active", valid === "roads");
+  document.getElementById("paneCity")?.classList.toggle("active", valid === "city");
+
+  const bMain = document.getElementById("navTabMain");
+  const bRoads = document.getElementById("navTabRoads");
+  const bCity = document.getElementById("navTabCity");
+  if (bMain) { bMain.classList.toggle("active", valid === "main"); bMain.setAttribute("aria-selected", String(valid === "main")); }
+  if (bRoads) { bRoads.classList.toggle("active", valid === "roads"); bRoads.setAttribute("aria-selected", String(valid === "roads")); }
+  if (bCity) { bCity.classList.toggle("active", valid === "city"); bCity.setAttribute("aria-selected", String(valid === "city")); }
+
+  if (valid === "roads" && activeRadarTab === "bus") renderBusSchedule();
+  if (valid === "city") runJkhCalc();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
 
 window.switchRadarTab = function(tabName) {
   activeRadarTab = tabName === "bus" ? "bus" : "roads";
@@ -2097,7 +2130,6 @@ function extractLiveCityCardData() {
   const topBul = (Array.isArray(bulletins) && bulletins.length > 0) ? bulletins[0] : defaultBulletins[0];
   const bulText = `${topBul?.title || ""}\n${topBul?.body || ""}`;
 
-  // Пытаемся вытащить температуру и ветер из верхней официальной сводки, если они там указаны
   const tempMatches = bulText.match(/[+-]?\d+(?:…|\.\.|-)\s*[+-]?\d+\s*°C|[+-]?\d+\s*°C/gi);
   let tempDisplay = "Оскемен · Сегодня";
   if (tempMatches && tempMatches.length > 0) {
@@ -2107,7 +2139,6 @@ function extractLiveCityCardData() {
   const windMatch = bulText.match(/(\d+(?:–|-|—)\d+\s*м\/с)/i);
   const windDisplay = windMatch ? `Ветер: ${windMatch[1]}` : "Ветер: спокойный / по сводке";
 
-  // Определяем статус воздуха / НМУ
   let airStatus = "Воздух / НМУ · См. сводку города";
   let airColor = "#38bdf8";
   let airBadgeBg = "rgba(56, 189, 248, 0.16)";
@@ -2128,7 +2159,6 @@ function extractLiveCityCardData() {
     airBadgeBg = "rgba(245, 158, 11, 0.18)";
   }
 
-  // Текст сводки: либо последняя отметка по выбранному району, либо сводка из bulletins
   let summaryTitle = topBul?.title || "Оперативная сводка по Оскемену";
   let summaryBody = (topBul?.body || "").replace(/•\s*/g, "").trim();
   if (selectedDistrict !== "Все" && districtPosts.length > 0) {
@@ -2162,14 +2192,12 @@ function renderShareCanvas(mode) {
   canvas.height = 1350;
   const ctx = canvas.getContext("2d");
 
-  // Глубокий тёмный фон в стиле SÄT · Радар ВКО
   const bg = ctx.createLinearGradient(0, 0, 0, 1350);
   bg.addColorStop(0, "#0b0e14");
   bg.addColorStop(1, "#121824");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 1080, 1350);
 
-  // Неоново-голубое свечение сверху
   const glow = ctx.createRadialGradient(180, 110, 20, 180, 110, 520);
   glow.addColorStop(0, "rgba(56, 189, 248, 0.18)");
   glow.addColorStop(1, "rgba(56, 189, 248, 0)");
@@ -2178,7 +2206,6 @@ function renderShareCanvas(mode) {
 
   const cityInfo = extractLiveCityCardData();
 
-  // Логотип SÄT
   const logoGrad = ctx.createLinearGradient(64, 64, 186, 130);
   logoGrad.addColorStop(0, "#0ea5e9");
   logoGrad.addColorStop(1, "#2563eb");
@@ -2199,7 +2226,6 @@ function renderShareCanvas(mode) {
   ctx.fillText(`${cityInfo.districtLabel} · ${cityInfo.dateStr}, ${cityInfo.timeStr}`, 208, 138);
 
   if (mode === "city") {
-    // Блок 1: Температура и ветер
     drawCanvasRoundRect(ctx, 64, 178, 952, 205, 26);
     ctx.fillStyle = "#131822";
     ctx.fill();
@@ -2215,7 +2241,6 @@ function renderShareCanvas(mode) {
     ctx.font = "500 30px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
     ctx.fillText(cityInfo.windDisplay, 102, 340);
 
-    // Блок 2: Воздух / НМУ
     drawCanvasRoundRect(ctx, 64, 405, 952, 165, 26);
     ctx.fillStyle = "#131822";
     ctx.fill();
@@ -2231,7 +2256,6 @@ function renderShareCanvas(mode) {
     ctx.font = "700 35px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
     wrapCanvasLines(ctx, cityInfo.airStatus, 102, 515, 880, 42, 2);
 
-    // Блок 3: Школы и ЖКХ
     drawCanvasRoundRect(ctx, 64, 592, 952, 168, 26);
     ctx.fillStyle = "#131822";
     ctx.fill();
@@ -2247,7 +2271,6 @@ function renderShareCanvas(mode) {
     ctx.font = "500 26px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
     wrapCanvasLines(ctx, `● ЖКХ: ${cityInfo.jkhClean}`, 102, 718, 880, 34, 2);
 
-    // Блок 4: Актуальная сводка дня / района
     drawCanvasRoundRect(ctx, 64, 782, 952, 342, 26);
     ctx.fillStyle = "#131822";
     ctx.fill();
@@ -2263,7 +2286,6 @@ function renderShareCanvas(mode) {
     ctx.font = "400 27px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
     wrapCanvasLines(ctx, cityInfo.summaryBody, 102, nextY + 12, 880, 38, 5);
   } else {
-    // Режим карточки «Трассы ВКО»
     ctx.fillStyle = "#f1f5f9";
     ctx.font = "700 34px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
     ctx.fillText("Статус трасс из Оскемена (ВКО)", 64, 198);
@@ -2310,7 +2332,6 @@ function renderShareCanvas(mode) {
     });
   }
 
-  // Подвал со ссылкой на SÄT · Радар ВКО
   drawCanvasRoundRect(ctx, 64, 1152, 952, 134, 24);
   ctx.fillStyle = "rgba(56, 189, 248, 0.11)";
   ctx.fill();
@@ -2350,7 +2371,6 @@ async function triggerCardFileShare(blob, dataUrl, mode) {
     }
   }
 
-  // Запасной вариант: автоматическое скачивание PNG + копирование подписи со ссылкой
   const link = document.createElement("a");
   link.download = fileName;
   link.href = dataUrl;
@@ -2551,7 +2571,7 @@ function updateClock() {
   renderBulletins(); renderProjectNews(); renderRoadReports(); renderFeed();
 }
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js?v=20261211v31", { updateViaCache: "none" }).then((reg) => {
+  navigator.serviceWorker.register("./sw.js?v=20261211v32", { updateViaCache: "none" }).then((reg) => {
     reg.update().catch(() => {});
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") reg.update().catch(() => {});
