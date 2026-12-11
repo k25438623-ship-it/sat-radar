@@ -208,10 +208,13 @@ body.is-admin .admin-only { display: inline-flex; }
 .owner-only { display: none; }
 .is-owner .owner-only, body.is-admin .owner-only { display: inline-flex; }
 .mini-btn { background: var(--card-2); border: 1px solid var(--border); color: var(--text); font-size: 11px; padding: 4px 8px; border-radius: 6px; cursor: pointer; text-decoration: none; }
-.mini-btn.danger { border-color: rgba(239, 68, 68, 0.4); color: #f87171; }
-.mini-btn.gold { border-color: rgba(245, 158, 11, 0.5); color: #fbbf24; }
-.mini-btn.accent { border-color: rgba(56, 189, 248, 0.5); color: var(--accent); }
-.mini-btn.green { border-color: rgba(16, 185, 129, 0.5); color: #34d399; }
+.mini-btn.danger { border-color: #fecaca; background: #fef2f2; color: #dc2626; font-weight: 600; }
+.mini-btn.gold { border-color: #fde68a; background: #fffbeb; color: #b45309; font-weight: 600; }
+.mini-btn.accent { border-color: #bae6fd; background: #f0f9ff; color: #0369a1; font-weight: 600; }
+.mini-btn.green { border-color: #a7f3d0; background: #ecfdf5; color: #047857; font-weight: 600; }
+.collapsible-text { position: relative; cursor: pointer; }
+.collapsible-text.is-clamped { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.expand-hint { display: inline-block; margin-top: 5px; font-size: 11.5px; font-weight: 700; color: var(--accent); cursor: pointer; user-select: none; }
 .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(244, 246, 249, 0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--border); padding: 10px 14px; z-index: 30; box-shadow: 0 -2px 12px rgba(24, 32, 44, 0.05); }
 .bottom-inner { max-width: 540px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .btn-primary { background: var(--accent); color: #ffffff; border: none; border-radius: 12px; padding: 11px 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
@@ -940,7 +943,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChang
 import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy, limit, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 const ADMIN_PIN = "202620272028";
 const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
-const APP_BUILD_VERSION = "2026-12-11-unified-share-v33";
+const APP_BUILD_VERSION = "2026-12-11-polish-v34";
 if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
   ["sat_radar_bulletins", "sat_radar_news", "sat_radar_services_v2", "sat_radar_roads_v2", "sat_radar_intercity", "sat_radar_road_reports", "sat_radar_feed", "sat_radar_vitrine"].forEach(k => localStorage.removeItem(k));
   localStorage.setItem("sat_radar_build_ver", APP_BUILD_VERSION);
@@ -1641,6 +1644,19 @@ window.deleteVitrineItem = async function(id) {
   try { await deleteDoc(doc(db, "radar_vitrine", id)); showToast("Карточка удалена из витрины"); } catch (e) {}
 };
 
+const expandedLongCards = new Set();
+window.toggleLongCard = function(key, event) {
+  if (event && event.target && event.target.closest("a, button")) return;
+  if (expandedLongCards.has(key)) expandedLongCards.delete(key);
+  else expandedLongCards.add(key);
+  renderBulletins();
+  renderProjectNews();
+};
+function isTextLong(txt) {
+  const s = String(txt || "");
+  return s.length > 260 || s.split("\n").length > 5;
+}
+
 function renderBulletins() {
   const box = document.getElementById("adminBulletinsList");
   box.innerHTML = "";
@@ -1649,10 +1665,16 @@ function renderBulletins() {
   bulletins.forEach(b => {
     const isUrgent = b.priority === "urgent";
     const timeStr = formatClockTime(b.updatedAt || b.createdAt);
+    const key = "bul_" + b.id;
+    const longFlag = isTextLong(b.body);
+    const isExpanded = expandedLongCards.has(key);
+    const clampCls = (longFlag && !isExpanded) ? " collapsible-text is-clamped" : (longFlag ? " collapsible-text" : "");
+    const toggleHtml = longFlag ? `<span class="expand-hint" onclick="toggleLongCard('${key}', event)">${isExpanded ? "Свернуть ▲" : "Читать полностью ▾"}</span>` : "";
+    const clickAttr = longFlag ? ` onclick="toggleLongCard('${key}', event)"` : "";
     const photoHtml = b.photo ? `<img class="post-photo" src="${b.photo}" alt="Фото сводки" onclick="openLightbox(this.src)" />` : "";
     const card = document.createElement("div");
     card.className = "bulletin-card" + (isUrgent ? " urgent" : "");
-    card.innerHTML = `<div class="bulletin-head"><span class="bulletin-badge">${isUrgent ? "⚠️ Сводка · Админ SÄT" : "📢 Сводка · Админ SÄT"}</span><span class="bulletin-time">${timeStr ? `Обновлено в ${timeStr}` : formatRelativeTime(b.createdAt)}</span></div>${b.title ? `<div class="bulletin-title">${escapeHtml(b.title)}</div>` : ""}<div class="bulletin-body">${formatRichText(b.body || "")}</div>${photoHtml}<div class="item-actions admin-only"><button class="mini-btn" onclick="editBulletin('${b.id}')">Изменить</button><button class="mini-btn danger" onclick="deleteBulletin('${b.id}')">Удалить сводку</button></div>`;
+    card.innerHTML = `<div class="bulletin-head"><span class="bulletin-badge">${isUrgent ? "⚠️ Сводка · Админ SÄT" : "📢 Сводка · Админ SÄT"}</span><span class="bulletin-time">${timeStr ? `Обновлено в ${timeStr}` : formatRelativeTime(b.createdAt)}</span></div>${b.title ? `<div class="bulletin-title">${escapeHtml(b.title)}</div>` : ""}<div class="bulletin-body${clampCls}"${clickAttr}>${formatRichText(b.body || "")}</div>${toggleHtml}${photoHtml}<div class="item-actions admin-only"><button class="mini-btn" onclick="editBulletin('${b.id}')">Изменить</button><button class="mini-btn danger" onclick="deleteBulletin('${b.id}')">Удалить сводку</button></div>`;
     box.appendChild(card);
   });
 }
@@ -1663,9 +1685,15 @@ function renderProjectNews() {
   box.classList.add("has-items");
   projectNews.forEach(n => {
     const timeStr = formatClockTime(n.updatedAt || n.createdAt);
+    const key = "news_" + n.id;
+    const longFlag = isTextLong(n.body);
+    const isExpanded = expandedLongCards.has(key);
+    const clampCls = (longFlag && !isExpanded) ? " collapsible-text is-clamped" : (longFlag ? " collapsible-text" : "");
+    const toggleHtml = longFlag ? `<span class="expand-hint" onclick="toggleLongCard('${key}', event)">${isExpanded ? "Свернуть ▲" : "Читать полностью ▾"}</span>` : "";
+    const clickAttr = longFlag ? ` onclick="toggleLongCard('${key}', event)"` : "";
     const card = document.createElement("div");
     card.className = "news-card";
-    card.innerHTML = `<div class="news-head"><span class="news-badge">🚀 Новости SÄT · Планы</span><span class="bulletin-time">${timeStr ? `Обновлено в ${timeStr}` : formatRelativeTime(n.createdAt)}</span></div>${n.title ? `<div class="news-title">${escapeHtml(n.title)}</div>` : ""}<div class="news-body">${formatRichText(n.body || "")}</div><div class="item-actions admin-only"><button class="mini-btn" onclick="editNews('${n.id}')">Изменить</button><button class="mini-btn danger" onclick="deleteNews('${n.id}')">Удалить новость</button></div>`;
+    card.innerHTML = `<div class="news-head"><span class="news-badge">🚀 Новости SÄT · Планы</span><span class="bulletin-time">${timeStr ? `Обновлено в ${timeStr}` : formatRelativeTime(n.createdAt)}</span></div>${n.title ? `<div class="news-title">${escapeHtml(n.title)}</div>` : ""}<div class="news-body${clampCls}"${clickAttr}>${formatRichText(n.body || "")}</div>${toggleHtml}<div class="item-actions admin-only"><button class="mini-btn" onclick="editNews('${n.id}')">Изменить</button><button class="mini-btn danger" onclick="deleteNews('${n.id}')">Удалить новость</button></div>`;
     box.appendChild(card);
   });
 }
@@ -2097,7 +2125,7 @@ window.submitReport = async function() {
   document.getElementById("repCustomType").value = "";
   clearPhoto("rep");
   closeModal("reportModal");
-  try { const ref = await addDoc(feedCol, item); rememberMyPost(ref.id); renderFeed(); showToast("Отметка опубликована для всех"); } catch (e) { showToast("Ошибка публикации (проверьте правила Firestore)"); }
+  try { const ref = await addDoc(feedCol, item); rememberMyPost(ref.id); renderFeed(); switchMainSection("city"); showToast("Отметка опубликована в разделе «Город и ЖКХ»"); } catch (e) { showToast("Ошибка публикации (проверьте правила Firestore)"); }
 };
 function drawCanvasRoundRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
@@ -2249,23 +2277,24 @@ function renderShareCanvas(mode) {
   canvas.height = mode === "all" ? 1660 : 1350;
   const ctx = canvas.getContext("2d");
 
+  // Тёплый светлый фон в едином стиле с интерфейсом SÄT · Радар ВКО
   const bg = ctx.createLinearGradient(0, 0, 0, canvas.height);
-  bg.addColorStop(0, "#0b0e14");
-  bg.addColorStop(1, "#121824");
+  bg.addColorStop(0, "#f4f6f9");
+  bg.addColorStop(1, "#eaf0f6");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 1080, canvas.height);
 
-  const glow = ctx.createRadialGradient(180, 110, 20, 180, 110, 520);
-  glow.addColorStop(0, "rgba(56, 189, 248, 0.18)");
-  glow.addColorStop(1, "rgba(56, 189, 248, 0)");
+  const glow = ctx.createRadialGradient(180, 100, 20, 180, 100, 500);
+  glow.addColorStop(0, "rgba(2, 132, 199, 0.10)");
+  glow.addColorStop(1, "rgba(2, 132, 199, 0)");
   ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, 1080, 620);
+  ctx.fillRect(0, 0, 1080, 560);
 
   const cityInfo = extractLiveCityCardData();
 
   const logoGrad = ctx.createLinearGradient(64, 56, 186, 122);
-  logoGrad.addColorStop(0, "#0ea5e9");
-  logoGrad.addColorStop(1, "#2563eb");
+  logoGrad.addColorStop(0, "#0284c7");
+  logoGrad.addColorStop(1, "#0d9488");
   drawCanvasRoundRect(ctx, 64, 56, 122, 66, 16);
   ctx.fillStyle = logoGrad;
   ctx.fill();
@@ -2274,50 +2303,53 @@ function renderShareCanvas(mode) {
   ctx.font = "800 35px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
   ctx.fillText("SÄT", 90, 101);
 
-  ctx.fillStyle = "#f1f5f9";
-  ctx.font = "700 42px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+  ctx.fillStyle = "#18202c";
+  ctx.font = "800 42px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
   ctx.fillText("Радар ВКО", 208, 94);
 
-  ctx.fillStyle = "#94a3b8";
-  ctx.font = "500 26px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+  ctx.fillStyle = "#5c687a";
+  ctx.font = "600 26px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
   ctx.fillText(`${cityInfo.districtLabel} · ${cityInfo.dateStr}, ${cityInfo.timeStr}`, 208, 130);
+
+  const airCardFg = cityInfo.airColor === "#fbbf24" ? "#b45309" : (cityInfo.airColor === "#34d399" ? "#047857" : "#0369a1");
+  const airCardBorder = cityInfo.airColor === "#fbbf24" ? "#fde68a" : "#dde4ee";
 
   if (mode === "all") {
     drawCanvasRoundRect(ctx, 64, 162, 952, 265, 24);
-    ctx.fillStyle = "#131822";
+    ctx.fillStyle = "#ffffff";
     ctx.fill();
-    ctx.strokeStyle = "#232c3d";
+    ctx.strokeStyle = "#dde4ee";
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    ctx.fillStyle = "#38bdf8";
+    ctx.fillStyle = "#0284c7";
     ctx.font = "800 54px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
     ctx.fillText(cityInfo.tempDisplay, 98, 232);
 
-    ctx.fillStyle = "#cbd5e1";
-    ctx.font = "500 26px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    ctx.fillStyle = "#475569";
+    ctx.font = "600 26px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
     ctx.fillText(cityInfo.windDisplay, 98, 274);
 
-    ctx.fillStyle = cityInfo.airColor;
+    ctx.fillStyle = airCardFg;
     ctx.font = "700 28px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
     wrapCanvasLines(ctx, `● ${cityInfo.airStatus}`, 98, 324, 880, 34, 1);
 
-    ctx.fillStyle = "#34d399";
+    ctx.fillStyle = "#047857";
     ctx.font = "700 26px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
     wrapCanvasLines(ctx, `● ${cityInfo.schoolsClean}`, 98, 368, 880, 34, 1);
 
-    ctx.fillStyle = "#cbd5e1";
+    ctx.fillStyle = "#334155";
     ctx.font = "500 24px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
     wrapCanvasLines(ctx, `● ЖКХ: ${cityInfo.jkhClean}`, 98, 406, 880, 32, 1);
 
-    ctx.fillStyle = "#f1f5f9";
-    ctx.font = "700 30px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    ctx.fillStyle = "#18202c";
+    ctx.font = "800 30px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
     ctx.fillText("Трассы из Оскемена (ВКО)", 64, 474);
 
     const statusBadgeMap = {
-      open: { label: "Открыто", bg: "rgba(16, 185, 129, 0.16)", fg: "#34d399", border: "rgba(16, 185, 129, 0.38)" },
-      warn: { label: "Ограничение", bg: "rgba(234, 179, 8, 0.16)", fg: "#facc15", border: "rgba(234, 179, 8, 0.38)" },
-      closed: { label: "Закрыто", bg: "rgba(239, 68, 68, 0.16)", fg: "#f87171", border: "rgba(239, 68, 68, 0.38)" }
+      open: { label: "Открыто", bg: "#dcfce7", fg: "#15803d", border: "#86efac" },
+      warn: { label: "Ограничение", bg: "#fef9c3", fg: "#a16207", border: "#fde047" },
+      closed: { label: "Закрыто", bg: "#fee2e2", fg: "#b91c1c", border: "#fca5a5" }
     };
 
     const visibleRoads = roads.slice(0, 8);
@@ -2328,13 +2360,13 @@ function renderShareCanvas(mode) {
     visibleRoads.forEach(r => {
       const st = statusBadgeMap[r.status] || statusBadgeMap.open;
       drawCanvasRoundRect(ctx, 64, y, 952, rowH, 20);
-      ctx.fillStyle = "#131822";
+      ctx.fillStyle = "#ffffff";
       ctx.fill();
-      ctx.strokeStyle = "#232c3d";
+      ctx.strokeStyle = "#dde4ee";
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      ctx.fillStyle = "#f1f5f9";
+      ctx.fillStyle = "#18202c";
       ctx.font = "700 28px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
       ctx.fillText(r.name, 96, y + 62);
 
@@ -2356,17 +2388,17 @@ function renderShareCanvas(mode) {
     });
 
     drawCanvasRoundRect(ctx, 64, 1462, 952, 134, 24);
-    ctx.fillStyle = "rgba(56, 189, 248, 0.11)";
+    ctx.fillStyle = "#e0f2fe";
     ctx.fill();
-    ctx.strokeStyle = "rgba(56, 189, 248, 0.38)";
+    ctx.strokeStyle = "#bae6fd";
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    ctx.fillStyle = "#f8fafc";
+    ctx.fillStyle = "#18202c";
     ctx.font = "700 29px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
     ctx.fillText("Онлайн-сводка по городу, НМУ и трассам (1403 / 112):", 98, 1518);
 
-    ctx.fillStyle = "#38bdf8";
+    ctx.fillStyle = "#0369a1";
     ctx.font = "700 27px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
     ctx.fillText("k25438623-ship-it.github.io/sat-radar", 98, 1564);
 
@@ -2375,73 +2407,73 @@ function renderShareCanvas(mode) {
 
   if (mode === "city") {
     drawCanvasRoundRect(ctx, 64, 178, 952, 205, 26);
-    ctx.fillStyle = "#131822";
+    ctx.fillStyle = "#ffffff";
     ctx.fill();
-    ctx.strokeStyle = "#232c3d";
+    ctx.strokeStyle = "#dde4ee";
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    ctx.fillStyle = "#38bdf8";
+    ctx.fillStyle = "#0284c7";
     ctx.font = "800 76px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
     ctx.fillText(cityInfo.tempDisplay, 102, 275);
 
-    ctx.fillStyle = "#cbd5e1";
-    ctx.font = "500 30px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    ctx.fillStyle = "#475569";
+    ctx.font = "600 30px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
     ctx.fillText(cityInfo.windDisplay, 102, 340);
 
     drawCanvasRoundRect(ctx, 64, 405, 952, 165, 26);
-    ctx.fillStyle = "#131822";
+    ctx.fillStyle = "#ffffff";
     ctx.fill();
-    ctx.strokeStyle = cityInfo.airColor === "#fbbf24" ? "rgba(245, 158, 11, 0.45)" : "#232c3d";
+    ctx.strokeStyle = airCardBorder;
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    ctx.fillStyle = "#94a3b8";
+    ctx.fillStyle = "#5c687a";
     ctx.font = "700 23px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
     ctx.fillText("ВОЗДУХ И МЕТЕОУСЛОВИЯ (НМУ)", 102, 456);
 
-    ctx.fillStyle = cityInfo.airColor;
+    ctx.fillStyle = airCardFg;
     ctx.font = "700 35px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
     wrapCanvasLines(ctx, cityInfo.airStatus, 102, 515, 880, 42, 2);
 
     drawCanvasRoundRect(ctx, 64, 592, 952, 168, 26);
-    ctx.fillStyle = "#131822";
+    ctx.fillStyle = "#ffffff";
     ctx.fill();
-    ctx.strokeStyle = "#232c3d";
+    ctx.strokeStyle = "#dde4ee";
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    ctx.fillStyle = "#34d399";
+    ctx.fillStyle = "#047857";
     ctx.font = "700 28px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
     wrapCanvasLines(ctx, `● ${cityInfo.schoolsClean}`, 102, 652, 880, 36, 2);
 
-    ctx.fillStyle = "#cbd5e1";
+    ctx.fillStyle = "#334155";
     ctx.font = "500 26px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
     wrapCanvasLines(ctx, `● ЖКХ: ${cityInfo.jkhClean}`, 102, 718, 880, 34, 2);
 
     drawCanvasRoundRect(ctx, 64, 782, 952, 342, 26);
-    ctx.fillStyle = "#131822";
+    ctx.fillStyle = "#ffffff";
     ctx.fill();
-    ctx.strokeStyle = "#232c3d";
+    ctx.strokeStyle = "#dde4ee";
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    ctx.fillStyle = "#f8fafc";
+    ctx.fillStyle = "#18202c";
     ctx.font = "700 30px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
     const nextY = wrapCanvasLines(ctx, cityInfo.summaryTitle, 102, 840, 880, 38, 2);
 
-    ctx.fillStyle = "#cbd5e1";
+    ctx.fillStyle = "#334155";
     ctx.font = "400 27px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
     wrapCanvasLines(ctx, cityInfo.summaryBody, 102, nextY + 12, 880, 38, 5);
   } else {
-    ctx.fillStyle = "#f1f5f9";
-    ctx.font = "700 34px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    ctx.fillStyle = "#18202c";
+    ctx.font = "800 34px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
     ctx.fillText("Статус трасс из Оскемена (ВКО)", 64, 198);
 
     const statusBadgeMap = {
-      open: { label: "Открыто", bg: "rgba(16, 185, 129, 0.16)", fg: "#34d399", border: "rgba(16, 185, 129, 0.38)" },
-      warn: { label: "Ограничение", bg: "rgba(234, 179, 8, 0.16)", fg: "#facc15", border: "rgba(234, 179, 8, 0.38)" },
-      closed: { label: "Закрыто", bg: "rgba(239, 68, 68, 0.16)", fg: "#f87171", border: "rgba(239, 68, 68, 0.38)" }
+      open: { label: "Открыто", bg: "#dcfce7", fg: "#15803d", border: "#86efac" },
+      warn: { label: "Ограничение", bg: "#fef9c3", fg: "#a16207", border: "#fde047" },
+      closed: { label: "Закрыто", bg: "#fee2e2", fg: "#b91c1c", border: "#fca5a5" }
     };
 
     const visibleRoads = roads.slice(0, 8);
@@ -2452,13 +2484,13 @@ function renderShareCanvas(mode) {
     visibleRoads.forEach(r => {
       const st = statusBadgeMap[r.status] || statusBadgeMap.open;
       drawCanvasRoundRect(ctx, 64, y, 952, rowH, 20);
-      ctx.fillStyle = "#131822";
+      ctx.fillStyle = "#ffffff";
       ctx.fill();
-      ctx.strokeStyle = "#232c3d";
+      ctx.strokeStyle = "#dde4ee";
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      ctx.fillStyle = "#f1f5f9";
+      ctx.fillStyle = "#18202c";
       ctx.font = "700 29px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
       ctx.fillText(r.name, 96, y + 61);
 
@@ -2481,17 +2513,17 @@ function renderShareCanvas(mode) {
   }
 
   drawCanvasRoundRect(ctx, 64, 1152, 952, 134, 24);
-  ctx.fillStyle = "rgba(56, 189, 248, 0.11)";
+  ctx.fillStyle = "#e0f2fe";
   ctx.fill();
-  ctx.strokeStyle = "rgba(56, 189, 248, 0.38)";
+  ctx.strokeStyle = "#bae6fd";
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  ctx.fillStyle = "#f8fafc";
+  ctx.fillStyle = "#18202c";
   ctx.font = "700 29px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
   ctx.fillText("Онлайн-сводка по городу, НМУ и трассам (1403 / 112):", 98, 1208);
 
-  ctx.fillStyle = "#38bdf8";
+  ctx.fillStyle = "#0369a1";
   ctx.font = "700 27px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
   ctx.fillText("k25438623-ship-it.github.io/sat-radar", 98, 1254);
 
@@ -2724,7 +2756,7 @@ function updateClock() {
   renderBulletins(); renderProjectNews(); renderRoadReports(); renderFeed();
 }
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js?v=20261211v33", { updateViaCache: "none" }).then((reg) => {
+  navigator.serviceWorker.register("./sw.js?v=20261211v34", { updateViaCache: "none" }).then((reg) => {
     reg.update().catch(() => {});
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") reg.update().catch(() => {});
