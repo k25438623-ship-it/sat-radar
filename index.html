@@ -342,11 +342,14 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 <div class="services-scroll" id="servicesList"></div>
 
+<!-- Витрина города: компактные карточки, раскрываются при нажатии -->
 <div class="section-head" id="vitrineSectionHead">
 <div class="section-head-left"><h2>Витрина города</h2><small>Нажмите на карточку, чтобы открыть описание</small></div>
 <button type="button" class="btn-inline-gold admin-only" onclick="openVitrineModal()">+ Добавить в витрину</button>
 </div>
 <div class="vitrine-wrap" id="vitrineList"></div>
+
+
 </div>
 <div class="section-pane" id="paneRoads">
 <div class="radar-tabs-wrap">
@@ -376,6 +379,7 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 </div>
 
+<!-- Живой поиск автобусных рейсов из Оскемена -->
 <div class="rail-box-card" id="busBlock">
 <div class="rail-box-top">
 <div>
@@ -403,8 +407,10 @@ body.is-admin .admin-only { display: inline-flex; }
 <div class="roads-notice" style="padding:7px 0 0;margin-top:6px;">Поиск сразу открывает актуальное расписание автобусов из Оскемена и наличие рейсов на выбранную дату. Справка: <strong>+7 (7232) 76-50-40</strong>.</div>
 </div>
 
+<!-- Сюда выводятся спецрейсы/объявления автовокзала, добавленные админом -->
 <div class="bus-list" id="busScheduleList"></div>
 
+<!-- Блок Ж/д вокзалы сразу возле раздела Автовокзал -->
 <div class="rail-box-card" id="railwayBlock" style="margin-top:12px;">
 <div class="rail-box-top">
 <div>
@@ -437,11 +443,8 @@ body.is-admin .admin-only { display: inline-flex; }
 <button class="btn-inline-add" onclick="openRoadReportModal()">+ Написать с трассы</button>
 </div>
 <div class="road-reports-scroll" id="roadReportsList"></div>
-<div class="section-head">
-<div class="section-head-left"><h2>Обстановка по районам</h2><small id="feedCount">Живая лента</small></div>
-</div>
-<div class="chips" id="districtChips"></div>
-<div class="feed-list" id="feedList"></div>
+
+
 </div>
 <div class="section-pane" id="paneCity">
 <div class="section-head">
@@ -482,6 +485,7 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 </div>
 
+<!-- Прямой блок Аптеки Оскемена и поиск лекарств -->
 <div class="section-head">
 <div class="section-head-left"><h2>Аптеки Оскемена · Поиск лекарств</h2><small>Прямой переход в аптеки города, инструкция Видаль и 24/7</small></div>
 <div style="display:flex;gap:6px;align-items:center">
@@ -502,6 +506,7 @@ body.is-admin .admin-only { display: inline-flex; }
 <button type="button" class="rail-chip-btn" onclick="quickPharmacySearch('повышает давление')">Повышает давление</button>
 </div>
 
+<!-- Мгновенно раскрывающаяся панель прямых кнопок для введённого лекарства -->
 <div class="pharm-results-drawer" id="pharmResultsDrawer">
 <div class="pharm-results-head">
 <div class="pharm-results-title" id="pharmResultsTitle">Варианты для препарата</div>
@@ -518,6 +523,14 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 <div class="roads-notice" style="padding:7px 0 0;margin-top:6px;">⚠️ Справочный поиск. Перед приёмом обязательно читайте раздел <strong>«Противопоказания»</strong> в инструкции. При давлении, диализе, хронических болезнях и детям согласовывайте препарат с врачом, провизором или по тел. <strong>1406</strong> / <strong>103</strong>.</div>
 </div>
+
+
+
+<div class="section-head">
+<div class="section-head-left"><h2>Обстановка по районам</h2><small id="feedCount">Живая лента</small></div>
+</div>
+<div class="chips" id="districtChips"></div>
+<div class="feed-list" id="feedList"></div>
 </div>
 <div class="pwa-install-card" id="pwaInstallCard">
 <div class="pwa-install-left">
@@ -855,14 +868,24 @@ body.is-admin .admin-only { display: inline-flex; }
 <!-- Модальное окно выбора карточки для шеринга -->
 <div class="modal-backdrop" id="shareCardsModal" onclick="closeModalOnBackdrop(event, 'shareCardsModal')">
 <div class="modal">
-<h3>Поделиться карточкой SÄT · Радар ВКО</h3>
-<p class="modal-desc">Карточка собирается из актуальных данных радара и отправляется готовой картинкой в WhatsApp, Telegram или Stories вместе со ссылкой на сайт.</p>
+<h3>Поделиться сводкой SÄT · Радар ВКО</h3>
+<p class="modal-desc">Вся обстановка по Оскемену и трассам ВКО собирается в одну единую сводку (одна картинка + полный текст со ссылкой), чтобы не пересылать по частям.</p>
 <div class="share-card-options">
-<button type="button" class="share-option-btn featured" onclick="generateAndShareCard('city')">
+<button type="button" class="share-option-btn featured" onclick="generateAndShareCard('all')">
+<div class="share-option-left">
+<div class="share-option-icon">✨</div>
+<div>
+<div class="share-option-title">Вся сводка одним сообщением (Город + Трассы)</div>
+<div class="share-option-sub">Погода, НМУ, школы, ЖКХ и все 8 трасс ВКО в одной карточке и тексте</div>
+</div>
+</div>
+<span class="share-option-arrow">›</span>
+</button>
+<button type="button" class="share-option-btn" onclick="generateAndShareCard('city')">
 <div class="share-option-left">
 <div class="share-option-icon">🌫</div>
 <div>
-<div class="share-option-title">Карточка «Город, НМУ и школы»</div>
+<div class="share-option-title">Только «Город, НМУ и школы»</div>
 <div class="share-option-sub" id="shareCityOptionSub">Погода, воздух/НМУ, занятия и выбранный район Оскемена</div>
 </div>
 </div>
@@ -872,7 +895,7 @@ body.is-admin .admin-only { display: inline-flex; }
 <div class="share-option-left">
 <div class="share-option-icon">🛣</div>
 <div>
-<div class="share-option-title">Карточка «Трассы ВКО (8 направлений)»</div>
+<div class="share-option-title">Только «Трассы ВКО (8 направлений)»</div>
 <div class="share-option-sub">Актуальные статусы выездов из Оскемена для водителей и попутчиков</div>
 </div>
 </div>
@@ -882,8 +905,8 @@ body.is-admin .admin-only { display: inline-flex; }
 <div class="share-option-left">
 <div class="share-option-icon">📋</div>
 <div>
-<div class="share-option-title">Отправить текстом (без картинки)</div>
-<div class="share-option-sub">Короткая текстовая сводка со ссылкой для быстрого пересыла</div>
+<div class="share-option-title">Вся сводка текстом (без картинки)</div>
+<div class="share-option-sub">Единый текст: погода, занятия, ЖКХ и все 8 трасс со ссылкой</div>
 </div>
 </div>
 <span class="share-option-arrow">›</span>
@@ -917,7 +940,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChang
 import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy, limit, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 const ADMIN_PIN = "202620272028";
 const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
-const APP_BUILD_VERSION = "2026-12-11-modern-sections-v32";
+const APP_BUILD_VERSION = "2026-12-11-unified-share-v33";
 if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
   ["sat_radar_bulletins", "sat_radar_news", "sat_radar_services_v2", "sat_radar_roads_v2", "sat_radar_intercity", "sat_radar_road_reports", "sat_radar_feed", "sat_radar_vitrine"].forEach(k => localStorage.removeItem(k));
   localStorage.setItem("sat_radar_build_ver", APP_BUILD_VERSION);
@@ -2130,6 +2153,7 @@ function extractLiveCityCardData() {
   const topBul = (Array.isArray(bulletins) && bulletins.length > 0) ? bulletins[0] : defaultBulletins[0];
   const bulText = `${topBul?.title || ""}\n${topBul?.body || ""}`;
 
+  // Пытаемся вытащить температуру и ветер из верхней официальной сводки, если они там указаны
   const tempMatches = bulText.match(/[+-]?\d+(?:…|\.\.|-)\s*[+-]?\d+\s*°C|[+-]?\d+\s*°C/gi);
   let tempDisplay = "Оскемен · Сегодня";
   if (tempMatches && tempMatches.length > 0) {
@@ -2139,6 +2163,7 @@ function extractLiveCityCardData() {
   const windMatch = bulText.match(/(\d+(?:–|-|—)\d+\s*м\/с)/i);
   const windDisplay = windMatch ? `Ветер: ${windMatch[1]}` : "Ветер: спокойный / по сводке";
 
+  // Определяем статус воздуха / НМУ
   let airStatus = "Воздух / НМУ · См. сводку города";
   let airColor = "#38bdf8";
   let airBadgeBg = "rgba(56, 189, 248, 0.16)";
@@ -2159,6 +2184,7 @@ function extractLiveCityCardData() {
     airBadgeBg = "rgba(245, 158, 11, 0.18)";
   }
 
+  // Текст сводки: либо последняя отметка по выбранному району, либо сводка из bulletins
   let summaryTitle = topBul?.title || "Оперативная сводка по Оскемену";
   let summaryBody = (topBul?.body || "").replace(/•\s*/g, "").trim();
   if (selectedDistrict !== "Все" && districtPosts.length > 0) {
@@ -2186,17 +2212,48 @@ function extractLiveCityCardData() {
   };
 }
 
+function buildFullUnifiedSummaryText() {
+  const cityInfo = extractLiveCityCardData();
+  const statusText = { open: "🟢 Открыто", warn: "🟡 Ограничение", closed: "🔴 Закрыто" };
+  const roadLines = roads.map(r => `• ${r.name}: ${statusText[r.status] || "🟢 Открыто"}`).join("\n");
+  const schoolsLine = closureStatus.schools || defaultClosureStatus.schools;
+  const uniLine = closureStatus.collegesUni || defaultClosureStatus.collegesUni;
+  const jkhLine = jkhData.status || defaultJkhData.status;
+  const topBul = (Array.isArray(bulletins) && bulletins.length > 0) ? bulletins[0] : defaultBulletins[0];
+  const bulClean = (topBul?.body || "").trim();
+
+  return [
+    `SÄT · Радар ВКО — полная сводка (${cityInfo.dateStr}, ${cityInfo.timeStr})`,
+    "",
+    `🌡 Погода и воздух: ${cityInfo.tempDisplay} · ${cityInfo.airStatus}`,
+    bulClean ? bulClean : "",
+    "",
+    "🎓 Занятия:",
+    `• ${schoolsLine}`,
+    `• ${uniLine}`,
+    "",
+    "🏠 ЖКХ Оскемена:",
+    `• ${jkhLine}`,
+    "",
+    "🛣 Трассы из Оскемена:",
+    roadLines,
+    "",
+    "📲 Открывается в браузере без обязательной регистрации (сверка трасс — 1403 / 112):",
+    SHARE_URL
+  ].filter((line, idx, arr) => !(line === "" && arr[idx - 1] === "")).join("\n");
+}
+
 function renderShareCanvas(mode) {
   const canvas = document.createElement("canvas");
   canvas.width = 1080;
-  canvas.height = 1350;
+  canvas.height = mode === "all" ? 1660 : 1350;
   const ctx = canvas.getContext("2d");
 
-  const bg = ctx.createLinearGradient(0, 0, 0, 1350);
+  const bg = ctx.createLinearGradient(0, 0, 0, canvas.height);
   bg.addColorStop(0, "#0b0e14");
   bg.addColorStop(1, "#121824");
   ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, 1080, 1350);
+  ctx.fillRect(0, 0, 1080, canvas.height);
 
   const glow = ctx.createRadialGradient(180, 110, 20, 180, 110, 520);
   glow.addColorStop(0, "rgba(56, 189, 248, 0.18)");
@@ -2206,24 +2263,115 @@ function renderShareCanvas(mode) {
 
   const cityInfo = extractLiveCityCardData();
 
-  const logoGrad = ctx.createLinearGradient(64, 64, 186, 130);
+  const logoGrad = ctx.createLinearGradient(64, 56, 186, 122);
   logoGrad.addColorStop(0, "#0ea5e9");
   logoGrad.addColorStop(1, "#2563eb");
-  drawCanvasRoundRect(ctx, 64, 64, 122, 66, 16);
+  drawCanvasRoundRect(ctx, 64, 56, 122, 66, 16);
   ctx.fillStyle = logoGrad;
   ctx.fill();
 
   ctx.fillStyle = "#ffffff";
   ctx.font = "800 35px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
-  ctx.fillText("SÄT", 90, 109);
+  ctx.fillText("SÄT", 90, 101);
 
   ctx.fillStyle = "#f1f5f9";
   ctx.font = "700 42px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
-  ctx.fillText("Радар ВКО", 208, 102);
+  ctx.fillText("Радар ВКО", 208, 94);
 
   ctx.fillStyle = "#94a3b8";
   ctx.font = "500 26px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
-  ctx.fillText(`${cityInfo.districtLabel} · ${cityInfo.dateStr}, ${cityInfo.timeStr}`, 208, 138);
+  ctx.fillText(`${cityInfo.districtLabel} · ${cityInfo.dateStr}, ${cityInfo.timeStr}`, 208, 130);
+
+  if (mode === "all") {
+    drawCanvasRoundRect(ctx, 64, 162, 952, 265, 24);
+    ctx.fillStyle = "#131822";
+    ctx.fill();
+    ctx.strokeStyle = "#232c3d";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = "800 54px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    ctx.fillText(cityInfo.tempDisplay, 98, 232);
+
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "500 26px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    ctx.fillText(cityInfo.windDisplay, 98, 274);
+
+    ctx.fillStyle = cityInfo.airColor;
+    ctx.font = "700 28px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    wrapCanvasLines(ctx, `● ${cityInfo.airStatus}`, 98, 324, 880, 34, 1);
+
+    ctx.fillStyle = "#34d399";
+    ctx.font = "700 26px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    wrapCanvasLines(ctx, `● ${cityInfo.schoolsClean}`, 98, 368, 880, 34, 1);
+
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "500 24px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    wrapCanvasLines(ctx, `● ЖКХ: ${cityInfo.jkhClean}`, 98, 406, 880, 32, 1);
+
+    ctx.fillStyle = "#f1f5f9";
+    ctx.font = "700 30px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    ctx.fillText("Трассы из Оскемена (ВКО)", 64, 474);
+
+    const statusBadgeMap = {
+      open: { label: "Открыто", bg: "rgba(16, 185, 129, 0.16)", fg: "#34d399", border: "rgba(16, 185, 129, 0.38)" },
+      warn: { label: "Ограничение", bg: "rgba(234, 179, 8, 0.16)", fg: "#facc15", border: "rgba(234, 179, 8, 0.38)" },
+      closed: { label: "Закрыто", bg: "rgba(239, 68, 68, 0.16)", fg: "#f87171", border: "rgba(239, 68, 68, 0.38)" }
+    };
+
+    const visibleRoads = roads.slice(0, 8);
+    let y = 496;
+    const rowH = 106;
+    const gap = 11;
+
+    visibleRoads.forEach(r => {
+      const st = statusBadgeMap[r.status] || statusBadgeMap.open;
+      drawCanvasRoundRect(ctx, 64, y, 952, rowH, 20);
+      ctx.fillStyle = "#131822";
+      ctx.fill();
+      ctx.strokeStyle = "#232c3d";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = "#f1f5f9";
+      ctx.font = "700 28px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+      ctx.fillText(r.name, 96, y + 62);
+
+      const badgeW = 216;
+      const badgeX = 1016 - 28 - badgeW;
+      drawCanvasRoundRect(ctx, badgeX, y + 25, badgeW, 56, 14);
+      ctx.fillStyle = st.bg;
+      ctx.fill();
+      ctx.strokeStyle = st.border;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = st.fg;
+      ctx.font = "700 25px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+      const textW = ctx.measureText(st.label).width;
+      ctx.fillText(st.label, badgeX + (badgeW - textW) / 2, y + 61);
+
+      y += rowH + gap;
+    });
+
+    drawCanvasRoundRect(ctx, 64, 1462, 952, 134, 24);
+    ctx.fillStyle = "rgba(56, 189, 248, 0.11)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.38)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = "700 29px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    ctx.fillText("Онлайн-сводка по городу, НМУ и трассам (1403 / 112):", 98, 1518);
+
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = "700 27px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    ctx.fillText("k25438623-ship-it.github.io/sat-radar", 98, 1564);
+
+    return canvas;
+  }
 
   if (mode === "city") {
     drawCanvasRoundRect(ctx, 64, 178, 952, 205, 26);
@@ -2352,11 +2500,15 @@ function renderShareCanvas(mode) {
 
 async function triggerCardFileShare(blob, dataUrl, mode) {
   const cityInfo = extractLiveCityCardData();
-  const fileName = mode === "roads" ? "sat-radar-trassy-vko.png" : "sat-radar-oskemen.png";
+  const fileName = mode === "all"
+    ? "sat-radar-svodka-vko.png"
+    : (mode === "roads" ? "sat-radar-trassy-vko.png" : "sat-radar-oskemen.png");
   const file = new File([blob], fileName, { type: "image/png" });
-  const shareCaption = mode === "roads"
-    ? `SÄT · Радар ВКО — актуальный статус трасс из Оскемена (${cityInfo.dateStr}, ${cityInfo.timeStr}). Онлайн-обновления: ${SHARE_URL}`
-    : `SÄT · Радар ВКО (${cityInfo.districtLabel}, ${cityInfo.dateStr}): ${cityInfo.airStatus}. Живая сводка по городу и трассам: ${SHARE_URL}`;
+  const shareCaption = mode === "all"
+    ? buildFullUnifiedSummaryText()
+    : (mode === "roads"
+      ? `SÄT · Радар ВКО — актуальный статус трасс из Оскемена (${cityInfo.dateStr}, ${cityInfo.timeStr}). Онлайн-обновления: ${SHARE_URL}`
+      : `SÄT · Радар ВКО (${cityInfo.districtLabel}, ${cityInfo.dateStr}): ${cityInfo.airStatus}. Живая сводка по городу и трассам: ${SHARE_URL}`);
 
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try {
@@ -2371,6 +2523,7 @@ async function triggerCardFileShare(blob, dataUrl, mode) {
     }
   }
 
+  // Запасной вариант: автоматическое скачивание PNG + копирование подписи со ссылкой
   const link = document.createElement("a");
   link.download = fileName;
   link.href = dataUrl;
@@ -2378,10 +2531,10 @@ async function triggerCardFileShare(blob, dataUrl, mode) {
   if (navigator.clipboard) {
     navigator.clipboard.writeText(shareCaption).catch(() => {});
   }
-  showToast("Карточка сохранена в загрузки, ссылка скопирована");
+  showToast("Карточка и полный текст сводки сохранены");
 }
 
-window.generateAndShareCard = function(mode = "city") {
+window.generateAndShareCard = function(mode = "all") {
   const canvas = renderShareCanvas(mode);
   const dataUrl = canvas.toDataURL("image/png");
   const previewBox = document.getElementById("sharePreviewBox");
@@ -2399,7 +2552,9 @@ window.generateAndShareCard = function(mode = "city") {
     if (dlBtn) {
       dlBtn.onclick = () => {
         const a = document.createElement("a");
-        a.download = mode === "roads" ? "sat-radar-trassy-vko.png" : "sat-radar-oskemen.png";
+        a.download = mode === "all"
+          ? "sat-radar-svodka-vko.png"
+          : (mode === "roads" ? "sat-radar-trassy-vko.png" : "sat-radar-oskemen.png");
         a.href = dataUrl;
         a.click();
         showToast("Карточка сохранена в галерею / загрузки");
@@ -2414,11 +2569,9 @@ window.generateAndShareCard = function(mode = "city") {
 
 window.shareSummaryTextOnly = function() {
   closeModal("shareCardsModal");
-  const statusText = { open: "🟢 Открыто", warn: "🟡 Ограничение", closed: "🔴 Закрыто" };
-  const lines = roads.map(r => `• ${r.name}: ${statusText[r.status] || "🟢 Открыто"}`).join("\n");
-  const text = ["SÄT · Радар ВКО — сводка по Оскемену и трассам", "", "Занятия:", `• ${closureStatus.schools || defaultClosureStatus.schools}`, `• ${closureStatus.collegesUni || defaultClosureStatus.collegesUni}`, "", "ЖКХ (свет / вода / тепло):", `• ${jkhData.status || defaultJkhData.status}`, "", "Трассы из Оскемена:", lines, "", "Открывается в браузере без обязательной регистрации. Сверка трасс — 1403 / 112:", SHARE_URL].join("\n");
-  if (navigator.share) { navigator.share({ title: "SÄT · Радар ВКО — Оскемен и трассы", text }).catch(() => {}); }
-  else if (navigator.clipboard) { navigator.clipboard.writeText(text); showToast("Сообщение со ссылкой скопировано"); }
+  const text = buildFullUnifiedSummaryText();
+  if (navigator.share) { navigator.share({ title: "SÄT · Радар ВКО — полная сводка", text }).catch(() => {}); }
+  else if (navigator.clipboard) { navigator.clipboard.writeText(text); showToast("Полная сводка со ссылкой скопирована"); }
 };
 
 window.shareSummary = function() {
@@ -2571,7 +2724,7 @@ function updateClock() {
   renderBulletins(); renderProjectNews(); renderRoadReports(); renderFeed();
 }
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js?v=20261211v32", { updateViaCache: "none" }).then((reg) => {
+  navigator.serviceWorker.register("./sw.js?v=20261211v33", { updateViaCache: "none" }).then((reg) => {
     reg.update().catch(() => {});
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") reg.update().catch(() => {});
