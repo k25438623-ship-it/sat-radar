@@ -783,10 +783,10 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 <div class="modal-backdrop" id="authModal">
 <div class="modal">
-<h3 id="authModalTitle">Войдите через Google в один клик</h3>
-<p class="modal-desc" id="authModalDesc">Смотреть обстановку можно свободно. Чтобы оставлять отметки по районам и трассам или отправить заявку администратору, войдите через Google в один клик — без анкет и обязательного ввода номера.</p>
+<h3 id="authModalTitle">Войти через Google в один клик — по желанию</h3>
+<p class="modal-desc" id="authModalDesc">Смотреть обстановку можно свободно. Если хотите отмечать ситуацию от своего имени и держать свой профиль под рукой — войдите через Google в один клик. А если нужно быстро отправить отметку сейчас — можно продолжить и без входа.</p>
 <button class="btn-google" onclick="loginWithGoogle()"><span>G</span><span>Продолжить с Google</span></button>
-<div style="margin-top:10px"><button class="btn-secondary" style="width:100%" onclick="dismissAuthPrompt()">Продолжить просмотр без входа</button></div>
+<div style="margin-top:10px"><button class="btn-secondary" style="width:100%" onclick="continueAsGuest()">Продолжить без входа</button></div>
 <div style="margin-top:10px;font-size:11px;color:#94a3b8;text-align:center;line-height:1.4">Открыли из WhatsApp или Instagram? Если вход не открывается — нажмите <strong>⋮</strong> сверху и выберите <strong>«Открыть в Chrome»</strong>.</div>
 </div>
 </div>
@@ -983,11 +983,11 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy, limit, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 const ADMIN_PIN = "202620272028";
 const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
-const APP_BUILD_VERSION = "2026-12-11-report-modal-v39";
+const APP_BUILD_VERSION = "2026-12-11-auth-loyal-v41";
 if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
   ["sat_radar_bulletins", "sat_radar_news", "sat_radar_services_v2", "sat_radar_roads_v2", "sat_radar_intercity", "sat_radar_road_reports", "sat_radar_feed", "sat_radar_vitrine"].forEach(k => localStorage.removeItem(k));
   localStorage.setItem("sat_radar_build_ver", APP_BUILD_VERSION);
@@ -1330,22 +1330,38 @@ async function trackVisit() {
     }, { merge: true });
   } catch (e) {}
 }
+let guestAuthorName = localStorage.getItem("sat_radar_guest_name") || "";
+
 window.dismissAuthPrompt = function() {
-  sessionStorage.setItem("sat_radar_auth_prompt_seen", "1");
   closeModal("authModal");
 };
-function scheduleSoftAuthPrompt() {
-  setTimeout(() => {
-    if (!authStateResolved) return;
-    if (currentUser || isAdminMode()) return;
-    if (sessionStorage.getItem("sat_radar_auth_prompt_seen") === "1") return;
-    if (document.querySelector(".modal-backdrop.open")) return;
-    sessionStorage.setItem("sat_radar_auth_prompt_seen", "1");
-    document.getElementById("authModalTitle").textContent = "Присоединяйтесь к SÄT · Радар ВКО";
-    document.getElementById("authModalDesc").textContent = "Войдите через Google в один клик без анкет — чтобы делиться обстановкой на трассах и в районах Оскемена. Уже входили раньше? Система узнает вас автоматически.";
-    document.getElementById("authModal").classList.add("open");
-  }, 2500);
-}
+
+window.continueAsGuest = function() {
+  const existing = (guestAuthorName || "").trim();
+  const entered = prompt("Как подписать отметку? (можно оставить «Житель»)", existing || "Житель");
+  if (entered === null) return;
+  guestAuthorName = (entered || "").trim() || "Житель";
+  try { localStorage.setItem("sat_radar_guest_name", guestAuthorName); } catch (e) {}
+  closeModal("authModal");
+  const pill = document.getElementById("userPill");
+  if (pill && !currentUser) {
+    pill.textContent = `○ ${guestAuthorName}`;
+    pill.title = "Публикация без входа в Google";
+  }
+  if (pendingActionAfterLogin) {
+    const fn = pendingActionAfterLogin;
+    pendingActionAfterLogin = null;
+    fn();
+  }
+};
+
+getRedirectResult(auth).then((res) => {
+  if (res && res.user) {
+    closeModal("authModal");
+    showToast("Вход через Google выполнен");
+  }
+}).catch(() => {});
+
 onAuthStateChanged(auth, async (user) => {
   authStateResolved = true;
   currentUser = user;
@@ -1364,26 +1380,31 @@ onAuthStateChanged(auth, async (user) => {
     } catch (e) {}
     if (pendingActionAfterLogin) { const fn = pendingActionAfterLogin; pendingActionAfterLogin = null; fn(); }
   } else {
-    pill.textContent = "Войти";
+    pill.textContent = guestAuthorName ? `○ ${guestAuthorName}` : "Войти";
     pill.title = "Войти через Google";
   }
   renderRoadReports();
   renderFeed();
 });
-scheduleSoftAuthPrompt();
+
 window.loginWithGoogle = async function() {
   try {
     await signInWithPopup(auth, provider);
     closeModal("authModal");
     showToast("Вход выполнен");
   } catch (e) {
-    showToast("Не удалось войти через Google. Откройте в Chrome");
+    try {
+      showToast("Переходим на страницу входа Google...");
+      await signInWithRedirect(auth, provider);
+    } catch (err2) {
+      showToast("Вход Google недоступен — нажмите «Продолжить без входа»");
+    }
   }
 };
 window.handleUserPillClick = function() {
   if (!currentUser) {
-    document.getElementById("authModalTitle").textContent = "Войдите через Google в один клик";
-    document.getElementById("authModalDesc").textContent = "Смотреть обстановку можно свободно. Чтобы оставлять отметки по районам и трассам или отправить заявку администратору, войдите через Google в один клик — без анкет и обязательного ввода номера.";
+    document.getElementById("authModalTitle").textContent = "Войти через Google в один клик — по желанию";
+    document.getElementById("authModalDesc").textContent = "Смотреть обстановку можно свободно. Если хотите отмечать ситуацию от своего имени и держать свой профиль под рукой — войдите через Google в один клик. А если нужно быстро отправить отметку сейчас — можно продолжить и без входа.";
     document.getElementById("authModal").classList.add("open");
     return;
   }
@@ -1402,10 +1423,12 @@ function requireGoogleAuth(nextAction) {
   if (currentUser) {
     if (bannedUids.has(currentUser.uid)) { showToast("Действие для этого аккаунта ограничено"); return; }
     nextAction();
+  } else if (guestAuthorName) {
+    nextAction();
   } else {
     pendingActionAfterLogin = nextAction;
-    document.getElementById("authModalTitle").textContent = "Войдите через Google, чтобы продолжить";
-    document.getElementById("authModalDesc").textContent = "Чтобы оставлять отметки по районам и трассам или отправить заявку администратору, войдите через Google в один клик — без заполнения анкет и обязательного ввода номера.";
+    document.getElementById("authModalTitle").textContent = "Войти через Google в один клик — по желанию";
+    document.getElementById("authModalDesc").textContent = "Смотреть обстановку можно свободно. Если хотите отмечать ситуацию от своего имени и держать свой профиль под рукой — войдите через Google в один клик. А если нужно быстро отправить отметку сейчас — можно продолжить и без входа.";
     document.getElementById("authModal").classList.add("open");
   }
 }
@@ -2055,7 +2078,7 @@ window.submitSupportRequest = async function() {
   if (!message) { showToast("Напишите текст заявки или вопроса"); return; }
   const item = {
     topic,
-    name: isAdminMode() ? "Админ SÄT" : (currentUser.displayName || currentUser.email || "Пользователь Google"),
+    name: isAdminMode() ? "Админ SÄT" : (currentUser ? (currentUser.displayName || currentUser.email || "Пользователь Google") : (guestAuthorName || "Пользователь")),
     email: currentUser ? (currentUser.email || "") : "",
     contact,
     message,
@@ -2143,12 +2166,22 @@ window.submitRoadReport = async function() {
   let condition = condSel;
   if (condSel === "__custom__") { if (!customCond) { showToast("Укажите свою причину"); return; } condition = `✏️ ${customCond}`; }
   if (!note && !photo) { showToast("Напишите подробнее о дороге или прикрепите фото"); return; }
-  const item = { route, condition, note, photo, uid: currentUser ? currentUser.uid : "admin_sat", authorName: isAdminMode() ? "Админ SÄT" : (currentUser.displayName || currentUser.email || "Водитель"), authorEmail: currentUser ? (currentUser.email || "") : "", createdAt: Date.now() };
+  const item = { route, condition, note, photo, uid: currentUser ? currentUser.uid : "admin_sat", authorName: isAdminMode() ? "Админ SÄT" : (currentUser ? (currentUser.displayName || currentUser.email || "Водитель") : (guestAuthorName || "Водитель")), authorEmail: currentUser ? (currentUser.email || "") : "", createdAt: Date.now() };
   document.getElementById("rrNote").value = "";
   document.getElementById("rrCustomCond").value = "";
   clearPhoto("rr");
   closeModal("roadReportModal");
-  try { const ref = await addDoc(roadReportsCol, item); rememberMyPost(ref.id); renderRoadReports(); showToast("Сообщение с трассы опубликовано"); } catch (e) { showToast("Ошибка публикации (проверьте правила Firestore)"); }
+  try {
+    const ref = await addDoc(roadReportsCol, item);
+    rememberMyPost(ref.id);
+    renderRoadReports();
+    if (!currentUser && !isAdminMode() && sessionStorage.getItem("sat_radar_warm_nudge_seen") !== "1") {
+      sessionStorage.setItem("sat_radar_warm_nudge_seen", "1");
+      showToast("Отметка с трассы опубликована · Профиль Google по желанию");
+    } else {
+      showToast("Сообщение с трассы опубликовано");
+    }
+  } catch (e) { showToast("Ошибка публикации (проверьте правила Firestore)"); }
 };
 window.openReportModal = function() {
   requireGoogleAuth(() => {
@@ -2184,7 +2217,7 @@ window.submitReport = async function() {
   if (distSel === "__custom__") { if (!customDist) { showToast("Введите название района или места"); return; } district = customDist; }
   let type = typeSel;
   if (typeSel === "__custom__") { if (!customType) { showToast("Укажите свою причину"); return; } type = `✏️ ${customType}`; }
-  const item = { district, type, note, photo, uid: currentUser ? currentUser.uid : "admin_sat", authorName: isAdminMode() ? "Админ SÄT" : (currentUser.displayName || currentUser.email || "Житель"), authorEmail: currentUser ? (currentUser.email || "") : "", timeText: "Только что", createdAt: Date.now() };
+  const item = { district, type, note, photo, uid: currentUser ? currentUser.uid : "admin_sat", authorName: isAdminMode() ? "Админ SÄT" : (currentUser ? (currentUser.displayName || currentUser.email || "Житель") : (guestAuthorName || "Житель")), authorEmail: currentUser ? (currentUser.email || "") : "", timeText: "Только что", createdAt: Date.now() };
   document.getElementById("repNote").value = "";
   document.getElementById("repCustomDistrict").value = "";
   document.getElementById("repCustomType").value = "";
@@ -2195,7 +2228,12 @@ window.submitReport = async function() {
     rememberMyPost(ref.id);
     renderFeed();
     switchMainSection("city");
-    showToast("Отметка опубликована в разделе «Город и ЖКХ»");
+    if (!currentUser && !isAdminMode() && sessionStorage.getItem("sat_radar_warm_nudge_seen") !== "1") {
+      sessionStorage.setItem("sat_radar_warm_nudge_seen", "1");
+      showToast("Отметка опубликована · Будем рады видеть вас в Google-профиле");
+    } else {
+      showToast("Отметка опубликована в разделе «Город и ЖКХ»");
+    }
   } catch (e) {
     const localId = "local-" + Date.now();
     feed = [{ id: localId, ...item }, ...feed];
@@ -2835,7 +2873,7 @@ function updateClock() {
   renderBulletins(); renderProjectNews(); renderRoadReports(); renderFeed();
 }
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js?v=20261211v39", { updateViaCache: "none" }).then((reg) => {
+  navigator.serviceWorker.register("./sw.js?v=20261211v41", { updateViaCache: "none" }).then((reg) => {
     reg.update().catch(() => {});
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") reg.update().catch(() => {});
