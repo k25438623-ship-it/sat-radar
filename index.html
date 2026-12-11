@@ -445,7 +445,7 @@ body.is-admin .admin-only { display: inline-flex; }
 <div class="rail-box-top">
 <div>
 <div class="rail-box-title">✈️ Аэропорт Оскемена (UKK)</div>
-<div class="rail-box-sub">Онлайн-табло вылетов/прилётов · Справка при тумане и метели</div>
+<div class="rail-box-sub">Онлайн-табло всех вылетов и прилётов · Справка 24/7</div>
 </div>
 <a class="btn-inline-add" href="tel:+77232778484">Справка</a>
 </div>
@@ -459,9 +459,10 @@ body.is-admin .admin-only { display: inline-flex; }
 <button type="button" class="rail-chip-btn" onclick="quickAirDest('Шымкент')">Шымкент</button>
 <button type="button" class="rail-chip-btn" onclick="quickAirDest('Новосибирск')">Новосибирск</button>
 </div>
-<div class="rail-actions-grid">
-<a class="rail-action-link" href="https://airport-uk.kz/" target="_blank" rel="noopener noreferrer">Онлайн-табло аэропорта</a>
-<a class="rail-action-link" href="https://t.rasp.yandex.kz/station/9623561/" target="_blank" rel="noopener noreferrer">Расписание вылетов</a>
+<div class="rail-actions-grid-3">
+<a class="rail-action-link" href="https://t.rasp.yandex.kz/station/9623902/" target="_blank" rel="noopener noreferrer">🛫 Табло всех вылетов</a>
+<a class="rail-action-link" href="https://t.rasp.yandex.kz/station/9623902/?event=arrival" target="_blank" rel="noopener noreferrer">🛬 Табло прилётов</a>
+<a class="rail-action-link span-2" href="https://airport-uk.kz/" target="_blank" rel="noopener noreferrer">Официальный сайт аэропорта (airport-uk.kz) ↗</a>
 </div>
 <div class="roads-notice" style="padding:7px 0 0;margin-top:6px;">Зимой при тумане и низовой метели рейсы могут задерживаться — перед выездом в аэропорт сверяйтесь с онлайн-табло или по тел. <strong>+7 (7232) 77-84-84</strong>.</div>
 </div>
@@ -476,7 +477,7 @@ body.is-admin .admin-only { display: inline-flex; }
 <button type="button" class="btn-inline-gold" onclick="openSupportRequestModal('Размещение службы на витрине')">+ Водителям</button>
 </div>
 <div class="rail-actions-grid">
-<a class="rail-action-link" href="https://indrive.com/ru/city-to-city" target="_blank" rel="noopener noreferrer">inDrive Межгород ↗</a>
+<a class="rail-action-link" href="https://indrive.com/ru-kz/intercity-rides" target="_blank" rel="noopener noreferrer">inDrive Межгород ↗</a>
 <a class="rail-action-link" href="https://taxi.yandex.kz/" target="_blank" rel="noopener noreferrer">Яндекс Межгород ↗</a>
 </div>
 <div class="roads-notice" style="padding:7px 0 0;margin-top:6px;">Перед поездкой с попутчиками обязательно проверяйте статус трассы во вкладке <strong>«Трассы»</strong> или по номеру <strong>1403</strong>.</div>
@@ -985,7 +986,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChang
 import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy, limit, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 const ADMIN_PIN = "202620272028";
 const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
-const APP_BUILD_VERSION = "2026-12-11-transport-complete-v35";
+const APP_BUILD_VERSION = "2026-12-11-airport-tablo-v36";
 if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
   ["sat_radar_bulletins", "sat_radar_news", "sat_radar_services_v2", "sat_radar_roads_v2", "sat_radar_intercity", "sat_radar_road_reports", "sat_radar_feed", "sat_radar_vitrine"].forEach(k => localStorage.removeItem(k));
   localStorage.setItem("sat_radar_build_ver", APP_BUILD_VERSION);
@@ -2614,6 +2615,7 @@ async function triggerCardFileShare(blob, dataUrl, mode) {
     }
   }
 
+  // Запасной вариант: автоматическое скачивание PNG + копирование подписи со ссылкой
   const link = document.createElement("a");
   link.download = fileName;
   link.href = dataUrl;
@@ -2814,7 +2816,7 @@ function updateClock() {
   renderBulletins(); renderProjectNews(); renderRoadReports(); renderFeed();
 }
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js?v=20261211v35", { updateViaCache: "none" }).then((reg) => {
+  navigator.serviceWorker.register("./sw.js?v=20261211v36", { updateViaCache: "none" }).then((reg) => {
     reg.update().catch(() => {});
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") reg.update().catch(() => {});
