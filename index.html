@@ -147,7 +147,7 @@ header { position: sticky; top: 0; z-index: 30; background: rgba(244, 246, 249, 
 .bus-times { margin-top: 5px; font-size: 13px; font-weight: 700; color: var(--accent); overflow-wrap: anywhere; }
 .bus-note { margin-top: 3px; font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; }
 
-/* Блоки поиска Автовокзала, Ж/д вокзалов, Аэропорта и Аптек */
+/* Блоки поиска Автовокзала, Ж/д вокзалов и Аптек */
 .rail-box-card { margin-top: 8px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; }
 .rail-box-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 .rail-box-title { font-size: 14px; font-weight: 700; color: var(--text); }
@@ -311,6 +311,51 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 </nav>
 <div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="reportModal">
+<div class="modal">
+<h3>Сообщить обстановку в районе</h3>
+<div class="field">
+<label>Район или локация</label>
+<select id="repDistrict" onchange="toggleCustomDistrict()">
+<option value="КШТ">КШТ</option>
+<option value="Центр">Центр</option>
+<option value="Защита">Защита</option>
+<option value="Согра">Согра</option>
+<option value="Пристань / Стрелка">Пристань / Стрелка</option>
+<option value="Аблакетка">Аблакетка</option>
+<option value="Меновное">Меновное</option>
+<option value="__custom__">➕ Другой район / место (вписать свой)</option>
+</select>
+<div class="extra-box" id="repCustomDistrictBox"><input type="text" id="repCustomDistrict" maxlength="80" /></div>
+</div>
+<div class="field">
+<label>Что происходит?</label>
+<select id="repType" onchange="toggleCustomType()">
+<option value="🌫 Сильный смог / НМУ">🌫 Сильный смог / НМУ</option>
+<option value="❄️ Гололёд / Пробка">❄️ Гололёд / Пробка</option>
+<option value="💡 Нет света / воды">💡 Нет света / воды</option>
+<option value="🛠 Ремонтные работы">🛠 Ремонтные работы</option>
+<option value="🚓 Пост / ДТП на дороге">🚓 Пост / ДТП на дороге</option>
+<option value="✅ Всё спокойно / Чисто">✅ Всё спокойно / Чисто</option>
+<option value="__custom__">✏️ Другое (своя причина)</option>
+</select>
+<div class="extra-box" id="repCustomTypeBox"><input type="text" id="repCustomType" maxlength="100" /></div>
+</div>
+<div class="field"><label>Подробное сообщение по району (до 20 000 символов)</label><textarea id="repNote" maxlength="20000"></textarea></div>
+<div class="field">
+<label>Фото с места (ремонтные работы, гололёд и т.д.)</label>
+<div class="photo-row">
+<label class="mini-btn" style="padding:7px 11px;font-size:12px">📷 Прикрепить фото<input type="file" id="repPhotoInput" accept="image/*" style="display:none" onchange="handlePhotoSelect(event, 'rep')" /></label>
+<button type="button" class="mini-btn danger" id="repPhotoClearBtn" style="display:none" onclick="clearPhoto('rep')">Убрать фото</button>
+</div>
+<div class="photo-preview-wrap" id="repPhotoPreviewWrap"><img id="repPhotoPreview" class="photo-preview-img" src="" alt="Предпросмотр" /></div>
+</div>
+<div class="modal-actions">
+<button class="btn-secondary" onclick="closeModal('reportModal')">Отмена</button>
+<button class="btn-primary" onclick="submitReport()">Опубликовать</button>
+</div>
+</div>
+</div>
 <div class="lightbox" id="lightbox" onclick="closeLightbox()"><img id="lightboxImg" src="" alt="Фото обстановки" /></div>
 <main class="container">
 <div class="admin-bar" id="adminBar">
@@ -464,7 +509,7 @@ body.is-admin .admin-only { display: inline-flex; }
 <a class="rail-action-link" href="https://t.rasp.yandex.kz/station/9623902/?event=arrival" target="_blank" rel="noopener noreferrer">🛬 Табло прилётов</a>
 <a class="rail-action-link span-2" href="https://airport-uk.kz/" target="_blank" rel="noopener noreferrer">Официальный сайт аэропорта (airport-uk.kz) ↗</a>
 </div>
-<div class="roads-notice" style="padding:7px 0 0;margin-top:6px;">Зимой при тумане и низовой метели рейсы могут задерживаться — перед выездом в аэропорт сверяйтесь с онлайн-табло или по тел. <strong>+7 (7232) 77-84-84</strong>.</div>
+<div class="roads-notice" style="padding:7px 0 0;margin-top:6px;">Зимой при тумане и низовой метели рейсы могут задерживаться — перед выездом сверяйтесь с онлайн-табло или по тел. <strong>+7 (7232) 77-84-84</strong>.</div>
 </div>
 
 <!-- Блок Межгород и попутки (когда билетов нет или нужно уехать по области) -->
@@ -574,6 +619,7 @@ body.is-admin .admin-only { display: inline-flex; }
 
 <div class="section-head">
 <div class="section-head-left"><h2>Обстановка по районам</h2><small id="feedCount">Живая лента</small></div>
+<button type="button" class="btn-inline-add" onclick="openReportModal()">+ Добавить отметку</button>
 </div>
 <div class="chips" id="districtChips"></div>
 <div class="feed-list" id="feedList"></div>
@@ -827,51 +873,6 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 </div>
 </div>
-<div class="modal-backdrop" id="reportModal">
-<div class="modal">
-<h3>Сообщить обстановку в районе</h3>
-<div class="field">
-<label>Район или локация</label>
-<select id="repDistrict" onchange="toggleCustomDistrict()">
-<option value="КШТ">КШТ</option>
-<option value="Центр">Центр</option>
-<option value="Защита">Защита</option>
-<option value="Согра">Согра</option>
-<option value="Пристань / Стрелка">Пристань / Стрелка</option>
-<option value="Аблакетка">Аблакетка</option>
-<option value="Меновное">Меновное</option>
-<option value="__custom__">➕ Другой район / место (вписать свой)</option>
-</select>
-<div class="extra-box" id="repCustomDistrictBox"><input type="text" id="repCustomDistrict" maxlength="80" /></div>
-</div>
-<div class="field">
-<label>Что происходит?</label>
-<select id="repType" onchange="toggleCustomType()">
-<option value="🌫 Сильный смог / НМУ">🌫 Сильный смог / НМУ</option>
-<option value="❄️ Гололёд / Пробка">❄️ Гололёд / Пробка</option>
-<option value="💡 Нет света / воды">💡 Нет света / воды</option>
-<option value="🛠 Ремонтные работы">🛠 Ремонтные работы</option>
-<option value="🚓 Пост / ДТП на дороге">🚓 Пост / ДТП на дороге</option>
-<option value="✅ Всё спокойно / Чисто">✅ Всё спокойно / Чисто</option>
-<option value="__custom__">✏️ Другое (своя причина)</option>
-</select>
-<div class="extra-box" id="repCustomTypeBox"><input type="text" id="repCustomType" maxlength="100" /></div>
-</div>
-<div class="field"><label>Подробное сообщение по району (до 20 000 символов)</label><textarea id="repNote" maxlength="20000"></textarea></div>
-<div class="field">
-<label>Фото с места (ремонтные работы, гололёд и т.д.)</label>
-<div class="photo-row">
-<label class="mini-btn" style="padding:7px 11px;font-size:12px">📷 Прикрепить фото<input type="file" id="repPhotoInput" accept="image/*" style="display:none" onchange="handlePhotoSelect(event, 'rep')" /></label>
-<button type="button" class="mini-btn danger" id="repPhotoClearBtn" style="display:none" onclick="clearPhoto('rep')">Убрать фото</button>
-</div>
-<div class="photo-preview-wrap" id="repPhotoPreviewWrap"><img id="repPhotoPreview" class="photo-preview-img" src="" alt="Предпросмотр" /></div>
-</div>
-<div class="modal-actions">
-<button class="btn-secondary" onclick="closeModal('reportModal')">Отмена</button>
-<button class="btn-primary" onclick="submitReport()">Опубликовать</button>
-</div>
-</div>
-</div>
 <div class="modal-backdrop" id="serviceModal">
 <div class="modal">
 <h3>Добавить карточку службы (Витрина)</h3>
@@ -986,7 +987,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChang
 import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy, limit, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 const ADMIN_PIN = "202620272028";
 const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
-const APP_BUILD_VERSION = "2026-12-11-airport-tablo-v36";
+const APP_BUILD_VERSION = "2026-12-11-report-modal-v39";
 if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
   ["sat_radar_bulletins", "sat_radar_news", "sat_radar_services_v2", "sat_radar_roads_v2", "sat_radar_intercity", "sat_radar_road_reports", "sat_radar_feed", "sat_radar_vitrine"].forEach(k => localStorage.removeItem(k));
   localStorage.setItem("sat_radar_build_ver", APP_BUILD_VERSION);
@@ -2160,7 +2161,11 @@ window.openReportModal = function() {
     clearPhoto("rep");
     toggleCustomDistrict();
     toggleCustomType();
-    document.getElementById("reportModal").classList.add("open");
+    const rm = document.getElementById("reportModal");
+    if (rm) {
+      rm.style.zIndex = "65";
+      rm.classList.add("open");
+    }
   });
 };
 window.openStatsModal = function() { renderStatsModal(); document.getElementById("statsModal").classList.add("open"); };
@@ -2185,7 +2190,22 @@ window.submitReport = async function() {
   document.getElementById("repCustomType").value = "";
   clearPhoto("rep");
   closeModal("reportModal");
-  try { const ref = await addDoc(feedCol, item); rememberMyPost(ref.id); renderFeed(); switchMainSection("city"); showToast("Отметка опубликована в разделе «Город и ЖКХ»"); } catch (e) { showToast("Ошибка публикации (проверьте правила Firestore)"); }
+  try {
+    const ref = await addDoc(feedCol, item);
+    rememberMyPost(ref.id);
+    renderFeed();
+    switchMainSection("city");
+    showToast("Отметка опубликована в разделе «Город и ЖКХ»");
+  } catch (e) {
+    const localId = "local-" + Date.now();
+    feed = [{ id: localId, ...item }, ...feed];
+    rememberMyPost(localId);
+    saveCache();
+    renderChips();
+    renderFeed();
+    switchMainSection("city");
+    showToast("Отметка сохранена локально (проверьте сеть/Firestore)");
+  }
 };
 function drawCanvasRoundRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
@@ -2615,7 +2635,6 @@ async function triggerCardFileShare(blob, dataUrl, mode) {
     }
   }
 
-  // Запасной вариант: автоматическое скачивание PNG + копирование подписи со ссылкой
   const link = document.createElement("a");
   link.download = fileName;
   link.href = dataUrl;
@@ -2816,7 +2835,7 @@ function updateClock() {
   renderBulletins(); renderProjectNews(); renderRoadReports(); renderFeed();
 }
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js?v=20261211v36", { updateViaCache: "none" }).then((reg) => {
+  navigator.serviceWorker.register("./sw.js?v=20261211v39", { updateViaCache: "none" }).then((reg) => {
     reg.update().catch(() => {});
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") reg.update().catch(() => {});
