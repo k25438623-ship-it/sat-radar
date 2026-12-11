@@ -1003,7 +1003,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRe
 import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy, limit, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 const ADMIN_PIN = "202620272028";
 const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
-const APP_BUILD_VERSION = "2026-12-11-auth-light-v46";
+const APP_BUILD_VERSION = "2026-12-11-auth-light-v47";
 if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
   ["sat_radar_bulletins", "sat_radar_news", "sat_radar_services_v2", "sat_radar_roads_v2", "sat_radar_intercity", "sat_radar_road_reports", "sat_radar_feed", "sat_radar_vitrine"].forEach(k => localStorage.removeItem(k));
   localStorage.setItem("sat_radar_build_ver", APP_BUILD_VERSION);
@@ -2044,7 +2044,8 @@ function renderAdminSupportModal() {
     const contactInfo = [req.email, req.contact].filter(Boolean).join(" · ") || "через Google";
     const row = document.createElement("div");
     row.className = "author-row";
-    row.innerHTML = `<div class="author-info"><strong>${escapeHtml(req.topic || "Обращение")} · ${escapeHtml(formatRelativeTime(req.createdAt))}</strong><span>От: ${escapeHtml(req.name || "Пользователь Google")} (${escapeHtml(contactInfo)})</span><span style="color:#f1f5f9;margin-top:4px;white-space:pre-line;overflow-wrap:anywhere">${formatRichText(req.message || "")}</span></div><div style="display:flex;flex-direction:column;gap:5px">${req.contact ? `<a class="mini-btn" href="tel:${escapeHtml(req.contact)}">Позвонить</a>` : ""}${req.email ? `<a class="mini-btn accent" href="mailto:${escapeHtml(req.email)}">Email</a>` : ""}<button class="mini-btn danger" onclick="deleteSupportRequest('${req.id}')">Удалить</button></div>`;
+    const msgBody = req.message || req.text || req.desc || "";
+    row.innerHTML = `<div class="author-info"><strong>${escapeHtml(req.topic || "Обращение")} · ${escapeHtml(formatRelativeTime(req.createdAt))}</strong><span>От: ${escapeHtml(req.name || "Пользователь Google")} (${escapeHtml(contactInfo)})</span><div style="color:var(--text);font-size:13px;margin-top:6px;padding:8px 10px;background:var(--card);border:1px solid var(--border);border-radius:8px;white-space:pre-line;overflow-wrap:anywhere">${msgBody ? formatRichText(msgBody) : "<em style=\"color:var(--muted)\">Текст сообщения не указан</em>"}</div></div><div style="display:flex;flex-direction:column;gap:5px">${req.contact ? `<a class="mini-btn" href="tel:${escapeHtml(req.contact)}">Позвонить</a>` : ""}${req.email ? `<a class="mini-btn accent" href="mailto:${escapeHtml(req.email)}">Email</a>` : ""}<button class="mini-btn danger" onclick="deleteSupportRequest('${req.id}')">Удалить</button></div>`;
     box.appendChild(row);
   });
 }
@@ -2218,7 +2219,12 @@ function startRealtimeSync() {
     renderStatsModal();
   }, () => {});
   onSnapshot(bannedCol, (snap) => { bannedUids = new Set(snap.docs.map(d => d.id)); renderStatsModal(); }, () => {});
-  onSnapshot(query(supportCol, orderBy("createdAt", "desc"), limit(30)), (snap) => { supportRequests = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderAdminSupportModal(); }, () => {});
+  onSnapshot(query(supportCol, limit(50)), (snap) => {
+    supportRequests = snap.docs
+      .map(d => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+    renderAdminSupportModal();
+  }, () => {});
 }
 window.toggleCustomRoadCondition = function() {
   const val = document.getElementById("rrCondition").value;
@@ -2966,7 +2972,7 @@ function updateClock() {
   renderBulletins(); renderProjectNews(); renderRoadReports(); renderFeed();
 }
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js?v=20261211v46", { updateViaCache: "none" }).then((reg) => {
+  navigator.serviceWorker.register("./sw.js?v=20261211v47", { updateViaCache: "none" }).then((reg) => {
     reg.update().catch(() => {});
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") reg.update().catch(() => {});
