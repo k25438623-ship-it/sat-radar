@@ -790,6 +790,17 @@ body.is-admin .admin-only { display: inline-flex; }
 <div style="margin-top:10px;font-size:11px;color:#94a3b8;text-align:center;line-height:1.4">Открыли из WhatsApp или Instagram? Если вход не открывается — нажмите <strong>⋮</strong> сверху и выберите <strong>«Открыть в Chrome»</strong>.</div>
 </div>
 </div>
+<div class="modal-backdrop" id="guestNameModal" onclick="closeModalOnBackdrop(event, 'guestNameModal')">
+<div class="modal">
+<h3>Как подписать отметку?</h3>
+<p class="modal-desc">Можно указать своё имя или оставить подпись «Житель» — отметка опубликуется сразу без обязательной регистрации. Ваше имя появится в отдельной гостевой статистике.</p>
+<div class="field"><label>Имя или подпись (необязательно)</label><input type="text" id="guestNameInput" maxlength="50" placeholder="Житель" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmGuestName();}" /></div>
+<div class="modal-actions">
+<button class="btn-secondary" onclick="closeModal('guestNameModal')">Отмена</button>
+<button class="btn-primary" onclick="confirmGuestName()">Продолжить</button>
+</div>
+</div>
+</div>
 <div class="modal-backdrop" id="accountModal">
 <div class="modal">
 <h3>Хотите выйти из аккаунта?</h3>
@@ -839,6 +850,7 @@ body.is-admin .admin-only { display: inline-flex; }
 </div>
 <div class="stats-note" id="statsAuthorsSummary">Вошли через Google для публикаций: 0 чел.</div>
 <div class="field"><label id="authorsCountLabel">Кто писал в радар (0 авторов)</label><div class="author-list" id="authorsList"></div></div>
+<div class="field"><label id="guestNamesCountLabel">Гости по имени без Google (0 чел.)</label><div class="author-list" id="guestNamesList"></div></div>
 <button class="btn-secondary" style="width:100%" onclick="closeModal('statsModal')">Закрыть</button>
 </div>
 </div>
@@ -991,7 +1003,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRe
 import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy, limit, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 const ADMIN_PIN = "202620272028";
 const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
-const APP_BUILD_VERSION = "2026-12-11-auth-light-v45";
+const APP_BUILD_VERSION = "2026-12-11-auth-light-v46";
 if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
   ["sat_radar_bulletins", "sat_radar_news", "sat_radar_services_v2", "sat_radar_roads_v2", "sat_radar_intercity", "sat_radar_road_reports", "sat_radar_feed", "sat_radar_vitrine"].forEach(k => localStorage.removeItem(k));
   localStorage.setItem("sat_radar_build_ver", APP_BUILD_VERSION);
@@ -1334,24 +1346,71 @@ async function trackVisit() {
     }, { merge: true });
   } catch (e) {}
 }
+const guestNamesCol = collection(db, "radar_guest_names");
 let guestAuthorName = localStorage.getItem("sat_radar_guest_name") || "";
+let guestNamesList = JSON.parse(localStorage.getItem("sat_radar_guest_names_cache") || "[]");
+
+function upsertLocalGuestName(name, uid) {
+  const cleanName = (name || "").trim() || "Житель";
+  const key = uid || ("g_" + cleanName.toLowerCase());
+  const nowTs = Date.now();
+  const existingIdx = guestNamesList.findIndex(g => (g.uid && uid && g.uid === uid) || g.id === key || g.name === cleanName);
+  if (existingIdx >= 0) {
+    guestNamesList[existingIdx] = { ...guestNamesList[existingIdx], name: cleanName, lastActive: nowTs };
+  } else {
+    guestNamesList.unshift({ id: key, uid: uid || "", name: cleanName, lastActive: nowTs });
+  }
+  guestNamesList = guestNamesList.slice(0, 50);
+  try { localStorage.setItem("sat_radar_guest_names_cache", JSON.stringify(guestNamesList)); } catch (e) {}
+  return key;
+}
+
+async function recordGuestNameEntry(name) {
+  const cleanName = (name || "").trim() || "Житель";
+  const vid = localStorage.getItem("sat_radar_vid") || "";
+  const docId = upsertLocalGuestName(cleanName, vid);
+  renderStatsModal();
+  try {
+    await setDoc(doc(guestNamesCol, docId), {
+      id: docId,
+      uid: vid,
+      name: cleanName,
+      lastActive: Date.now()
+    }, { merge: true });
+  } catch (e) {}
+}
 
 window.dismissAuthPrompt = function() {
   closeModal("authModal");
 };
 
 window.continueAsGuest = function() {
-  const existing = (guestAuthorName || "").trim();
-  const entered = prompt("Как подписать отметку? (можно оставить «Житель»)", existing || "Житель");
-  if (entered === null) return;
-  guestAuthorName = (entered || "").trim() || "Житель";
-  try { localStorage.setItem("sat_radar_guest_name", guestAuthorName); } catch (e) {}
   closeModal("authModal");
+  const inp = document.getElementById("guestNameInput");
+  if (inp) {
+    inp.value = (guestAuthorName || "").trim();
+    inp.placeholder = "Житель";
+  }
+  const gm = document.getElementById("guestNameModal");
+  if (gm) {
+    gm.style.zIndex = "68";
+    gm.classList.add("open");
+    setTimeout(() => { if (inp) inp.focus(); }, 60);
+  }
+};
+
+window.confirmGuestName = async function() {
+  const inp = document.getElementById("guestNameInput");
+  const raw = inp ? inp.value.trim() : "";
+  guestAuthorName = raw || "Житель";
+  try { localStorage.setItem("sat_radar_guest_name", guestAuthorName); } catch (e) {}
+  closeModal("guestNameModal");
   const pill = document.getElementById("userPill");
   if (pill && !currentUser) {
     pill.textContent = `○ ${guestAuthorName}`;
     pill.title = "Публикация без входа в Google";
   }
+  await recordGuestNameEntry(guestAuthorName);
   if (pendingActionAfterLogin) {
     const fn = pendingActionAfterLogin;
     pendingActionAfterLogin = null;
@@ -1952,6 +2011,24 @@ function renderStatsModal() {
     row.innerHTML = `<div class="author-info"><strong>${escapeHtml(a.name || "Без имени")} ${isBanned ? "🚫" : ""}</strong><span>${escapeHtml(a.email || a.uid)} · Постов: ${postsCount}</span></div><button class="mini-btn ${isBanned ? "" : "danger"}" onclick="toggleBanAuthor('${a.uid}')">${isBanned ? "Разблокировать" : "Блок"}</button>`;
     box.appendChild(row);
   });
+  const guestBox = document.getElementById("guestNamesList");
+  const guestLabel = document.getElementById("guestNamesCountLabel");
+  if (guestLabel) guestLabel.textContent = `Гости по имени без Google (${guestNamesList.length} чел.)`;
+  if (guestBox) {
+    guestBox.innerHTML = "";
+    if (guestNamesList.length === 0) {
+      guestBox.innerHTML = `<div class="author-row"><div class="author-info"><span>Пока никто не указывал имя в гостевом входе.</span></div></div>`;
+    } else {
+      guestNamesList.forEach(g => {
+        const gName = g.name || "Житель";
+        const gPosts = feed.filter(f => !f.uid && f.authorName === gName).length + roadReports.filter(r => !r.uid && r.authorName === gName).length;
+        const gRow = document.createElement("div");
+        gRow.className = "author-row";
+        gRow.innerHTML = `<div class="author-info"><strong>${escapeHtml(gName)}</strong><span>Гость по имени · ${escapeHtml(formatRelativeTime(g.lastActive))} · Постов: ${gPosts}</span></div>`;
+        guestBox.appendChild(gRow);
+      });
+    }
+  }
 }
 function renderAdminSupportModal() {
   const btn = document.getElementById("adminSupportBtn");
@@ -2133,6 +2210,13 @@ function startRealtimeSync() {
   onSnapshot(query(feedCol, orderBy("createdAt", "desc"), limit(50)), (snap) => { feed = snap.docs.map(d => ({ id: d.id, ...d.data() })); saveCache(); renderChips(); renderFeed(); renderStatsModal(); }, () => {});
   onSnapshot(visitorsCol, (snap) => { visitorsList = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderStatsModal(); }, () => {});
   onSnapshot(query(authorsCol, orderBy("lastActive", "desc")), (snap) => { authorsList = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderStatsModal(); }, () => {});
+  onSnapshot(query(guestNamesCol, orderBy("lastActive", "desc"), limit(50)), (snap) => {
+    if (!snap.empty) {
+      guestNamesList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      try { localStorage.setItem("sat_radar_guest_names_cache", JSON.stringify(guestNamesList)); } catch (e) {}
+    }
+    renderStatsModal();
+  }, () => {});
   onSnapshot(bannedCol, (snap) => { bannedUids = new Set(snap.docs.map(d => d.id)); renderStatsModal(); }, () => {});
   onSnapshot(query(supportCol, orderBy("createdAt", "desc"), limit(30)), (snap) => { supportRequests = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderAdminSupportModal(); }, () => {});
 }
@@ -2882,7 +2966,7 @@ function updateClock() {
   renderBulletins(); renderProjectNews(); renderRoadReports(); renderFeed();
 }
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js?v=20261211v45", { updateViaCache: "none" }).then((reg) => {
+  navigator.serviceWorker.register("./sw.js?v=20261211v46", { updateViaCache: "none" }).then((reg) => {
     reg.update().catch(() => {});
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") reg.update().catch(() => {});
