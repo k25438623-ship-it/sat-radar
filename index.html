@@ -452,7 +452,7 @@ body.is-admin .admin-only { display: inline-flex; }
 <a class="rail-action-link" href="https://autovokzal.kz/schedule" target="_blank" rel="noopener noreferrer">Расписание (в ₸)</a>
 <a class="rail-action-link" href="https://autovokzal.kz/" target="_blank" rel="noopener noreferrer">Билеты autovokzal.kz ↗</a>
 </div>
-<div class="roads-notice" style="padding:7px 0 0;margin-top:6px;">Казахстанский сервис автовокзала: расписание и билеты в тенге (₸) по удостоверению/паспорту РК. Справка: <strong>+7 (7232) 76-50-40</strong>.</div>
+<div class="roads-notice" style="padding:7px 0 0;margin-top:6px;">Расписание и билеты по Казахстану в тенге (₸). Справка: <strong>+7 (7232) 76-50-40</strong>.</div>
 </div>
 
 <!-- Сюда выводятся спецрейсы/объявления автовокзала, добавленные админом -->
@@ -484,7 +484,7 @@ body.is-admin .admin-only { display: inline-flex; }
 <a class="rail-action-link" href="https://t.rasp.yandex.kz/station/9619142/?currency=KZT" target="_blank" rel="noopener noreferrer">📋 Расписание · Оскемен-1</a>
 <a class="rail-action-link" href="https://t.rasp.yandex.kz/station/9619282/?currency=KZT" target="_blank" rel="noopener noreferrer">📋 Расписание · Усть-Каменогорск</a>
 </div>
-<div class="roads-notice" style="padding:7px 0 0;margin-top:6px;">Официальная казахстанская платформа КТЖ <strong>bilet.railways.kz</strong> (цены в тенге ₸, оформление по ИИН / удостоверению личности РК) + онлайн-табло расписания поездов по обоим вокзалам. Справка Ж/д: <strong>1433</strong>.</div>
+<div class="roads-notice" style="padding:7px 0 0;margin-top:6px;">Сервис КТЖ <strong>bilet.railways.kz</strong> (цены в тенге ₸) + онлайн-табло расписания поездов по вокзалам Оскемена. Справка Ж/д: <strong>1433</strong>.</div>
 </div>
 
 <!-- Блок Аэропорт Усть-Каменогорск (UKK) -->
@@ -1005,7 +1005,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRe
 import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy, limit, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 const ADMIN_PIN = "202620272028";
 const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
-const APP_BUILD_VERSION = "2026-12-12-kz-light-v50";
+const APP_BUILD_VERSION = "2026-12-12-kz-light-v51";
 if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
   ["sat_radar_bulletins", "sat_radar_news", "sat_radar_services_v2", "sat_radar_roads_v2", "sat_radar_intercity", "sat_radar_road_reports", "sat_radar_feed", "sat_radar_vitrine"].forEach(k => localStorage.removeItem(k));
   localStorage.setItem("sat_radar_build_ver", APP_BUILD_VERSION);
@@ -2973,7 +2973,7 @@ function updateClock() {
   renderBulletins(); renderProjectNews(); renderRoadReports(); renderFeed();
 }
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js?v=20261212v50", { updateViaCache: "none" }).then((reg) => {
+  navigator.serviceWorker.register("./sw.js?v=20261212v51", { updateViaCache: "none" }).then((reg) => {
     reg.update().catch(() => {});
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") reg.update().catch(() => {});
