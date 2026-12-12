@@ -479,12 +479,11 @@ body.is-admin .admin-only { display: inline-flex; }
 <button type="button" class="rail-chip-btn" onclick="quickRailDest('Новосибирск')">Новосибирск</button>
 </div>
 <div class="rail-actions-grid-3">
-<a class="rail-action-link" href="https://bilet.railways.kz/" target="_blank" rel="noopener noreferrer">Билеты и расписание КТЖ (в ₸) ↗</a>
+<a class="rail-action-link span-2" href="https://bilet.railways.kz/" target="_blank" rel="noopener noreferrer">🚆 Официальный сервис КТЖ · Расписание и билеты в ₸ ↗</a>
 <a class="rail-action-link" href="https://tickets.kz/gd" target="_blank" rel="noopener noreferrer">Ж/д билеты РК (в ₸) ↗</a>
-<a class="rail-action-link" href="https://t.rasp.yandex.kz/station/9619142/?currency=KZT" target="_blank" rel="noopener noreferrer">📋 Расписание · Оскемен-1</a>
-<a class="rail-action-link" href="https://t.rasp.yandex.kz/station/9619282/?currency=KZT" target="_blank" rel="noopener noreferrer">📋 Расписание · Усть-Каменогорск</a>
+<a class="rail-action-link" href="https://www.railways.kz/ru/passengers/" target="_blank" rel="noopener noreferrer">Справочник поездов КТЖ ↗</a>
 </div>
-<div class="roads-notice" style="padding:7px 0 0;margin-top:6px;">Сервис КТЖ <strong>bilet.railways.kz</strong> (цены в тенге ₸) + онлайн-табло расписания поездов по вокзалам Оскемена. Справка Ж/д: <strong>1433</strong>.</div>
+<div class="roads-notice" style="padding:7px 0 0;margin-top:6px;">Переход настроен сразу на <strong>bilet.railways.kz</strong> (расчёт в тенге ₸, без увода в рублёвые окна Яндекса). Справка Ж/д: <strong>1433</strong>.</div>
 </div>
 
 <!-- Блок Аэропорт Усть-Каменогорск (UKK) -->
@@ -1005,7 +1004,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRe
 import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy, limit, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 const ADMIN_PIN = "202620272028";
 const SHARE_URL = "https://k25438623-ship-it.github.io/sat-radar/";
-const APP_BUILD_VERSION = "2026-12-12-kz-light-v51";
+const APP_BUILD_VERSION = "2026-12-12-kz-light-v52";
 if (localStorage.getItem("sat_radar_build_ver") !== APP_BUILD_VERSION) {
   ["sat_radar_bulletins", "sat_radar_news", "sat_radar_services_v2", "sat_radar_roads_v2", "sat_radar_intercity", "sat_radar_road_reports", "sat_radar_feed", "sat_radar_vitrine"].forEach(k => localStorage.removeItem(k));
   localStorage.setItem("sat_radar_build_ver", APP_BUILD_VERSION);
@@ -2973,7 +2972,7 @@ function updateClock() {
   renderBulletins(); renderProjectNews(); renderRoadReports(); renderFeed();
 }
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js?v=20261212v51", { updateViaCache: "none" }).then((reg) => {
+  navigator.serviceWorker.register("./sw.js?v=20261212v52", { updateViaCache: "none" }).then((reg) => {
     reg.update().catch(() => {});
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") reg.update().catch(() => {});
